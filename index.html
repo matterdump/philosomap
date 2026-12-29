@@ -4874,7 +4874,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('#notes li button'))
 document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='object'?e.detail:{};if(!add(id))return;if(box){const n=note(id);if(n){box.prepend(n);requestAnimationFrame(()=>n.scrollIntoView({block:'nearest'}))}}else{due.push(id);clearTimeout(wait);wait=setTimeout(tellDue,120)}
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('ach').animate([{boxShadow:'inset 0 0 0 999px #ffffff00'},{boxShadow:'inset 0 0 0 999px #ffffffcc',offset:.3},{boxShadow:'inset 0 0 0 999px #ffffff00'}],{duration:900,iterations:2})})}
 // links from the quiz: #who=Name opens one person's profile, #matches=Name|Name lights those people up
-{const go=()=>{const m=/^#(who|matches)=(.+)$/.exec(location.hash);if(!m)return;let v;try{v=m[2].split('|').map(x=>plain(decodeURIComponent(x)))}catch{return}
+{const go=()=>{if(location.hash==='#badges'){$('ach').click();return}const m=/^#(who|matches)=(.+)$/.exec(location.hash);if(!m)return;let v;try{v=m[2].split('|').map(x=>plain(decodeURIComponent(x)))}catch{return}
   const E=v.map(n=>G.find(g=>plain(g.dataset.n)===n)||G.find(g=>plain(P[g.dataset.n][0])===n)).filter(Boolean);if(!E.length)return;
   document.dispatchEvent(new Event('found'));
   if(m[1]==='who'){if(!low)mode(false);visit(E[0])}else{const I=E.map(g=>NM.indexOf(g.dataset.n));need(...I);gather(['Your closest philosophers','Q','The people you came closest to in the quiz are lit up. Tap a name to read about them.',I]);zoomTo(0)}snap()};
