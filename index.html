@@ -2170,7 +2170,9 @@ html.night #map:not(.dim) .p[data-s=latam]:is(.k4,.k5):not(:hover):not(.on):not(
 <li>Each person gets one stream, which is too simple for many of them.</li>
 <li>The Stanford list was mostly from 2021, so newer entries may be missing.</li>
 </ul></details>
-</div></details></footer></div><div class="end"></div>
+</div></details></footer></div>
+<style>a.takequiz{display:block;margin:14px 0 4px;padding:14px 18px;border-radius:9px;background:#ffc53d;color:#17191f!important;font-size:19px;font-weight:800;line-height:1.2;text-align:center;text-decoration:none!important}a.takequiz span{display:block;font-size:15px;font-weight:500;margin-top:2px}#underquiz{max-width:520px;margin:18px auto 0;padding:0 16px}@media(max-width:900px){#underquiz{padding:0 70px 0 12px}}#underquiz a{font-size:21px;padding:16px 14px}#underquiz a span{font-size:17px}html.poster #underquiz{display:none}@media print{#underquiz{display:none}}</style>
+<div id="underquiz"><a class="takequiz" href="https://matterdump.github.io/philquiz/" target="_blank" rel="noopener">Which philosopher are you closest to?<span>Take the quiz</span></a></div><div class="end"></div>
 <div id="zoom" role="group" aria-label="Zoom"><button id="plain" role="switch" aria-checked="false" hidden><i></i>Detail</button><button id="ach" aria-label="Achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><b>Badges</b></button><button id="sun"></button><button id="in" aria-label="Zoom in">+</button><button id="full" aria-label="Full size">100%</button><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-pressed="false">Fit</button></div>
 <div id="info" hidden><div id="grab" aria-hidden="true"></div><button id="close">Close</button><p id="say" aria-live="polite"></p><div id="con"></div></div>
 <script>/* phone layout: narrow screens, and phones held sideways */var PH=()=>innerWidth<=900||matchMedia('(max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse)').matches;
@@ -2845,6 +2847,8 @@ const pics=(M,c)=>{for(const k in RI)if(RI[k].some(i=>vis(i)&&M.includes(i)))svg
 const signs=(n,c)=>{for(const k in LB)if(LB[k]===n)svg.querySelector(`[data-t="${k}"]`)?.classList.add(c)};
 const at=(e,i)=>edge(e[0]===i?e[2]:e[0]).y;
 const link=(u,t)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;return a};
+// the big button to the quiz, shown once a survey question has been answered
+const quizBtn=()=>{const a=link(QUIZ,'Take the quiz');a.className='takequiz';return a};
 const more=(i,c)=>{if(grp(i))return;const n=NM[i],s=P[n][3],r=RP[i]||[],A=(t,u,x)=>[t,()=>0,u];
  if(AU[n])chips(cat(c,'','Wrote the Stanford articles'),AU[n].map(([u,t])=>A(t,'https://plato.stanford.edu/entries/'+u+'/')));
  const R=r.map(j=>A(RA[j][1],'https://plato.stanford.edu/entries/'+RA[j][0]+'/'));if(R.length)chips(cat(c,'','Related articles'),R);
@@ -4474,11 +4478,12 @@ const stepsFor = k => { const Q = STEPS[k]; if (!Q) return null;
     const q = el('p', 'ask', s.q); q.tabIndex = -1; const box = el('div', 'poll2'), after = el('div', 'after'); after.setAttribute('aria-live', 'polite'); const row = s.survey || (s.sv !== undefined && SV[s.sv]);
     const B = s.o.map((x, i) => { const b = btn('op', '', () => { if (box.classList.contains('tight') && T[n] === i) { box.classList.remove('tight'); return } T[n] = i; show(); tidy(); scene?.answer(i); if (Q.steps.every((_, j) => T[j] !== undefined)) document.dispatchEvent(new CustomEvent('ach',{detail:{id:k,box:after}})) }); b.append(el('span', 'ot', x)); b.setAttribute('aria-pressed', false); return b }); box.append(...B); const src = row && poll(row, box, B);
     const show = () => { const a = T[n]; box.classList.add('told'); box.classList.toggle('shown', !!row); B.forEach((o, i) => o.setAttribute('aria-pressed', i === a)); after.textContent = ''; let r = typeof s.r === 'function' ? (a ? s.r1 : s.r(T)) : s.r?.[a]; if (typeof r === 'function') r = r(T); if (!r && row) r = row[4][a] && `You’re with ${row[4][a][0]}% of philosophers.`; if (r) after.append(el('p', 'mine2', r)); after.append(el('p', 'say2', s.say)); if (src) after.append(src);
-      after.append(btn('see', n + 1 < N ? 'Next: ' + Q.steps[n + 1].n.replace(/^(The|A|Two) /, m => m.toLowerCase()) : Q.end.h, () => go(n + 1))) };
+      after.append(btn('see', n + 1 < N ? 'Next: ' + Q.steps[n + 1].n.replace(/^(The|A|Two) /, m => m.toLowerCase()) : Q.end.h, () => go(n + 1))); if (row && QUIZ) after.append(quizBtn()) };
     root.append(q, box, after); if (T[n] !== undefined) { show(); tidy(); scene?.answer(T[n], true) } };
   const foot0 = "Philippa Foot, “The Problem of Abortion and the Doctrine of the Double Effect” (1967)", thom0 = "Judith Jarvis Thomson, “The Trolley Problem” (1985)";
   const end = () => { for (const p of Q.end.p) root.append(el('p', 'para', p)); if (k === 'trolley') root.append(readIt('trolleyfoot', foot0), readIt('trolleythomson', thom0), play(k)); else root.append(readIt(k, Q.end.src));
     const did = Q.steps.map((s, i) => [s, i]).filter(([, i]) => T[i] !== undefined); if (did.length) { const y = el('div', 'yours'); y.append(el('b', '', 'What you said')); for (const [s, i] of did) { const b = btn('yr', '', () => go(i)); b.append(el('span', '', s.n), el('span', '', s.o[T[i]])); y.append(b) } root.append(y) }
+    if (QUIZ && did.some(([s]) => s.survey || s.sv !== undefined)) root.append(quizBtn());
     root.append(btn('again', 'Start again', () => { T.length = 0; go(0) })) };
   go(stepsAt.get(k) || 0, true); return root };
 
@@ -4491,7 +4496,7 @@ const told=new Map(),poll=k=>{const c=$('con'),el=(t,k,x)=>{const e=document.cre
   if(multi){const g=el('button','see','See what philosophers said');g.type='button';g.onclick=()=>{told.set(s,new Set(mark));show()};b.append(g)}
   const over=!multi&&all.reduce((a,q)=>a+q[0],0)>103;src.append(`${many.toLocaleString('en')} philosophers answered this in the `,link('https://survey2020.philpeople.org/survey/results/all','PhilPapers Survey of 2020'),`, where it was called “${asked}”`+(over?' Some chose more than one answer, so it adds up to more than 100%.':''));
   if(EX[SV[s][0]]){ab=document.createElement('details');ab.className='about';ab.append(el('summary','','About this question'),el('p','',EX[SV[s][0]]))}b.append(mine,...(ab?[ab]:[]),src);c.append(b);if(told.has(s))show();else end.hidden??=true});
- const line='See how your answers to philosophical questions compare with philosophers’';if(QUIZ)end.append(link(QUIZ,line));else end.append(el('b','',line+'.'),' The full quiz is coming soon.');end.hidden=!AK.some(([s])=>told.has(s));if(PLAY[k]&&k!=='trolley')c.append(play(k));c.append(end)};
+ const line='See how your answers to philosophical questions compare with philosophers’';if(QUIZ)end.append(line+'.',quizBtn());else end.append(el('b','',line+'.'),' The full quiz is coming soon.');end.hidden=!AK.some(([s])=>told.has(s));if(PLAY[k]&&k!=='trolley')c.append(play(k));c.append(end)};
 // a picture, a sign, an arrow or an age: its story, and the people or the label it belongs to
 const thing=q=>{const k=q.dataset.t;q.classList.add('on');if(q.matches(MV))motion.keep(q);svg.querySelectorAll(`[data-w="${k}"]`).forEach(x=>x.classList.add('on'));if(q.dataset.m){cur=+q.dataset.m;mark(cur)}if(LB[k]){const g=[...svg.querySelectorAll('.name')].find(g=>g.dataset.l===LB[k]);if(g)label(g,1)}else if(GR['#'+k])light(GR['#'+k],k);else if(RI[k]){veil();RI[k].filter(vis).forEach(i=>el(i).classList.add('to'))}else veil();svg.querySelectorAll('.an.on .a').forEach(a=>{const c=a.cloneNode();c.setAttribute('class','a lit');lk.append(c)});say(...Q[k],SJ[k]);srcs($('con'),k);if(k==='vienna')show(NM.indexOf('@vienna'));else if(GR['#'+k])folk(GR['#'+k],$('con'));else{const M=(RI[k]||[]).filter(vis);if(M.length)chips(cat($('con'),'','Goes with'),M.map(i=>[full(i),()=>visit(el(i))]));for(const n in GP)if(GP[n]===k){const g=GS.find(g=>g[0]===n),l=[...svg.querySelectorAll('.name')].find(g=>g.dataset.l===n);if(g||l)chips(cat($('con'),'','The group'),[[n,()=>g?gather(g):visit(l)]])}}poll(k)};
 // the moment before and the one after, since the list in the margin is behind the sidebar
@@ -4858,6 +4863,12 @@ const note=id=>{const q=QZ.find(x=>x[0]===id),m=MY.find(x=>x[0]===id),t=TE.find(
 let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(note).filter(Boolean);due=[];if(!list.length)return;if(I.hidden){say('','');$('say').textContent='';c.textContent='';I.hidden=false}$('say').prepend(...list);I.scrollTop=0};
 document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='object'?e.detail:{};if(!add(id))return;if(box){const n=note(id);if(n){box.prepend(n);requestAnimationFrame(()=>n.scrollIntoView({block:'nearest'}))}}else{due.push(id);clearTimeout(wait);wait=setTimeout(tellDue,120)}
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('ach').animate([{boxShadow:'inset 0 0 0 999px #ffffff00'},{boxShadow:'inset 0 0 0 999px #ffffffcc',offset:.3},{boxShadow:'inset 0 0 0 999px #ffffff00'}],{duration:900,iterations:2})})}
+// links from the quiz: #who=Name opens one person's profile, #matches=Name|Name lights those people up
+{const go=()=>{const m=/^#(who|matches)=(.+)$/.exec(location.hash);if(!m)return;let v;try{v=m[2].split('|').map(x=>plain(decodeURIComponent(x)))}catch{return}
+  const E=v.map(n=>G.find(g=>plain(g.dataset.n)===n)||G.find(g=>plain(P[g.dataset.n][0])===n)).filter(Boolean);if(!E.length)return;
+  document.dispatchEvent(new Event('found'));if(!low)mode(false);
+  if(m[1]==='who')visit(E[0]);else{const I=E.map(g=>NM.indexOf(g.dataset.n));need(...I);gather(['Your closest philosophers','Q','The people you came closest to in the quiz are lit up. Tap a name to read about them.',I])}snap()};
+ addEventListener('hashchange',go);const start=()=>setTimeout(go,300);document.readyState==='complete'?start():addEventListener('load',start)}
 }
 </script><script>{const P=on=>{document.documentElement.classList.toggle('poster',on);for(const g of document.querySelectorAll('#map [data-was]')){const r=g.querySelector('rect'),t=r.nextElementSibling;if(!g._big)g._big=[r.getAttribute('x'),r.getAttribute('y'),r.getAttribute('width'),r.getAttribute('height'),t.getAttribute('transform')];const[a,b]=g.dataset.was.split(';'),v=on?[...a.split(' '),b]:g._big;['x','y','width','height'].forEach((n,i)=>r.setAttribute(n,v[i]));t.setAttribute('transform',v[4])}},want=()=>/(^|[?&])poster\b/.test(location.search.slice(1))||location.hash==='#poster';
 P(want());addEventListener('hashchange',()=>P(want()));addEventListener('beforeprint',()=>P(true));addEventListener('afterprint',()=>P(want()));matchMedia('print').addEventListener?.('change',e=>P(e.matches||want()))}</script><style>
