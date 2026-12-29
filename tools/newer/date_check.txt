@@ -1,0 +1,114 @@
+DIFF entries_science.txt Dean Zimmerman | born 1962 | SEP: 1950
+OK   entries_ethics.txt Allen Buchanan | born 1948 | SEP: 1948
+OK   entries_ethics.txt Annette Baier | 1929–2012 | SEP: 1929–2012
+OK   entries_ethics.txt Brian Barry | 1936–2009 | SEP: 1936–2009
+OK   entries_ethics.txt Cass Sunstein | born 1954 | SEP: 1954
+OK   entries_ethics.txt Christian List | born 1973 | SEP: 1973
+OK   entries_ethics.txt Eva Feder Kittay | born 1946 | SEP: 1946
+OK   entries_ethics.txt Gary Watson | born 1943 | SEP: 1943
+OK   entries_ethics.txt Gerald Gaus | 1952–2020 | SEP: 1952–2020
+OK   entries_ethics.txt Jeff McMahan | born 1954 | SEP: 1954
+OK   entries_ethics.txt John Broome | born 1947 | SEP: 1947
+OK   entries_ethics.txt Jon Elster | born 1940 | SEP: 1940
+OK   entries_ethics.txt Jonathan Wolff | born 1959 | SEP: 1959
+OK   entries_ethics.txt Joshua Cohen | born 1951 | SEP: 1951
+OK   entries_ethics.txt Julia Driver | born 1961 | SEP: 1961
+OK   entries_ethics.txt Julian Savulescu | born 1963 | SEP: 1963
+OK   entries_ethics.txt Michael Huemer | born 1969 | SEP: 1969
+OK   entries_ethics.txt Michael Slote | born 1941 | SEP: 1941
+OK   entries_ethics.txt Norman Daniels | born 1942 | SEP: 1942
+OK   entries_ethics.txt Peter Unger | born 1942 | SEP: 1942
+OK   entries_ethics.txt R. Jay Wallace | born 1957 | SEP: 1957
+OK   entries_ethics.txt Rae Langton | born 1961 | SEP: 1961
+OK   entries_ethics.txt Richard Arneson | born 1945 | SEP: 1945
+OK   entries_ethics.txt Richard Kraut | born 1944 | SEP: 1944
+OK   entries_ethics.txt Robert Audi | born 1941 | SEP: 1941
+OK   entries_ethics.txt Robert Goodin | born 1950 | SEP: 1950
+OK   entries_ethics.txt Roger Crisp | born 1961 | SEP: 1961
+OK   entries_ethics.txt Roger Scruton | 1944–2020 | SEP: 1944–2020
+OK   entries_ethics.txt Rosalind Hursthouse | born 1943 | SEP: 1943
+OK   entries_ethics.txt Russ Shafer-Landau | born 1963 | SEP: 1963
+OK   entries_ethics.txt Samuel Scheffler | born 1951 | SEP: 1951
+OK   entries_ethics.txt Shelly Kagan | born 1956 | SEP: 1956
+OK   entries_ethics.txt Thomas Hurka | born 1952 | SEP: 1952
+OK   entries_ethics.txt Thomas Pogge | born 1953 | SEP: 1953
+OK   entries_history.txt Brian Leiter | born 1963 | SEP: 1963
+OK   entries_history.txt Frederick Beiser | born 1949 | SEP: 1949
+OK   entries_history.txt Jonathan Barnes | born 1942 | SEP: 1942
+OK   entries_history.txt Myles Burnyeat | 1939–2019 | SEP: 1939–2019
+OK   entries_history.txt P. M. S. Hacker | born 1939 | SEP: 1939
+OK   entries_history.txt Peter Adamson | born 1972 | SEP: 1972
+OK   entries_history.txt Richard Sorabji | born 1934 | SEP: 1934
+OK   entries_history.txt Steven Nadler | born 1958 | SEP: 1958
+OK   entries_history.txt Terence Irwin | born 1947 | SEP: 1947
+OK   entries_mind.txt Alfred Mele | born 1951 | SEP: 1951
+OK   entries_mind.txt Alva Noë | born 1964 | SEP: 1964
+OK   entries_mind.txt Colin McGinn | born 1950 | SEP: 1950
+OK   entries_mind.txt Dan Sperber | born 1942 | SEP: 1942
+OK   entries_mind.txt Derk Pereboom | born 1957 | SEP: 1957
+OK   entries_mind.txt Duncan Pritchard | born 1974 | SEP: 1974
+OK   entries_mind.txt Evan Thompson | born 1962 | SEP: 1962
+OK   entries_mind.txt François Recanati | born 1952 | SEP: 1952
+OK   entries_mind.txt Herman Cappelen | born 1967 | SEP: 1967
+OK   entries_mind.txt Hilary Kornblith | born 1954 | SEP: 1954
+OK   entries_mind.txt Hubert Dreyfus | 1929–2017 | SEP: 1929–2017
+OK   entries_mind.txt Jennifer Hornsby | born 1951 | SEP: 1951
+OK   entries_mind.txt Jennifer Lackey | born 1969 | SEP: 1969
+OK   entries_mind.txt John Doris | born 1963 | SEP: 1963
+OK   entries_mind.txt John Martin Fischer | born 1952 | SEP: 1952
+OK   entries_mind.txt Joseph Levine | born 1952 | SEP: 1952
+OK   entries_mind.txt Laurence BonJour | born 1943 | SEP: 1943
+OK   entries_mind.txt Linda Zagzebski | born 1946 | SEP: 1946
+OK   entries_mind.txt Louise Antony | born 1950 | SEP: 1950
+OK   entries_mind.txt Margaret Gilbert | born 1942 | SEP: 1942
+OK   entries_mind.txt Michael Bratman | born 1945 | SEP: 1945
+OK   entries_mind.txt Michael Tomasello | born 1950 | SEP: 1950
+OK   entries_mind.txt Neil Levy | born 1967 | SEP: 1967
+OK   entries_mind.txt Owen Flanagan | born 1949 | SEP: 1949
+OK   entries_mind.txt Paul Boghossian | born 1957 | SEP: 1957
+OK   entries_mind.txt Paul Horwich | born 1947 | SEP: 1947
+OK   entries_mind.txt Shaun Gallagher | born 1948 | SEP: 1948
+OK   entries_mind.txt Susan Hurley | 1954–2007 | SEP: 1954–2007
+OK   entries_mind.txt Susanna Siegel | born 1970 | SEP: 1970
+OK   entries_mind.txt Tamar Gendler | born 1965 | SEP: 1965
+OK   entries_mind.txt Tim Crane | born 1962 | SEP: 1962
+OK   entries_older.txt David Gauthier | 1932–2023 | SEP: 1932–2023
+OK   entries_older.txt John Finnis | born 1940 | SEP: 1940
+OK   entries_older.txt Larry Laudan | 1941–2022 | SEP: 1941–2022
+OK   entries_older.txt Michael Walzer | born 1935 | SEP: 1935
+OK   entries_older.txt Richard Dawkins | born 1941 | SEP: 1941
+OK   entries_religion.txt Graham Oppy | born 1960 | SEP: 1960
+OK   entries_religion.txt Gregory Currie | born 1950 | SEP: 1950
+OK   entries_religion.txt Jerrold Levinson | born 1948 | SEP: 1948
+OK   entries_religion.txt Kendall Walton | born 1939 | SEP: 1939
+OK   entries_religion.txt Marilyn McCord Adams | 1943–2017 | SEP: 1943–2017
+OK   entries_religion.txt Robert Merrihew Adams | 1937–2024 | SEP: 1937–2024
+OK   entries_religion.txt William Alston | 1921–2009 | SEP: 1921–2009
+OK   entries_science.txt Achille Varzi | born 1958 | SEP: 1958
+OK   entries_science.txt Alexander Rosenberg | born 1946 | SEP: 1946
+OK   entries_science.txt Amie Thomasson | born 1968 | SEP: 1968
+OK   entries_science.txt Angelika Kratzer | born 1948 | SEP: 1948
+OK   entries_science.txt Barry Loewer | born 1945 | SEP: 1945
+OK   entries_science.txt Barry Smith | born 1952 | SEP: 1952
+OK   entries_science.txt Bob Hale | 1945–2017 | SEP: 1945–2017
+OK   entries_science.txt Carl Craver | born 1967 | SEP: 1967
+OK   entries_science.txt Charles Parsons | 1933–2024 | SEP: 1933–2024
+OK   entries_science.txt Clark Glymour | born 1942 | SEP: 1942
+OK   entries_science.txt Craig Callender | born 1968 | SEP: 1968
+OK   entries_science.txt David Wallace | born 1976 | SEP: 1976
+OK   entries_science.txt George Boolos | 1940–1996 | SEP: 1940–1996
+OK   entries_science.txt Greg Restall | born 1969 | SEP: 1969
+OK   entries_science.txt Helen Beebee | born 1968 | SEP: 1968
+OK   entries_science.txt Huw Price | born 1953 | SEP: 1953
+OK   entries_science.txt JC Beall | born 1966 | SEP: 1966
+OK   entries_science.txt James Ladyman | born 1969 | SEP: 1969
+OK   entries_science.txt John Earman | born 1942 | SEP: 1942
+OK   entries_science.txt John Norton | born 1953 | SEP: 1953
+OK   entries_science.txt Judea Pearl | born 1936 | SEP: 1936
+OK   entries_science.txt Karen Bennett | born 1971 | SEP: 1971
+OK   entries_science.txt Paul Griffiths | born 1962 | SEP: 1962
+OK   entries_science.txt Paul Thagard | born 1950 | SEP: 1950
+OK   entries_science.txt Roger Penrose | born 1931 | SEP: 1931
+OK   entries_science.txt Samir Okasha | born 1971 | SEP: 1971
+OK   entries_science.txt Solomon Feferman | 1928–2016 | SEP: 1928–2016
+OK   entries_science.txt Øystein Linnebo | born 1971 | SEP: 1971

@@ -1,0 +1,151 @@
+{
+ "_about": "Changes to VID for people already on the map. replace: swap the Sugrue/Staloff intro for this one. add: append. All checked with YouTube oEmbed on Dec 29 2026. Agreed on Dec 29; apply with the new names' videos when the updated map is published. Update 02:32 UTC: Jared Henderson's article recommends Sugrue's lectures, so his six stay first and the specialist goes second (add_after_sugrue). Only Weber (Staloff) is replaced. Sugrue's Marcus Aurelius stays. Update 02:40 UTC: add_first puts a lecture at the top of a sheet, from the lecture list (Chomsky-Foucault debate; Korsgaard's Uehiro Lectures). Update 02:38 UTC: Korsgaard's Uehiro lecture goes second, after Interacting with Animals (user's wish).",
+ "replace": {
+  "Max Weber": [
+   0,
+   "https://www.youtube.com/watch?v=FWUXoj6kACk",
+   "Weber on Protestantism and Capitalism",
+   "Iván Szelényi, Yale"
+  ]
+ },
+ "add": {
+  "Rousseau": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=HFY6Kvardnw",
+    "Democracy and Participation: the Discourse",
+    "Steven Smith, Yale"
+   ]
+  ],
+  "Tocqueville": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=RtbZesUWMok",
+    "Democratic Statecraft: Democracy in America",
+    "Steven Smith, Yale"
+   ]
+  ],
+  "Bentham": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=kBdfcR-8hEY",
+    "The Moral Side of Murder",
+    "Michael Sandel, Harvard, Justice episode 1"
+   ]
+  ],
+  "J. S. Mill": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=0O2Rq4HJBxw",
+    "Putting a Price Tag on Life",
+    "Michael Sandel, Harvard, Justice episode 2"
+   ]
+  ],
+  "Rawls": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=VcL66zx_6No",
+    "What's a Fair Start?",
+    "Michael Sandel, Harvard, Justice episode 8"
+   ]
+  ],
+  "Hume": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=q6SYJpPNty8",
+    "Introduction to David Hume",
+    "Peter Millican, Oxford"
+   ]
+  ],
+  "Barthes": [
+   [
+    1,
+    "https://www.youtube.com/watch?v=S7e257tlw7Y",
+    "Radioscopie",
+    "1973 radio interview, in French"
+   ]
+  ],
+  "Korsgaard": [
+   [
+    1,
+    "https://www.youtube.com/watch?v=ZPr-xf143kE",
+    "Fellow Creatures",
+    "First of her 2014 Uehiro Lectures, audio"
+   ]
+  ]
+ },
+ "kept_sugrue_staloff": [
+  "Marcus Aurelius",
+  "Augustine",
+  "Erasmus",
+  "Pascal",
+  "Voltaire",
+  "Luther",
+  "Comte",
+  "Meister Eckhart",
+  "Barthes",
+  "Lyotard",
+  "Thomas More",
+  "Vico"
+ ],
+ "add_after_sugrue": {
+  "Machiavelli": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=u2FANdhTDyI",
+    "New Modes and Orders: The Prince",
+    "Steven Smith, Yale, lecture 10"
+   ]
+  ],
+  "Hobbes": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=Y3S1uqgGfB4",
+    "The Sovereign State: Leviathan",
+    "Steven Smith, Yale, first of three lectures"
+   ]
+  ],
+  "Burke": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=hkDqadw-fJE",
+    "The Burkean Outlook",
+    "Ian Shapiro, Yale"
+   ]
+  ],
+  "Montesquieu": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=vUGIt7bkdy8",
+    "On The Spirit of the Laws",
+    "Harvey Mansfield, Harvard, in conversation"
+   ]
+  ],
+  "Kierkegaard": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=dKIWraaouu4",
+    "Fear and Trembling",
+    "Hubert Dreyfus, Berkeley lecture"
+   ]
+  ],
+  "Dostoevsky": [
+   [
+    0,
+    "https://www.youtube.com/watch?v=usxvyf3xqcQ",
+    "The Brothers Karamazov",
+    "Hubert Dreyfus, Berkeley lecture"
+   ]
+  ]
+ },
+ "add_first": {
+  "Chomsky": [
+   [
+    1,
+    "https://www.youtube.com/watch?v=xpVQ3l5P0A4",
+    "Power versus Justice",
+    "1971, debate with Michel Foucault"
+   ]
+  ]
+ }
+}

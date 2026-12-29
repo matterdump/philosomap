@@ -1,0 +1,4332 @@
+[
+{
+"key": "Dreyfus",
+"full": "Hubert Dreyfus",
+"dates": "1929–2017",
+"st": "phen",
+"yr": 1972.0,
+"x": 1034.0,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Midgley",
+"full": "Mary Midgley",
+"dates": "1919–2018",
+"st": "ethics",
+"yr": 1978.0,
+"x": 2117.4,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Elster",
+"full": "Jon Elster",
+"dates": "born 1940",
+"st": "ethics",
+"yr": 1979.0,
+"x": 2274.3,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Serres",
+"full": "Michel Serres",
+"dates": "1930–2019",
+"st": "france",
+"yr": 1980.0,
+"x": 632.6,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Hacker",
+"full": "P. M. S. Hacker",
+"dates": "born 1939",
+"st": "analytic",
+"yr": 1980.0,
+"x": 1647.8,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Lakoff",
+"full": "George Lakoff",
+"dates": "born 1941",
+"st": "analytic",
+"yr": 1980.0,
+"x": 1575.8,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Sloterdijk",
+"full": "Peter Sloterdijk",
+"dates": "born 1947",
+"st": "phen",
+"yr": 1983.0,
+"x": 1030.4,
+"y": 4345.87,
+"older": false
+},
+{
+"key": "Eagleton",
+"full": "Terry Eagleton",
+"dates": "born 1943",
+"st": "crit",
+"yr": 1983.0,
+"x": 1237.2,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Hauerwas",
+"full": "Stanley Hauerwas",
+"dates": "born 1940",
+"st": "ethics",
+"yr": 1983.0,
+"x": 2032.5,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Bernstein",
+"full": "Richard Bernstein",
+"dates": "1932–2022",
+"st": "prag",
+"yr": 1983.0,
+"x": 2458.8,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Guha",
+"full": "Ranajit Guha",
+"dates": "1923–2023",
+"st": "india",
+"yr": 1983.0,
+"x": 354.6,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Nandy",
+"full": "Ashis Nandy",
+"dates": "born 1937",
+"st": "india",
+"yr": 1983.0,
+"x": 353.7,
+"y": 4345.87,
+"older": false
+},
+{
+"key": "Arkoun",
+"full": "Mohammed Arkoun",
+"dates": "1928–2010",
+"st": "islam",
+"yr": 1984.0,
+"x": 468.0,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Mouffe",
+"full": "Chantal Mouffe",
+"dates": "born 1943",
+"st": "crit",
+"yr": 1985.0,
+"x": 1237.8,
+"y": 4345.87,
+"older": false
+},
+{
+"key": "Laclau",
+"full": "Ernesto Laclau",
+"dates": "1935–2014",
+"st": "crit",
+"yr": 1985.0,
+"x": 1309.8,
+"y": 4345.87,
+"older": false
+},
+{
+"key": "Nehamas",
+"full": "Alexander Nehamas",
+"dates": "born 1946",
+"st": "phen",
+"yr": 1985.0,
+"x": 1032.3,
+"y": 4369.87,
+"older": false
+},
+{
+"key": "Ngũgĩ",
+"full": "Ngũgĩ wa Thiong'o",
+"dates": "1938–2025",
+"st": "africa",
+"yr": 1986.0,
+"x": 2610.6,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Unger",
+"full": "Roberto Unger",
+"dates": "born 1947",
+"st": "crit",
+"yr": 1987.0,
+"x": 1311.9,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Bratman",
+"full": "Michael Bratman",
+"dates": "born 1945",
+"st": "analytic",
+"yr": 1987.0,
+"x": 1724.9,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Spillers",
+"full": "Hortense Spillers",
+"dates": "born 1942",
+"st": "africa",
+"yr": 1987.0,
+"x": 2606.7,
+"y": 4541.87,
+"older": false
+},
+{
+"key": "Bell",
+"full": "Derrick Bell",
+"dates": "1930–2011",
+"st": "africa",
+"yr": 1987.0,
+"x": 2557.5,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Shiva",
+"full": "Vandana Shiva",
+"dates": "born 1952",
+"st": "india",
+"yr": 1988.0,
+"x": 353.7,
+"y": 4369.87,
+"older": false
+},
+{
+"key": "Kagan",
+"full": "Shelly Kagan",
+"dates": "born 1956",
+"st": "ethics",
+"yr": 1989.0,
+"x": 2341.2,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Pippin",
+"full": "Robert Pippin",
+"dates": "born 1948",
+"st": "phen",
+"yr": 1989.0,
+"x": 1032.1,
+"y": 4393.87,
+"older": false
+},
+{
+"key": "McGinn",
+"full": "Colin McGinn",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 1989.0,
+"x": 1503.8,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Sedgwick",
+"full": "Eve Kosofsky Sedgwick",
+"dates": "1950–2009",
+"st": "struct",
+"yr": 1990.0,
+"x": 812.6,
+"y": 4325.87,
+"older": false
+},
+{
+"key": "Burnyeat",
+"full": "Myles Burnyeat",
+"dates": "1939–2019",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1808.0,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Walton",
+"full": "Kendall Walton",
+"dates": "born 1939",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1431.8,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Carroll",
+"full": "Noël Carroll",
+"dates": "born 1947",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1892.9,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Milbank",
+"full": "John Milbank",
+"dates": "born 1952",
+"st": "struct",
+"yr": 1990.0,
+"x": 789.3,
+"y": 4413.87,
+"older": false
+},
+{
+"key": "Abu Zayd",
+"full": "Nasr Abu Zayd",
+"dates": "1943–2010",
+"st": "islam",
+"yr": 1990.0,
+"x": 466.2,
+"y": 4345.87,
+"older": false
+},
+{
+"key": "Balibar",
+"full": "Étienne Balibar",
+"dates": "born 1942",
+"st": "struct",
+"yr": 1991.0,
+"x": 753.2,
+"y": 4461.74,
+"older": false
+},
+{
+"key": "Jameson",
+"full": "Fredric Jameson",
+"dates": "1934–2024",
+"st": "crit",
+"yr": 1991.0,
+"x": 1187.9,
+"y": 4369.74,
+"older": false
+},
+{
+"key": "Diamond",
+"full": "Cora Diamond",
+"dates": "born 1937",
+"st": "ethics",
+"yr": 1991.0,
+"x": 2121.5,
+"y": 4345.74,
+"older": false
+},
+{
+"key": "Varela",
+"full": "Francisco Varela",
+"dates": "1946–2001",
+"st": "phen",
+"yr": 1991.0,
+"x": 960.1,
+"y": 4393.74,
+"older": false
+},
+{
+"key": "Alston",
+"full": "William Alston",
+"dates": "1921–2009",
+"st": "analytic",
+"yr": 1991.0,
+"x": 1730.0,
+"y": 4345.74,
+"older": false
+},
+{
+"key": "Fukuyama",
+"full": "Francis Fukuyama",
+"dates": "born 1952",
+"st": "ethics",
+"yr": 1992.0,
+"x": 2036.3,
+"y": 4349.48,
+"older": false
+},
+{
+"key": "Groys",
+"full": "Boris Groys",
+"dates": "born 1947",
+"st": "struct",
+"yr": 1992.0,
+"x": 887.1,
+"y": 4337.48,
+"older": false
+},
+{
+"key": "Wadud",
+"full": "Amina Wadud",
+"dates": "born 1952",
+"st": "islam",
+"yr": 1992.0,
+"x": 468.8,
+"y": 4369.48,
+"older": false
+},
+{
+"key": "Land",
+"full": "Nick Land",
+"dates": "born 1962",
+"st": "struct",
+"yr": 1993.0,
+"x": 726.0,
+"y": 4413.22,
+"older": false
+},
+{
+"key": "Langton",
+"full": "Rae Langton",
+"dates": "born 1961",
+"st": "ethics",
+"yr": 1993.0,
+"x": 2165.5,
+"y": 4393.22,
+"older": false
+},
+{
+"key": "Plumwood",
+"full": "Val Plumwood",
+"dates": "1939–2008",
+"st": "ethics",
+"yr": 1993.0,
+"x": 2080.6,
+"y": 4393.22,
+"older": false
+},
+{
+"key": "Haack",
+"full": "Susan Haack",
+"dates": "born 1945",
+"st": "analytic",
+"yr": 1993.0,
+"x": 1476.5,
+"y": 4381.22,
+"older": false
+},
+{
+"key": "Chatterjee",
+"full": "Partha Chatterjee",
+"dates": "born 1947",
+"st": "india",
+"yr": 1993.0,
+"x": 355.2,
+"y": 4393.22,
+"older": false
+},
+{
+"key": "Gilroy",
+"full": "Paul Gilroy",
+"dates": "born 1956",
+"st": "africa",
+"yr": 1993.0,
+"x": 2644.8,
+"y": 4349.22,
+"older": false
+},
+{
+"key": "Grosz",
+"full": "Elizabeth Grosz",
+"dates": "born 1952",
+"st": "struct",
+"yr": 1994.0,
+"x": 737.2,
+"y": 4332.96,
+"older": false
+},
+{
+"key": "Baier",
+"full": "Annette Baier",
+"dates": "1929–2012",
+"st": "ethics",
+"yr": 1994.0,
+"x": 2003.4,
+"y": 4404.96,
+"older": false
+},
+{
+"key": "Damasio",
+"full": "Antonio Damasio",
+"dates": "born 1944",
+"st": "analytic",
+"yr": 1994.0,
+"x": 1453.3,
+"y": 4404.96,
+"older": false
+},
+{
+"key": "Bhabha",
+"full": "Homi K. Bhabha",
+"dates": "born 1949",
+"st": "struct",
+"yr": 1994.0,
+"x": 754.1,
+"y": 4484.96,
+"older": false
+},
+{
+"key": "Tully",
+"full": "James Tully",
+"dates": "born 1946",
+"st": "ethics",
+"yr": 1995.0,
+"x": 1997.2,
+"y": 4428.7,
+"older": false
+},
+{
+"key": "Margalit",
+"full": "Avishai Margalit",
+"dates": "born 1939",
+"st": "ethics",
+"yr": 1996.0,
+"x": 2162.2,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Peter Unger",
+"full": "Peter Unger",
+"dates": "born 1942",
+"st": "ethics",
+"yr": 1996.0,
+"x": 2057.5,
+"y": 4460.44,
+"older": false
+},
+{
+"key": "Gutmann",
+"full": "Amy Gutmann",
+"dates": "born 1949",
+"st": "ethics",
+"yr": 1996.0,
+"x": 2168.9,
+"y": 4476.44,
+"older": false
+},
+{
+"key": "Zagzebski",
+"full": "Linda Zagzebski",
+"dates": "born 1946",
+"st": "analytic",
+"yr": 1996.0,
+"x": 1493.1,
+"y": 4444.44,
+"older": false
+},
+{
+"key": "Price",
+"full": "Huw Price",
+"dates": "born 1953",
+"st": "analytic",
+"yr": 1996.0,
+"x": 1880.6,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Jullien",
+"full": "François Jullien",
+"dates": "born 1951",
+"st": "china",
+"yr": 1996.0,
+"x": 86.7,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Cavarero",
+"full": "Adriana Cavarero",
+"dates": "born 1947",
+"st": "france",
+"yr": 1997.0,
+"x": 630.6,
+"y": 4476.179999999999,
+"older": false
+},
+{
+"key": "Caputo",
+"full": "John D. Caputo",
+"dates": "born 1940",
+"st": "struct",
+"yr": 1997.0,
+"x": 886.1,
+"y": 4460.179999999999,
+"older": false
+},
+{
+"key": "Maddy",
+"full": "Penelope Maddy",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 1997.0,
+"x": 1712.4,
+"y": 4476.179999999999,
+"older": false
+},
+{
+"key": "Galison",
+"full": "Peter Galison",
+"dates": "born 1955",
+"st": "analytic",
+"yr": 1997.0,
+"x": 1782.6,
+"y": 4476.179999999999,
+"older": false
+},
+{
+"key": "James C. Scott",
+"full": "James C. Scott",
+"dates": "1936–2024",
+"st": "ethics",
+"yr": 1998.0,
+"x": 2168.5,
+"y": 4499.92,
+"older": false
+},
+{
+"key": "Hurley",
+"full": "Susan Hurley",
+"dates": "1954–2007",
+"st": "analytic",
+"yr": 1998.0,
+"x": 1729.5,
+"y": 4499.92,
+"older": false
+},
+{
+"key": "BonJour",
+"full": "Laurence BonJour",
+"dates": "born 1943",
+"st": "analytic",
+"yr": 1998.0,
+"x": 1644.5,
+"y": 4519.92,
+"older": false
+},
+{
+"key": "Hayles",
+"full": "N. Katherine Hayles",
+"dates": "born 1943",
+"st": "struct",
+"yr": 1999.0,
+"x": 814.1,
+"y": 4523.66,
+"older": false
+},
+{
+"key": "Hursthouse",
+"full": "Rosalind Hursthouse",
+"dates": "born 1943",
+"st": "ethics",
+"yr": 1999.0,
+"x": 2040.1,
+"y": 4503.66,
+"older": false
+},
+{
+"key": "Kittay",
+"full": "Eva Feder Kittay",
+"dates": "born 1946",
+"st": "ethics",
+"yr": 1999.0,
+"x": 2169.6,
+"y": 4523.66,
+"older": false
+},
+{
+"key": "Glover",
+"full": "Jonathan Glover",
+"dates": "born 1941",
+"st": "ethics",
+"yr": 1999.0,
+"x": 2055.6,
+"y": 4547.66,
+"older": false
+},
+{
+"key": "Gopnik",
+"full": "Alison Gopnik",
+"dates": "born 1955",
+"st": "analytic",
+"yr": 1999.0,
+"x": 1717.4,
+"y": 4523.66,
+"older": false
+},
+{
+"key": "Marilyn Adams",
+"full": "Marilyn McCord Adams",
+"dates": "1943–2017",
+"st": "analytic",
+"yr": 1999.0,
+"x": 1435.0,
+"y": 4543.66,
+"older": false
+},
+{
+"key": "Robert Adams",
+"full": "Robert Merrihew Adams",
+"dates": "1937–2024",
+"st": "analytic",
+"yr": 1999.0,
+"x": 1873.9,
+"y": 4543.66,
+"older": false
+},
+{
+"key": "Tuhiwai Smith",
+"full": "Linda Tuhiwai Smith",
+"dates": "born 1950",
+"st": "prag",
+"yr": 1999.0,
+"x": 2455.7,
+"y": 4559.66,
+"older": false
+},
+{
+"key": "Hardt",
+"full": "Michael Hardt",
+"dates": "born 1960",
+"st": "crit",
+"yr": 2000.0,
+"x": 1190.4,
+"y": 4547.4,
+"older": false
+},
+{
+"key": "Bauman",
+"full": "Zygmunt Bauman",
+"dates": "1925–2017",
+"st": "crit",
+"yr": 2000.0,
+"x": 1195.4,
+"y": 4571.4,
+"older": false
+},
+{
+"key": "Pearl",
+"full": "Judea Pearl",
+"dates": "born 1936",
+"st": "analytic",
+"yr": 2000.0,
+"x": 1472.2,
+"y": 4567.4,
+"older": false
+},
+{
+"key": "Virno",
+"full": "Paolo Virno",
+"dates": "born 1952",
+"st": "crit",
+"yr": 2001.0,
+"x": 1310.4,
+"y": 4561.36,
+"older": false
+},
+{
+"key": "Savulescu",
+"full": "Julian Savulescu",
+"dates": "born 1963",
+"st": "ethics",
+"yr": 2001.0,
+"x": 2166.8,
+"y": 4569.36,
+"older": false
+},
+{
+"key": "Barry",
+"full": "Brian Barry",
+"dates": "1936–2009",
+"st": "ethics",
+"yr": 2001.0,
+"x": 2086.4,
+"y": 4569.36,
+"older": false
+},
+{
+"key": "Pereboom",
+"full": "Derk Pereboom",
+"dates": "born 1957",
+"st": "analytic",
+"yr": 2001.0,
+"x": 1559.5,
+"y": 4569.36,
+"older": false
+},
+{
+"key": "Esposito",
+"full": "Roberto Esposito",
+"dates": "born 1950",
+"st": "france",
+"yr": 2002.0,
+"x": 630.6,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Massumi",
+"full": "Brian Massumi",
+"dates": "born 1956",
+"st": "struct",
+"yr": 2002.0,
+"x": 843.2,
+"y": 4615.32,
+"older": false
+},
+{
+"key": "Pogge",
+"full": "Thomas Pogge",
+"dates": "born 1953",
+"st": "ethics",
+"yr": 2002.0,
+"x": 2164.4,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Gray",
+"full": "John Gray",
+"dates": "born 1948",
+"st": "ethics",
+"yr": 2002.0,
+"x": 2219.3,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Leiter",
+"full": "Brian Leiter",
+"dates": "born 1963",
+"st": "phen",
+"yr": 2002.0,
+"x": 1021.6,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Neiman",
+"full": "Susan Neiman",
+"dates": "born 1955",
+"st": "ethics",
+"yr": 2002.0,
+"x": 2097.5,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Metzinger",
+"full": "Thomas Metzinger",
+"dates": "born 1958",
+"st": "analytic",
+"yr": 2003.0,
+"x": 1792.5,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Knobe",
+"full": "Joshua Knobe",
+"dates": "born 1974",
+"st": "analytic",
+"yr": 2003.0,
+"x": 1484.1,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Moten",
+"full": "Fred Moten",
+"dates": "born 1962",
+"st": "africa",
+"yr": 2003.0,
+"x": 2567.4,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Malabou",
+"full": "Catherine Malabou",
+"dates": "born 1959",
+"st": "struct",
+"yr": 2004.0,
+"x": 765.1,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Federici",
+"full": "Silvia Federici",
+"dates": "born 1942",
+"st": "crit",
+"yr": 2004.0,
+"x": 1235.6,
+"y": 4647.24,
+"older": false
+},
+{
+"key": "Cassin",
+"full": "Barbara Cassin",
+"dates": "born 1947",
+"st": "france",
+"yr": 2004.0,
+"x": 632.4,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Noë",
+"full": "Alva Noë",
+"dates": "born 1964",
+"st": "analytic",
+"yr": 2004.0,
+"x": 1491.9,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Zahavi",
+"full": "Dan Zahavi",
+"dates": "born 1967",
+"st": "phen",
+"yr": 2005.0,
+"x": 1027.5,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Descola",
+"full": "Philippe Descola",
+"dates": "born 1949",
+"st": "struct",
+"yr": 2005.0,
+"x": 813.1,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "DeLanda",
+"full": "Manuel DeLanda",
+"dates": "born 1952",
+"st": "struct",
+"yr": 2006.0,
+"x": 735.1,
+"y": 4659.16,
+"older": false
+},
+{
+"key": "Benatar",
+"full": "David Benatar",
+"dates": "born 1966",
+"st": "ethics",
+"yr": 2006.0,
+"x": 2150.5,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Street",
+"full": "Sharon Street",
+"dates": "born 1973",
+"st": "ethics",
+"yr": 2006.0,
+"x": 2295.4,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Boghossian",
+"full": "Paul Boghossian",
+"dates": "born 1957",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1521.6,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Lear",
+"full": "Jonathan Lear",
+"dates": "born 1948",
+"st": "phen",
+"yr": 2006.0,
+"x": 1029.3,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Forst",
+"full": "Rainer Forst",
+"dates": "born 1964",
+"st": "crit",
+"yr": 2007.0,
+"x": 1238.3,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Critchley",
+"full": "Simon Critchley",
+"dates": "born 1960",
+"st": "phen",
+"yr": 2007.0,
+"x": 1030.8,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Kamm",
+"full": "Frances Kamm",
+"dates": "born 1948",
+"st": "ethics",
+"yr": 2007.0,
+"x": 2105.2,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Slote",
+"full": "Michael Slote",
+"dates": "born 1941",
+"st": "ethics",
+"yr": 2007.0,
+"x": 2050.3,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Evan Thompson",
+"full": "Evan Thompson",
+"dates": "born 1962",
+"st": "phen",
+"yr": 2007.0,
+"x": 1027.2,
+"y": 4725.12,
+"older": false
+},
+{
+"key": "Daston",
+"full": "Lorraine Daston",
+"dates": "born 1951",
+"st": "analytic",
+"yr": 2007.0,
+"x": 1621.1,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Ladyman",
+"full": "James Ladyman",
+"dates": "born 1969",
+"st": "analytic",
+"yr": 2007.0,
+"x": 1548.2,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Ferreira da Silva",
+"full": "Denise Ferreira da Silva",
+"dates": "born 1963",
+"st": "africa",
+"yr": 2007.0,
+"x": 2606.75,
+"y": 4725.12,
+"older": false
+},
+{
+"key": "Preciado",
+"full": "Paul B. Preciado",
+"dates": "born 1970",
+"st": "struct",
+"yr": 2008.0,
+"x": 866.2,
+"y": 4707.08,
+"older": false
+},
+{
+"key": "Geuss",
+"full": "Raymond Geuss",
+"dates": "born 1946",
+"st": "crit",
+"yr": 2008.0,
+"x": 1238.3,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Zupančič",
+"full": "Alenka Zupančič",
+"dates": "born 1966",
+"st": "struct",
+"yr": 2008.0,
+"x": 800.2,
+"y": 4743.08,
+"older": false
+},
+{
+"key": "Sunstein",
+"full": "Cass Sunstein",
+"dates": "born 1954",
+"st": "ethics",
+"yr": 2008.0,
+"x": 2143.6,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Wolin",
+"full": "Sheldon Wolin",
+"dates": "1922–2015",
+"st": "ethics",
+"yr": 2008.0,
+"x": 2068.3,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Fisher",
+"full": "Mark Fisher",
+"dates": "1968–2017",
+"st": "crit",
+"yr": 2009.0,
+"x": 1237.4,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Berardi",
+"full": "Franco Berardi",
+"dates": "born 1949",
+"st": "crit",
+"yr": 2009.0,
+"x": 1248.5,
+"y": 4677.04,
+"older": false
+},
+{
+"key": "McMahan",
+"full": "Jeff McMahan",
+"dates": "born 1954",
+"st": "ethics",
+"yr": 2009.0,
+"x": 2168.5,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Tomasello",
+"full": "Michael Tomasello",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1642.4,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Viveiros de Castro",
+"full": "Eduardo Viveiros de Castro",
+"dates": "born 1951",
+"st": "latam",
+"yr": 2009.0,
+"x": 2766.35,
+"y": 4813.04,
+"older": false
+},
+{
+"key": "Bennett",
+"full": "Jane Bennett",
+"dates": "born 1957",
+"st": "struct",
+"yr": 2010.0,
+"x": 801.1,
+"y": 4767.0,
+"older": false
+},
+{
+"key": "McCloskey",
+"full": "Deirdre McCloskey",
+"dates": "born 1942",
+"st": "ethics",
+"yr": 2010.0,
+"x": 2166.7,
+"y": 4767.0,
+"older": false
+},
+{
+"key": "Erik Olin Wright",
+"full": "Erik Olin Wright",
+"dates": "1947–2019",
+"st": "crit",
+"yr": 2010.0,
+"x": 1234.4,
+"y": 4843.0,
+"older": false
+},
+{
+"key": "Friston",
+"full": "Karl Friston",
+"dates": "born 1959",
+"st": "analytic",
+"yr": 2010.0,
+"x": 1746.2,
+"y": 4767.0,
+"older": false
+},
+{
+"key": "Rivera Cusicanqui",
+"full": "Silvia Rivera Cusicanqui",
+"dates": "born 1949",
+"st": "latam",
+"yr": 2010.0,
+"x": 2766.35,
+"y": 4835.0,
+"older": false
+},
+{
+"key": "Wilderson",
+"full": "Frank Wilderson III",
+"dates": "born 1956",
+"st": "africa",
+"yr": 2010.0,
+"x": 2605.7,
+"y": 4767.0,
+"older": false
+},
+{
+"key": "Berlant",
+"full": "Lauren Berlant",
+"dates": "1957–2021",
+"st": "crit",
+"yr": 2011.0,
+"x": 1236.5,
+"y": 4864.96,
+"older": false
+},
+{
+"key": "Floridi",
+"full": "Luciano Floridi",
+"dates": "born 1964",
+"st": "analytic",
+"yr": 2011.0,
+"x": 1602.2,
+"y": 4788.96,
+"older": false
+},
+{
+"key": "Haidt",
+"full": "Jonathan Haidt",
+"dates": "born 1963",
+"st": "analytic",
+"yr": 2012.0,
+"x": 1610.0,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Wallace",
+"full": "David Wallace",
+"dates": "born 1976",
+"st": "analytic",
+"yr": 2012.0,
+"x": 1542.2,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Morton",
+"full": "Timothy Morton",
+"dates": "born 1968",
+"st": "struct",
+"yr": 2013.0,
+"x": 790.0,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Scheffler",
+"full": "Samuel Scheffler",
+"dates": "born 1951",
+"st": "ethics",
+"yr": 2013.0,
+"x": 2166.7,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Broome",
+"full": "John Broome",
+"dates": "born 1947",
+"st": "ethics",
+"yr": 2013.0,
+"x": 2253.4,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Greene",
+"full": "Joshua Greene",
+"dates": "born 1974",
+"st": "analytic",
+"yr": 2013.0,
+"x": 1645.1,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "David Bentley Hart",
+"full": "David Bentley Hart",
+"dates": "born 1965",
+"st": "analytic",
+"yr": 2013.0,
+"x": 1514.3,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Hallaq",
+"full": "Wael Hallaq",
+"dates": "born 1955",
+"st": "islam",
+"yr": 2013.0,
+"x": 467.9,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Kimmerer",
+"full": "Robin Wall Kimmerer",
+"dates": "born 1953",
+"st": "prag",
+"yr": 2013.0,
+"x": 2458.2,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Piper",
+"full": "Adrian Piper",
+"dates": "born 1948",
+"st": "africa",
+"yr": 2013.0,
+"x": 2609.3,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Scruton",
+"full": "Roger Scruton",
+"dates": "1944–2020",
+"st": "ethics",
+"yr": 2014.0,
+"x": 2168.5,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Danielle Allen",
+"full": "Danielle Allen",
+"dates": "born 1971",
+"st": "ethics",
+"yr": 2014.0,
+"x": 2054.2,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Coulthard",
+"full": "Glen Coulthard",
+"dates": "born 1974",
+"st": "prag",
+"yr": 2014.0,
+"x": 2457.3,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Sousa Santos",
+"full": "Boaventura de Sousa Santos",
+"dates": "born 1940",
+"st": "latam",
+"yr": 2014.0,
+"x": 2768.9,
+"y": 4858.84,
+"older": false
+},
+{
+"key": "Brown",
+"full": "Wendy Brown",
+"dates": "born 1955",
+"st": "crit",
+"yr": 2015.0,
+"x": 1304.3,
+"y": 4876.8,
+"older": false
+},
+{
+"key": "Rosa",
+"full": "Hartmut Rosa",
+"dates": "born 1965",
+"st": "crit",
+"yr": 2016.0,
+"x": 1239.2,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Hui",
+"full": "Yuk Hui",
+"dates": "born 1985",
+"st": "china",
+"yr": 2016.0,
+"x": 84.3,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Misak",
+"full": "Cheryl Misak",
+"dates": "born 1958",
+"st": "prag",
+"yr": 2016.0,
+"x": 2454.9,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Shahab Ahmed",
+"full": "Shahab Ahmed",
+"dates": "1966–2015",
+"st": "islam",
+"yr": 2016.0,
+"x": 468.35,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Christina Sharpe",
+"full": "Christina Sharpe",
+"dates": "born 1965",
+"st": "africa",
+"yr": 2016.0,
+"x": 2605.4,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Callard",
+"full": "Agnes Callard",
+"dates": "born 1976",
+"st": "analytic",
+"yr": 2018.0,
+"x": 1542.2,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Goff",
+"full": "Philip Goff",
+"dates": "born 1978",
+"st": "analytic",
+"yr": 2019.0,
+"x": 1556.9,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Ord",
+"full": "Toby Ord",
+"dates": "born 1979",
+"st": "ethics",
+"yr": 2020.0,
+"x": 2166.1,
+"y": 4986.6,
+"older": false
+},
+{
+"key": "Nguyen",
+"full": "C. Thi Nguyen",
+"dates": "born 1970s",
+"st": "analytic",
+"yr": 2020.0,
+"x": 1657.1,
+"y": 4986.6,
+"older": false
+},
+{
+"key": "Táíwò",
+"full": "Olúfẹ́mi O. Táíwò",
+"dates": "born 1990",
+"st": "africa",
+"yr": 2022.0,
+"x": 2609.3,
+"y": 5015.581818181819,
+"older": false
+},
+{
+"key": "Henrich",
+"full": "Dieter Henrich",
+"dates": "1927–2022",
+"st": "phen",
+"yr": 1966.0,
+"x": 966.3,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Partee",
+"full": "Barbara Partee",
+"dates": "born 1940",
+"st": "analytic",
+"yr": 1975.0,
+"x": 1372.1,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Cacciari",
+"full": "Massimo Cacciari",
+"dates": "born 1944",
+"st": "france",
+"yr": 1976.0,
+"x": 627.1,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Beitz",
+"full": "Charles Beitz",
+"dates": "born 1949",
+"st": "ethics",
+"yr": 1979.0,
+"x": 1965.4,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Barnes",
+"full": "Jonathan Barnes",
+"dates": "born 1942",
+"st": "analytic",
+"yr": 1979.0,
+"x": 1370.9,
+"y": 4337.87,
+"older": false
+},
+{
+"key": "Craig",
+"full": "William Lane Craig",
+"dates": "born 1949",
+"st": "analytic",
+"yr": 1979.0,
+"x": 1547.4,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Mansbridge",
+"full": "Jane Mansbridge",
+"dates": "born 1939",
+"st": "ethics",
+"yr": 1980.0,
+"x": 2271.9,
+"y": 4365.87,
+"older": false
+},
+{
+"key": "Hanafi",
+"full": "Hassan Hanafi",
+"dates": "1935–2021",
+"st": "islam",
+"yr": 1981.0,
+"x": 468.2,
+"y": 4413.87,
+"older": false
+},
+{
+"key": "Kratzer",
+"full": "Angelika Kratzer",
+"dates": "born 1948",
+"st": "analytic",
+"yr": 1981.0,
+"x": 1499.7,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Villoro",
+"full": "Luis Villoro",
+"dates": "1922–2014",
+"st": "latam",
+"yr": 1982.0,
+"x": 2766.4,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Sorabji",
+"full": "Richard Sorabji",
+"dates": "born 1934",
+"st": "analytic",
+"yr": 1983.0,
+"x": 1793.7,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Levine",
+"full": "Joseph Levine",
+"dates": "born 1952",
+"st": "analytic",
+"yr": 1983.0,
+"x": 1448.6,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Keller",
+"full": "Evelyn Fox Keller",
+"dates": "1936–2023",
+"st": "analytic",
+"yr": 1983.0,
+"x": 1844.6,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Khatibi",
+"full": "Abdelkebir Khatibi",
+"dates": "1938–2009",
+"st": "islam",
+"yr": 1983.0,
+"x": 465.4,
+"y": 4449.87,
+"older": false
+},
+{
+"key": "Boolos",
+"full": "George Boolos",
+"dates": "1940–1996",
+"st": "analytic",
+"yr": 1984.0,
+"x": 1892.6,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Boxill",
+"full": "Bernard Boxill",
+"dates": "born 1937",
+"st": "africa",
+"yr": 1984.0,
+"x": 2664.0,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Gauchet",
+"full": "Marcel Gauchet",
+"dates": "born 1946",
+"st": "france",
+"yr": 1985.0,
+"x": 629.8,
+"y": 4357.87,
+"older": false
+},
+{
+"key": "Goodin",
+"full": "Robert Goodin",
+"dates": "born 1950",
+"st": "ethics",
+"yr": 1985.0,
+"x": 2357.0,
+"y": 4341.87,
+"older": false
+},
+{
+"key": "Shapin",
+"full": "Steven Shapin",
+"dates": "born 1943",
+"st": "analytic",
+"yr": 1985.0,
+"x": 1399.8,
+"y": 4353.87,
+"older": false
+},
+{
+"key": "Wellmer",
+"full": "Albrecht Wellmer",
+"dates": "1933–2018",
+"st": "crit",
+"yr": 1986.0,
+"x": 1164.5,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Sperber",
+"full": "Dan Sperber",
+"dates": "born 1942",
+"st": "struct",
+"yr": 1986.0,
+"x": 828.9,
+"y": 4381.87,
+"older": false
+},
+{
+"key": "Ruse",
+"full": "Michael Ruse",
+"dates": "born 1940",
+"st": "analytic",
+"yr": 1986.0,
+"x": 1549.2,
+"y": 4357.87,
+"older": false
+},
+{
+"key": "Manent",
+"full": "Pierre Manent",
+"dates": "born 1949",
+"st": "france",
+"yr": 1987.0,
+"x": 632.6,
+"y": 4373.87,
+"older": false
+},
+{
+"key": "Beiser",
+"full": "Frederick Beiser",
+"dates": "born 1949",
+"st": "phen",
+"yr": 1987.0,
+"x": 1095.2,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Ames",
+"full": "Roger Ames",
+"dates": "born 1947",
+"st": "china",
+"yr": 1987.0,
+"x": 87.6,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Chen Lai",
+"full": "Chen Lai",
+"dates": "born 1952",
+"st": "china",
+"yr": 1988.0,
+"x": 40.2,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Ronell",
+"full": "Avital Ronell",
+"dates": "born 1952",
+"st": "struct",
+"yr": 1989.0,
+"x": 879.8,
+"y": 4381.87,
+"older": false
+},
+{
+"key": "Le Doeuff",
+"full": "Michèle Le Doeuff",
+"dates": "born 1948",
+"st": "france",
+"yr": 1989.0,
+"x": 629.9,
+"y": 4389.87,
+"older": false
+},
+{
+"key": "Callicott",
+"full": "J. Baird Callicott",
+"dates": "born 1941",
+"st": "ethics",
+"yr": 1989.0,
+"x": 2340.8,
+"y": 4365.87,
+"older": false
+},
+{
+"key": "Cohen",
+"full": "Joshua Cohen",
+"dates": "born 1951",
+"st": "ethics",
+"yr": 1989.0,
+"x": 1964.1,
+"y": 4337.87,
+"older": false
+},
+{
+"key": "Arneson",
+"full": "Richard Arneson",
+"dates": "born 1945",
+"st": "ethics",
+"yr": 1989.0,
+"x": 2136.5,
+"y": 4365.87,
+"older": false
+},
+{
+"key": "Gilbert",
+"full": "Margaret Gilbert",
+"dates": "born 1942",
+"st": "analytic",
+"yr": 1989.0,
+"x": 1504.7,
+"y": 4357.87,
+"older": false
+},
+{
+"key": "Penrose",
+"full": "Roger Penrose",
+"dates": "born 1931",
+"st": "analytic",
+"yr": 1989.0,
+"x": 1450.7,
+"y": 4357.87,
+"older": false
+},
+{
+"key": "Paglia",
+"full": "Camille Paglia",
+"dates": "born 1947",
+"st": "struct",
+"yr": 1990.0,
+"x": 850.5,
+"y": 4417.87,
+"older": false
+},
+{
+"key": "Horwich",
+"full": "Paul Horwich",
+"dates": "born 1947",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1720.2,
+"y": 4365.87,
+"older": false
+},
+{
+"key": "Boden",
+"full": "Margaret Boden",
+"dates": "born 1936",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1767.9,
+"y": 4365.87,
+"older": false
+},
+{
+"key": "Kivy",
+"full": "Peter Kivy",
+"dates": "1934–2017",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1356.7,
+"y": 4365.87,
+"older": false
+},
+{
+"key": "Levinson",
+"full": "Jerrold Levinson",
+"dates": "born 1948",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1644.8,
+"y": 4373.87,
+"older": false
+},
+{
+"key": "Plaskow",
+"full": "Judith Plaskow",
+"dates": "born 1947",
+"st": "islam",
+"yr": 1990.0,
+"x": 465.4,
+"y": 4517.87,
+"older": false
+},
+{
+"key": "Currie",
+"full": "Gregory Currie",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 1990.0,
+"x": 1398.8,
+"y": 4369.87,
+"older": false
+},
+{
+"key": "Ihde",
+"full": "Don Ihde",
+"dates": "1934–2024",
+"st": "phen",
+"yr": 1990.0,
+"x": 1100.3,
+"y": 4337.87,
+"older": false
+},
+{
+"key": "Ueda",
+"full": "Ueda Shizuteru",
+"dates": "1926–2019",
+"st": "buddhism",
+"yr": 1990.0,
+"x": 233.9,
+"y": 4321.87,
+"older": false
+},
+{
+"key": "Connolly",
+"full": "William Connolly",
+"dates": "born 1938",
+"st": "crit",
+"yr": 1991.0,
+"x": 1160.8,
+"y": 4337.74,
+"older": false
+},
+{
+"key": "Ackerman",
+"full": "Bruce Ackerman",
+"dates": "born 1943",
+"st": "ethics",
+"yr": 1991.0,
+"x": 1983.4,
+"y": 4369.74,
+"older": false
+},
+{
+"key": "Code",
+"full": "Lorraine Code",
+"dates": "born 1940s",
+"st": "analytic",
+"yr": 1991.0,
+"x": 1590.5,
+"y": 4369.74,
+"older": false
+},
+{
+"key": "Lipton",
+"full": "Peter Lipton",
+"dates": "1954–2007",
+"st": "analytic",
+"yr": 1991.0,
+"x": 1421.4,
+"y": 4385.74,
+"older": false
+},
+{
+"key": "Feenberg",
+"full": "Andrew Feenberg",
+"dates": "born 1943",
+"st": "crit",
+"yr": 1991.0,
+"x": 1236.1,
+"y": 4389.74,
+"older": false
+},
+{
+"key": "Cheng Chung-ying",
+"full": "Cheng Chung-ying",
+"dates": "1935–2024",
+"st": "china",
+"yr": 1991.0,
+"x": 83.4,
+"y": 4337.74,
+"older": false
+},
+{
+"key": "Rose",
+"full": "Gillian Rose",
+"dates": "1947–1995",
+"st": "crit",
+"yr": 1992.0,
+"x": 1326.1,
+"y": 4381.48,
+"older": false
+},
+{
+"key": "Chrétien",
+"full": "Jean-Louis Chrétien",
+"dates": "1952–2019",
+"st": "phen",
+"yr": 1992.0,
+"x": 962.0,
+"y": 4365.48,
+"older": false
+},
+{
+"key": "Halbertal",
+"full": "Moshe Halbertal",
+"dates": "born 1959",
+"st": "islam",
+"yr": 1992.0,
+"x": 465.7,
+"y": 4565.48,
+"older": false
+},
+{
+"key": "Earman",
+"full": "John Earman",
+"dates": "born 1942",
+"st": "analytic",
+"yr": 1992.0,
+"x": 1373.5,
+"y": 4385.48,
+"older": false
+},
+{
+"key": "Hansen",
+"full": "Chad Hansen",
+"dates": "born 1942",
+"st": "china",
+"yr": 1992.0,
+"x": 87.9,
+"y": 4357.48,
+"older": false
+},
+{
+"key": "Postone",
+"full": "Moishe Postone",
+"dates": "1942–2018",
+"st": "crit",
+"yr": 1993.0,
+"x": 1179.0,
+"y": 4389.22,
+"older": false
+},
+{
+"key": "Herman",
+"full": "Barbara Herman",
+"dates": "born 1945",
+"st": "ethics",
+"yr": 1993.0,
+"x": 1993.8,
+"y": 4385.22,
+"older": false
+},
+{
+"key": "Tronto",
+"full": "Joan Tronto",
+"dates": "born 1952",
+"st": "ethics",
+"yr": 1993.0,
+"x": 2227.3,
+"y": 4389.22,
+"older": false
+},
+{
+"key": "Hurka",
+"full": "Thomas Hurka",
+"dates": "born 1952",
+"st": "ethics",
+"yr": 1993.0,
+"x": 2269.7,
+"y": 4401.22,
+"older": false
+},
+{
+"key": "Honig",
+"full": "Bonnie Honig",
+"dates": "born 1959",
+"st": "crit",
+"yr": 1993.0,
+"x": 1286.7,
+"y": 4389.22,
+"older": false
+},
+{
+"key": "Longuenesse",
+"full": "Béatrice Longuenesse",
+"dates": "born 1950",
+"st": "france",
+"yr": 1993.0,
+"x": 630.5,
+"y": 4405.22,
+"older": false
+},
+{
+"key": "Antony",
+"full": "Louise Antony",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 1993.0,
+"x": 1775.0,
+"y": 4389.22,
+"older": false
+},
+{
+"key": "Glymour",
+"full": "Clark Glymour",
+"dates": "born 1942",
+"st": "analytic",
+"yr": 1993.0,
+"x": 1826.2,
+"y": 4389.22,
+"older": false
+},
+{
+"key": "Zack",
+"full": "Naomi Zack",
+"dates": "born 1944",
+"st": "africa",
+"yr": 1993.0,
+"x": 2547.8,
+"y": 4381.22,
+"older": false
+},
+{
+"key": "Ivanhoe",
+"full": "Philip J. Ivanhoe",
+"dates": "born 1954",
+"st": "china",
+"yr": 1993.0,
+"x": 85.0,
+"y": 4381.22,
+"older": false
+},
+{
+"key": "R. Jay Wallace",
+"full": "R. Jay Wallace",
+"dates": "born 1957",
+"st": "ethics",
+"yr": 1994.0,
+"x": 2340.0,
+"y": 4400.96,
+"older": false
+},
+{
+"key": "Steiner",
+"full": "Hillel Steiner",
+"dates": "born 1942",
+"st": "ethics",
+"yr": 1994.0,
+"x": 2113.8,
+"y": 4412.96,
+"older": false
+},
+{
+"key": "Wolfson",
+"full": "Elliot Wolfson",
+"dates": "born 1956",
+"st": "islam",
+"yr": 1994.0,
+"x": 465.4,
+"y": 4580.96,
+"older": false
+},
+{
+"key": "Serequeberhan",
+"full": "Tsenay Serequeberhan",
+"dates": "born 1952",
+"st": "africa",
+"yr": 1994.0,
+"x": 2607.0,
+"y": 4456.96,
+"older": false
+},
+{
+"key": "Masolo",
+"full": "D. A. Masolo",
+"dates": "born 1952",
+"st": "africa",
+"yr": 1994.0,
+"x": 2603.2,
+"y": 4404.96,
+"older": false
+},
+{
+"key": "Phillips",
+"full": "Anne Phillips",
+"dates": "born 1945",
+"st": "ethics",
+"yr": 1995.0,
+"x": 2236.7,
+"y": 4440.7,
+"older": false
+},
+{
+"key": "Edgington",
+"full": "Dorothy Edgington",
+"dates": "born 1941",
+"st": "analytic",
+"yr": 1995.0,
+"x": 1637.6,
+"y": 4428.7,
+"older": false
+},
+{
+"key": "Pickering",
+"full": "Andrew Pickering",
+"dates": "born 1948",
+"st": "analytic",
+"yr": 1995.0,
+"x": 1745.6,
+"y": 4428.7,
+"older": false
+},
+{
+"key": "Laruelle",
+"full": "François Laruelle",
+"dates": "1937–2024",
+"st": "struct",
+"yr": 1996.0,
+"x": 820.7,
+"y": 4456.44,
+"older": false
+},
+{
+"key": "Roemer",
+"full": "John Roemer",
+"dates": "born 1945",
+"st": "crit",
+"yr": 1996.0,
+"x": 1238.0,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Spaemann",
+"full": "Robert Spaemann",
+"dates": "1927–2018",
+"st": "ethics",
+"yr": 1996.0,
+"x": 2296.7,
+"y": 4440.44,
+"older": false
+},
+{
+"key": "Larmore",
+"full": "Charles Larmore",
+"dates": "born 1950",
+"st": "ethics",
+"yr": 1996.0,
+"x": 1969.5,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Kane",
+"full": "Robert Kane",
+"dates": "born 1938",
+"st": "analytic",
+"yr": 1996.0,
+"x": 1399.7,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Mayo",
+"full": "Deborah Mayo",
+"dates": "born 1951",
+"st": "analytic",
+"yr": 1996.0,
+"x": 1363.7,
+"y": 4452.44,
+"older": false
+},
+{
+"key": "Outlaw",
+"full": "Lucius Outlaw",
+"dates": "born 1944",
+"st": "africa",
+"yr": 1996.0,
+"x": 2657.0,
+"y": 4440.44,
+"older": false
+},
+{
+"key": "Waldenfels",
+"full": "Bernhard Waldenfels",
+"dates": "born 1934",
+"st": "phen",
+"yr": 1997.0,
+"x": 974.6,
+"y": 4476.179999999999,
+"older": false
+},
+{
+"key": "Hornsby",
+"full": "Jennifer Hornsby",
+"dates": "born 1951",
+"st": "analytic",
+"yr": 1997.0,
+"x": 1391.0,
+"y": 4476.179999999999,
+"older": false
+},
+{
+"key": "Griffiths",
+"full": "Paul Griffiths",
+"dates": "born 1962",
+"st": "analytic",
+"yr": 1997.0,
+"x": 1643.3,
+"y": 4480.179999999999,
+"older": false
+},
+{
+"key": "Eze",
+"full": "Emmanuel Chukwudi Eze",
+"dates": "1963–2007",
+"st": "africa",
+"yr": 1997.0,
+"x": 2659.4,
+"y": 4476.179999999999,
+"older": false
+},
+{
+"key": "Narayan",
+"full": "Uma Narayan",
+"dates": "born 1958",
+"st": "india",
+"yr": 1997.0,
+"x": 356.4,
+"y": 4512.179999999999,
+"older": false
+},
+{
+"key": "Margaret Urban Walker",
+"full": "Margaret Urban Walker",
+"dates": "born 1948",
+"st": "ethics",
+"yr": 1998.0,
+"x": 2313.2,
+"y": 4515.92,
+"older": false
+},
+{
+"key": "Fischer",
+"full": "John Martin Fischer",
+"dates": "born 1952",
+"st": "analytic",
+"yr": 1998.0,
+"x": 1552.9,
+"y": 4499.92,
+"older": false
+},
+{
+"key": "Feferman",
+"full": "Solomon Feferman",
+"dates": "1928–2016",
+"st": "analytic",
+"yr": 1998.0,
+"x": 1844.1,
+"y": 4499.92,
+"older": false
+},
+{
+"key": "Echeverría",
+"full": "Bolívar Echeverría",
+"dates": "1941–2010",
+"st": "latam",
+"yr": 1998.0,
+"x": 2769.3,
+"y": 4491.92,
+"older": false
+},
+{
+"key": "Mehta",
+"full": "Uday Singh Mehta",
+"dates": "born 1950s",
+"st": "ethics",
+"yr": 1999.0,
+"x": 1980.8,
+"y": 4523.66,
+"older": false
+},
+{
+"key": "Nadler",
+"full": "Steven Nadler",
+"dates": "born 1958",
+"st": "islam",
+"yr": 1999.0,
+"x": 468.2,
+"y": 4595.66,
+"older": false
+},
+{
+"key": "Varzi",
+"full": "Achille Varzi",
+"dates": "born 1958",
+"st": "analytic",
+"yr": 1999.0,
+"x": 1582.5,
+"y": 4523.66,
+"older": false
+},
+{
+"key": "Ramose",
+"full": "Mogobe Ramose",
+"dates": "born 1940s",
+"st": "africa",
+"yr": 1999.0,
+"x": 2608.9,
+"y": 4499.66,
+"older": false
+},
+{
+"key": "Chaui",
+"full": "Marilena Chaui",
+"dates": "born 1941",
+"st": "latam",
+"yr": 1999.0,
+"x": 2717.6,
+"y": 4523.66,
+"older": false
+},
+{
+"key": "Parekh",
+"full": "Bhikhu Parekh",
+"dates": "born 1935",
+"st": "ethics",
+"yr": 2000.0,
+"x": 1995.9,
+"y": 4547.4,
+"older": false
+},
+{
+"key": "Conant",
+"full": "James Conant",
+"dates": "born 1959",
+"st": "analytic",
+"yr": 2000.0,
+"x": 1831.6,
+"y": 4563.4,
+"older": false
+},
+{
+"key": "Albert",
+"full": "David Albert",
+"dates": "born 1954",
+"st": "analytic",
+"yr": 2000.0,
+"x": 1417.6,
+"y": 4563.4,
+"older": false
+},
+{
+"key": "Thagard",
+"full": "Paul Thagard",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 2000.0,
+"x": 1882.8,
+"y": 4563.4,
+"older": false
+},
+{
+"key": "Moreton-Robinson",
+"full": "Aileen Moreton-Robinson",
+"dates": "born 1956",
+"st": "prag",
+"yr": 2000.0,
+"x": 2455.9,
+"y": 4539.4,
+"older": false
+},
+{
+"key": "Driver",
+"full": "Julia Driver",
+"dates": "born 1961",
+"st": "ethics",
+"yr": 2001.0,
+"x": 2241.8,
+"y": 4569.36,
+"older": false
+},
+{
+"key": "Kearney",
+"full": "Richard Kearney",
+"dates": "born 1954",
+"st": "phen",
+"yr": 2001.0,
+"x": 1031.0,
+"y": 4569.36,
+"older": false
+},
+{
+"key": "Azuma",
+"full": "Azuma Hiroki",
+"dates": "born 1971",
+"st": "china",
+"yr": 2001.0,
+"x": 54.8,
+"y": 4569.36,
+"older": false
+},
+{
+"key": "Chang",
+"full": "Ruth Chang",
+"dates": "born 1963",
+"st": "ethics",
+"yr": 2002.0,
+"x": 2262.7,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Pinkard",
+"full": "Terry Pinkard",
+"dates": "born 1947",
+"st": "phen",
+"yr": 2002.0,
+"x": 1085.0,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Campbell",
+"full": "John Campbell",
+"dates": "born 1956",
+"st": "analytic",
+"yr": 2002.0,
+"x": 1483.8,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Kornblith",
+"full": "Hilary Kornblith",
+"dates": "born 1954",
+"st": "analytic",
+"yr": 2002.0,
+"x": 1420.9,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Doris",
+"full": "John Doris",
+"dates": "born 1963",
+"st": "analytic",
+"yr": 2002.0,
+"x": 1588.3,
+"y": 4591.32,
+"older": false
+},
+{
+"key": "Arpaly",
+"full": "Nomy Arpaly",
+"dates": "born 1973",
+"st": "ethics",
+"yr": 2003.0,
+"x": 2169.8,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Shafer-Landau",
+"full": "Russ Shafer-Landau",
+"dates": "born 1963",
+"st": "ethics",
+"yr": 2003.0,
+"x": 2101.9,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Otsuka",
+"full": "Michael Otsuka",
+"dates": "born 1963",
+"st": "ethics",
+"yr": 2003.0,
+"x": 2217.8,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Barry Smith",
+"full": "Barry Smith",
+"dates": "born 1952",
+"st": "analytic",
+"yr": 2003.0,
+"x": 1415.2,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Siderits",
+"full": "Mark Siderits",
+"dates": "born 1946",
+"st": "buddhism",
+"yr": 2003.0,
+"x": 234.5,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Bibikhin",
+"full": "Vladimir Bibikhin",
+"dates": "1938–2004",
+"st": "russia",
+"yr": 2003.0,
+"x": 541.5999999999999,
+"y": 4613.28,
+"older": false
+},
+{
+"key": "Edelman",
+"full": "Lee Edelman",
+"dates": "born 1953",
+"st": "struct",
+"yr": 2004.0,
+"x": 829.4,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Buchanan",
+"full": "Allen Buchanan",
+"dates": "born 1948",
+"st": "ethics",
+"yr": 2004.0,
+"x": 2170.1,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Watson",
+"full": "Gary Watson",
+"dates": "born 1943",
+"st": "ethics",
+"yr": 2004.0,
+"x": 2115.8,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Audi",
+"full": "Robert Audi",
+"dates": "born 1941",
+"st": "ethics",
+"yr": 2004.0,
+"x": 2217.5,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "M. G. F. Martin",
+"full": "M. G. F. Martin",
+"dates": "born 1962",
+"st": "analytic",
+"yr": 2004.0,
+"x": 1421.8,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Recanati",
+"full": "François Recanati",
+"dates": "born 1952",
+"st": "struct",
+"yr": 2004.0,
+"x": 886.6,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Hasok Chang",
+"full": "Hasok Chang",
+"dates": "born 1967",
+"st": "analytic",
+"yr": 2004.0,
+"x": 1643.2,
+"y": 4643.24,
+"older": false
+},
+{
+"key": "Jasanoff",
+"full": "Sheila Jasanoff",
+"dates": "born 1944",
+"st": "analytic",
+"yr": 2004.0,
+"x": 1543.8,
+"y": 4651.24,
+"older": false
+},
+{
+"key": "Mumford",
+"full": "Stephen Mumford",
+"dates": "born 1966",
+"st": "analytic",
+"yr": 2004.0,
+"x": 1918.6,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Wang Hui",
+"full": "Wang Hui",
+"dates": "born 1959",
+"st": "china",
+"yr": 2004.0,
+"x": 82.2,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Paul C. Taylor",
+"full": "Paul C. Taylor",
+"dates": "born 1967",
+"st": "africa",
+"yr": 2004.0,
+"x": 2604.0,
+"y": 4635.24,
+"older": false
+},
+{
+"key": "Brague",
+"full": "Rémi Brague",
+"dates": "born 1947",
+"st": "france",
+"yr": 2005.0,
+"x": 626.7,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Gallagher",
+"full": "Shaun Gallagher",
+"dates": "born 1948",
+"st": "phen",
+"yr": 2005.0,
+"x": 1097.2,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Pritchard",
+"full": "Duncan Pritchard",
+"dates": "born 1974",
+"st": "analytic",
+"yr": 2005.0,
+"x": 1480.9,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Kelly",
+"full": "Thomas Kelly",
+"dates": "born 1970s",
+"st": "analytic",
+"yr": 2005.0,
+"x": 1744.3,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Rosenthal",
+"full": "David Rosenthal",
+"dates": "born 1939",
+"st": "analytic",
+"yr": 2005.0,
+"x": 1414.9,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Jablonka",
+"full": "Eva Jablonka",
+"dates": "born 1952",
+"st": "analytic",
+"yr": 2005.0,
+"x": 1891.8,
+"y": 4657.2,
+"older": false
+},
+{
+"key": "Castro-Gómez",
+"full": "Santiago Castro-Gómez",
+"dates": "born 1958",
+"st": "latam",
+"yr": 2005.0,
+"x": 2763.5,
+"y": 4645.2,
+"older": false
+},
+{
+"key": "Dolar",
+"full": "Mladen Dolar",
+"dates": "born 1951",
+"st": "struct",
+"yr": 2006.0,
+"x": 871.1,
+"y": 4659.16,
+"older": false
+},
+{
+"key": "Held",
+"full": "Virginia Held",
+"dates": "born 1929",
+"st": "ethics",
+"yr": 2006.0,
+"x": 2001.4,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Crisp",
+"full": "Roger Crisp",
+"dates": "born 1961",
+"st": "ethics",
+"yr": 2006.0,
+"x": 2352.6,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Schmidtz",
+"full": "David Schmidtz",
+"dates": "born 1955",
+"st": "ethics",
+"yr": 2006.0,
+"x": 1990.0,
+"y": 4695.16,
+"older": false
+},
+{
+"key": "Oppy",
+"full": "Graham Oppy",
+"dates": "born 1960",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1627.2,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Bicchieri",
+"full": "Cristina Bicchieri",
+"dates": "born 1950",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1432.9,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Okasha",
+"full": "Samir Okasha",
+"dates": "born 1971",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1747.5,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Restall",
+"full": "Greg Restall",
+"dates": "born 1969",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1888.6,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Zimmerman",
+"full": "Dean Zimmerman",
+"dates": "born 1962",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1678.9,
+"y": 4683.16,
+"older": false
+},
+{
+"key": "Beebee",
+"full": "Helen Beebee",
+"dates": "born 1968",
+"st": "analytic",
+"yr": 2006.0,
+"x": 1375.5,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Nzegwu",
+"full": "Nkiru Nzegwu",
+"dates": "born 1950s",
+"st": "africa",
+"yr": 2006.0,
+"x": 2608.8,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Wong",
+"full": "David B. Wong",
+"dates": "born 1949",
+"st": "china",
+"yr": 2006.0,
+"x": 87.6,
+"y": 4679.16,
+"older": false
+},
+{
+"key": "Bettcher",
+"full": "Talia Bettcher",
+"dates": "born 1960s",
+"st": "struct",
+"yr": 2007.0,
+"x": 814.6,
+"y": 4725.12,
+"older": false
+},
+{
+"key": "Brassier",
+"full": "Ray Brassier",
+"dates": "born 1965",
+"st": "struct",
+"yr": 2007.0,
+"x": 724.6,
+"y": 4737.12,
+"older": false
+},
+{
+"key": "Schroeder",
+"full": "Mark Schroeder",
+"dates": "born 1976",
+"st": "ethics",
+"yr": 2007.0,
+"x": 2293.1,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Kraut",
+"full": "Richard Kraut",
+"dates": "born 1944",
+"st": "ethics",
+"yr": 2007.0,
+"x": 2346.6,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Jonathan Wolff",
+"full": "Jonathan Wolff",
+"dates": "born 1959",
+"st": "ethics",
+"yr": 2007.0,
+"x": 2308.9,
+"y": 4717.12,
+"older": false
+},
+{
+"key": "Prinz",
+"full": "Jesse Prinz",
+"dates": "born 1971",
+"st": "analytic",
+"yr": 2007.0,
+"x": 1756.2,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Elga",
+"full": "Adam Elga",
+"dates": "born 1970s",
+"st": "analytic",
+"yr": 2007.0,
+"x": 1795.1,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Rödl",
+"full": "Sebastian Rödl",
+"dates": "born 1967",
+"st": "phen",
+"yr": 2007.0,
+"x": 961.5,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Craver",
+"full": "Carl Craver",
+"dates": "born 1967",
+"st": "analytic",
+"yr": 2007.0,
+"x": 1483.4,
+"y": 4701.12,
+"older": false
+},
+{
+"key": "Maldonado-Torres",
+"full": "Nelson Maldonado-Torres",
+"dates": "born 1971",
+"st": "latam",
+"yr": 2007.0,
+"x": 2764.1,
+"y": 4721.12,
+"older": false
+},
+{
+"key": "Menke",
+"full": "Christoph Menke",
+"dates": "born 1958",
+"st": "crit",
+"yr": 2008.0,
+"x": 1288.5,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Stryker",
+"full": "Susan Stryker",
+"dates": "born 1961",
+"st": "struct",
+"yr": 2008.0,
+"x": 727.4,
+"y": 4751.08,
+"older": false
+},
+{
+"key": "Rosanvallon",
+"full": "Pierre Rosanvallon",
+"dates": "born 1948",
+"st": "france",
+"yr": 2008.0,
+"x": 630.4,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Daniels",
+"full": "Norman Daniels",
+"dates": "born 1942",
+"st": "ethics",
+"yr": 2008.0,
+"x": 2010.8,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Estlund",
+"full": "David Estlund",
+"dates": "born 1961",
+"st": "ethics",
+"yr": 2008.0,
+"x": 2286.8,
+"y": 4731.08,
+"older": false
+},
+{
+"key": "Christiano",
+"full": "Thomas Christiano",
+"dates": "born 1956",
+"st": "ethics",
+"yr": 2008.0,
+"x": 2350.3,
+"y": 4731.08,
+"older": false
+},
+{
+"key": "Thompson",
+"full": "Michael Thompson",
+"dates": "born 1960s",
+"st": "ethics",
+"yr": 2008.0,
+"x": 1972.0,
+"y": 4739.08,
+"older": false
+},
+{
+"key": "Irwin",
+"full": "Terence Irwin",
+"dates": "born 1947",
+"st": "ethics",
+"yr": 2008.0,
+"x": 1962.5,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Della Rocca",
+"full": "Michael Della Rocca",
+"dates": "born 1960s",
+"st": "analytic",
+"yr": 2008.0,
+"x": 1697.2,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Gendler",
+"full": "Tamar Gendler",
+"dates": "born 1965",
+"st": "analytic",
+"yr": 2008.0,
+"x": 1762.5,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Lackey",
+"full": "Jennifer Lackey",
+"dates": "born 1969",
+"st": "analytic",
+"yr": 2008.0,
+"x": 1507.4,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Leslie",
+"full": "Sarah-Jane Leslie",
+"dates": "born 1980",
+"st": "analytic",
+"yr": 2008.0,
+"x": 1813.4,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "An-Naʿim",
+"full": "Abdullahi An-Na'im",
+"dates": "born 1946",
+"st": "islam",
+"yr": 2008.0,
+"x": 468.5,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Parsons",
+"full": "Charles Parsons",
+"dates": "1933–2024",
+"st": "analytic",
+"yr": 2008.0,
+"x": 1456.5,
+"y": 4723.08,
+"older": false
+},
+{
+"key": "Yancy",
+"full": "George Yancy",
+"dates": "born 1961",
+"st": "africa",
+"yr": 2008.0,
+"x": 2575.6,
+"y": 4707.08,
+"older": false
+},
+{
+"key": "Buck-Morss",
+"full": "Susan Buck-Morss",
+"dates": "born 1942",
+"st": "crit",
+"yr": 2009.0,
+"x": 1166.3,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Fishkin",
+"full": "James Fishkin",
+"dates": "born 1948",
+"st": "ethics",
+"yr": 2009.0,
+"x": 2232.8,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Westerhoff",
+"full": "Jan Westerhoff",
+"dates": "born 1970s",
+"st": "buddhism",
+"yr": 2009.0,
+"x": 234.8,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Machery",
+"full": "Edouard Machery",
+"dates": "born 1970s",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1720.5,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "DeRose",
+"full": "Keith DeRose",
+"dates": "born 1962",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1567.4,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Kukla",
+"full": "Quill Kukla",
+"dates": "born 1960s",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1522.2,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Mele",
+"full": "Alfred Mele",
+"dates": "born 1951",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1765.1,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Douglas",
+"full": "Heather Douglas",
+"dates": "born 1969",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1810.5,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Beall",
+"full": "JC Beall",
+"dates": "born 1966",
+"st": "analytic",
+"yr": 2009.0,
+"x": 1480.2,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Gooding-Williams",
+"full": "Robert Gooding-Williams",
+"dates": "born 1953",
+"st": "africa",
+"yr": 2009.0,
+"x": 2604.2,
+"y": 4745.04,
+"older": false
+},
+{
+"key": "Satz",
+"full": "Debra Satz",
+"dates": "born 1956",
+"st": "ethics",
+"yr": 2010.0,
+"x": 2235.4,
+"y": 4767.0,
+"older": false
+},
+{
+"key": "Gaus",
+"full": "Gerald Gaus",
+"dates": "1952–2020",
+"st": "ethics",
+"yr": 2011.0,
+"x": 2169.4,
+"y": 4788.96,
+"older": false
+},
+{
+"key": "Gardiner",
+"full": "Stephen Gardiner",
+"dates": "born 1967",
+"st": "ethics",
+"yr": 2011.0,
+"x": 2122.0,
+"y": 4788.96,
+"older": false
+},
+{
+"key": "List",
+"full": "Christian List",
+"dates": "born 1973",
+"st": "ethics",
+"yr": 2011.0,
+"x": 2205.4,
+"y": 4788.96,
+"older": false
+},
+{
+"key": "Flanagan",
+"full": "Owen Flanagan",
+"dates": "born 1949",
+"st": "analytic",
+"yr": 2011.0,
+"x": 1531.7,
+"y": 4788.96,
+"older": false
+},
+{
+"key": "Rosenberg",
+"full": "Alexander Rosenberg",
+"dates": "born 1946",
+"st": "analytic",
+"yr": 2011.0,
+"x": 1762.8,
+"y": 4788.96,
+"older": false
+},
+{
+"key": "Temkin",
+"full": "Larry Temkin",
+"dates": "born 1954",
+"st": "ethics",
+"yr": 2012.0,
+"x": 2169.7,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Fabre",
+"full": "Cécile Fabre",
+"dates": "born 1971",
+"st": "ethics",
+"yr": 2012.0,
+"x": 2124.6,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Malament",
+"full": "David Malament",
+"dates": "born 1940s",
+"st": "analytic",
+"yr": 2012.0,
+"x": 1759.7,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Hamkins",
+"full": "Joel David Hamkins",
+"dates": "born 1960s",
+"st": "analytic",
+"yr": 2012.0,
+"x": 1474.5,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Jiang Qing",
+"full": "Jiang Qing",
+"dates": "born 1953",
+"st": "china",
+"yr": 2012.0,
+"x": 82.5,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Guru",
+"full": "Gopal Guru",
+"dates": "born 1950s",
+"st": "india",
+"yr": 2012.0,
+"x": 328.9,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Angle",
+"full": "Stephen Angle",
+"dates": "born 1964",
+"st": "china",
+"yr": 2012.0,
+"x": 138.8,
+"y": 4810.92,
+"older": false
+},
+{
+"key": "Carens",
+"full": "Joseph Carens",
+"dates": "born 1945",
+"st": "ethics",
+"yr": 2013.0,
+"x": 2091.7,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Landemore",
+"full": "Hélène Landemore",
+"dates": "born 1976",
+"st": "ethics",
+"yr": 2013.0,
+"x": 2035.1,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Huemer",
+"full": "Michael Huemer",
+"dates": "born 1969",
+"st": "ethics",
+"yr": 2013.0,
+"x": 2313.7,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Crane",
+"full": "Tim Crane",
+"dates": "born 1962",
+"st": "analytic",
+"yr": 2013.0,
+"x": 1702.2,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Hutto",
+"full": "Daniel Hutto",
+"dates": "born 1960s",
+"st": "phen",
+"yr": 2013.0,
+"x": 1030.7,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Coakley",
+"full": "Sarah Coakley",
+"dates": "born 1951",
+"st": "analytic",
+"yr": 2013.0,
+"x": 1750.5,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Hale",
+"full": "Bob Hale",
+"dates": "1945–2017",
+"st": "analytic",
+"yr": 2013.0,
+"x": 1795.1,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Medina",
+"full": "José Medina",
+"dates": "born 1968",
+"st": "latam",
+"yr": 2013.0,
+"x": 2720.6,
+"y": 4792.88,
+"older": false
+},
+{
+"key": "Jeffers",
+"full": "Chike Jeffers",
+"dates": "born 1980s",
+"st": "africa",
+"yr": 2013.0,
+"x": 2551.9,
+"y": 4832.88,
+"older": false
+},
+{
+"key": "Jaeggi",
+"full": "Rahel Jaeggi",
+"dates": "born 1967",
+"st": "crit",
+"yr": 2014.0,
+"x": 1171.7,
+"y": 4862.84,
+"older": false
+},
+{
+"key": "Shiffrin",
+"full": "Seana Shiffrin",
+"dates": "born 1969",
+"st": "ethics",
+"yr": 2014.0,
+"x": 2236.0,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Jamieson",
+"full": "Dale Jamieson",
+"dates": "born 1947",
+"st": "ethics",
+"yr": 2014.0,
+"x": 2296.0,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Swift",
+"full": "Adam Swift",
+"dates": "born 1961",
+"st": "ethics",
+"yr": 2014.0,
+"x": 2346.6,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Brighouse",
+"full": "Harry Brighouse",
+"dates": "born 1961",
+"st": "ethics",
+"yr": 2014.0,
+"x": 2239.1,
+"y": 4870.84,
+"older": false
+},
+{
+"key": "Chan",
+"full": "Joseph Chan",
+"dates": "born 1962",
+"st": "china",
+"yr": 2014.0,
+"x": 87.6,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Adamson",
+"full": "Peter Adamson",
+"dates": "born 1972",
+"st": "analytic",
+"yr": 2014.0,
+"x": 1534.5,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Nagel",
+"full": "Jennifer Nagel",
+"dates": "born 1968",
+"st": "analytic",
+"yr": 2014.0,
+"x": 1750.2,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Dotson",
+"full": "Kristie Dotson",
+"dates": "born 1970s",
+"st": "africa",
+"yr": 2014.0,
+"x": 2608.7,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Chakrabarti",
+"full": "Arindam Chakrabarti",
+"dates": "born 1950s",
+"st": "india",
+"yr": 2014.0,
+"x": 356.9,
+"y": 4854.84,
+"older": false
+},
+{
+"key": "Bilgrami",
+"full": "Akeel Bilgrami",
+"dates": "born 1950",
+"st": "india",
+"yr": 2014.0,
+"x": 353.5,
+"y": 4870.84,
+"older": false
+},
+{
+"key": "Thomasson",
+"full": "Amie Thomasson",
+"dates": "born 1968",
+"st": "analytic",
+"yr": 2015.0,
+"x": 1642.8,
+"y": 4876.8,
+"older": false
+},
+{
+"key": "Olúwọlé",
+"full": "Sophie Olúwọlé",
+"dates": "1935–2018",
+"st": "africa",
+"yr": 2015.0,
+"x": 2605.9,
+"y": 4876.8,
+"older": false
+},
+{
+"key": "Allen",
+"full": "Amy Allen",
+"dates": "born 1970",
+"st": "crit",
+"yr": 2016.0,
+"x": 1192.5,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Greaves",
+"full": "Hilary Greaves",
+"dates": "born 1978",
+"st": "ethics",
+"yr": 2016.0,
+"x": 2166.8,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Brennan",
+"full": "Jason Brennan",
+"dates": "born 1979",
+"st": "ethics",
+"yr": 2016.0,
+"x": 2220.8,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Frankish",
+"full": "Keith Frankish",
+"dates": "born 1959",
+"st": "analytic",
+"yr": 2016.0,
+"x": 1615.7,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Elizabeth Barnes",
+"full": "Elizabeth Barnes",
+"dates": "born 1980s",
+"st": "analytic",
+"yr": 2016.0,
+"x": 1532.9,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Ismael",
+"full": "Jenann Ismael",
+"dates": "born 1960s",
+"st": "analytic",
+"yr": 2016.0,
+"x": 1729.4,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Vallor",
+"full": "Shannon Vallor",
+"dates": "born 1971",
+"st": "ethics",
+"yr": 2016.0,
+"x": 2115.7,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Segato",
+"full": "Rita Segato",
+"dates": "born 1951",
+"st": "latam",
+"yr": 2016.0,
+"x": 2768.6,
+"y": 4898.76,
+"older": false
+},
+{
+"key": "Setiya",
+"full": "Kieran Setiya",
+"dates": "born 1976",
+"st": "ethics",
+"yr": 2017.0,
+"x": 2169.7,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Laborde",
+"full": "Cécile Laborde",
+"dates": "born 1971",
+"st": "ethics",
+"yr": 2017.0,
+"x": 2118.8,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Cortina",
+"full": "Adela Cortina",
+"dates": "born 1947",
+"st": "ethics",
+"yr": 2017.0,
+"x": 2064.8,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Siegel",
+"full": "Susanna Siegel",
+"dates": "born 1970",
+"st": "analytic",
+"yr": 2017.0,
+"x": 1561.4,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Neander",
+"full": "Karen Neander",
+"dates": "1954–2020",
+"st": "analytic",
+"yr": 2017.0,
+"x": 1732.5,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Elgin",
+"full": "Catherine Elgin",
+"dates": "born 1940",
+"st": "analytic",
+"yr": 2017.0,
+"x": 1516.2,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Karen Bennett",
+"full": "Karen Bennett",
+"dates": "born 1971",
+"st": "analytic",
+"yr": 2017.0,
+"x": 1805.5,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Callender",
+"full": "Craig Callender",
+"dates": "born 1968",
+"st": "analytic",
+"yr": 2017.0,
+"x": 1462.8,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Whyte",
+"full": "Kyle Whyte",
+"dates": "born 1980",
+"st": "prag",
+"yr": 2017.0,
+"x": 2457.2,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Van Norden",
+"full": "Bryan Van Norden",
+"dates": "born 1962",
+"st": "china",
+"yr": 2017.0,
+"x": 82.5,
+"y": 4920.72,
+"older": false
+},
+{
+"key": "Leanne Simpson",
+"full": "Leanne Betasamosake Simpson",
+"dates": "born 1971",
+"st": "prag",
+"yr": 2017.0,
+"x": 2455.5,
+"y": 4936.72,
+"older": false
+},
+{
+"key": "Deneen",
+"full": "Patrick Deneen",
+"dates": "born 1964",
+"st": "ethics",
+"yr": 2018.0,
+"x": 2169.7,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Camp",
+"full": "Elisabeth Camp",
+"dates": "born 1970s",
+"st": "analytic",
+"yr": 2018.0,
+"x": 1723.1,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Cappelen",
+"full": "Herman Cappelen",
+"dates": "born 1967",
+"st": "analytic",
+"yr": 2018.0,
+"x": 1771.7,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Moss",
+"full": "Sarah Moss",
+"dates": "born 1980s",
+"st": "analytic",
+"yr": 2018.0,
+"x": 1483.1,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Linnebo",
+"full": "Øystein Linnebo",
+"dates": "born 1971",
+"st": "analytic",
+"yr": 2018.0,
+"x": 1828.5,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Rovelli",
+"full": "Carlo Rovelli",
+"dates": "born 1956",
+"st": "analytic",
+"yr": 2018.0,
+"x": 1438.5,
+"y": 4942.68,
+"older": false
+},
+{
+"key": "Stilz",
+"full": "Anna Stilz",
+"dates": "born 1976",
+"st": "ethics",
+"yr": 2019.0,
+"x": 2166.6,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Hägglund",
+"full": "Martin Hägglund",
+"dates": "born 1976",
+"st": "phen",
+"yr": 2019.0,
+"x": 1028.1,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Cassam",
+"full": "Quassim Cassam",
+"dates": "born 1961",
+"st": "analytic",
+"yr": 2019.0,
+"x": 1645.4,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Krenak",
+"full": "Ailton Krenak",
+"dates": "born 1953",
+"st": "latam",
+"yr": 2019.0,
+"x": 2768.6,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Bai Tongdong",
+"full": "Bai Tongdong",
+"dates": "born 1970",
+"st": "china",
+"yr": 2019.0,
+"x": 82.8,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Chimakonam",
+"full": "Jonathan Chimakonam",
+"dates": "born 1980s",
+"st": "africa",
+"yr": 2019.0,
+"x": 2609.3,
+"y": 4964.64,
+"older": false
+},
+{
+"key": "Loewer",
+"full": "Barry Loewer",
+"dates": "born 1945",
+"st": "analytic",
+"yr": 2020.0,
+"x": 1717.4,
+"y": 4986.6,
+"older": false
+},
+{
+"key": "Ypi",
+"full": "Lea Ypi",
+"dates": "born 1979",
+"st": "ethics",
+"yr": 2021.0,
+"x": 2130.2,
+"y": 5001.090909090909,
+"older": false
+},
+{
+"key": "Norton",
+"full": "John Norton",
+"dates": "born 1953",
+"st": "analytic",
+"yr": 2021.0,
+"x": 1597.4,
+"y": 5001.090909090909,
+"older": false
+},
+{
+"key": "Levy",
+"full": "Neil Levy",
+"dates": "born 1967",
+"st": "analytic",
+"yr": 2022.0,
+"x": 1645.1,
+"y": 5015.581818181819,
+"older": false
+},
+{
+"key": "Massimi",
+"full": "Michela Massimi",
+"dates": "born 1970s",
+"st": "analytic",
+"yr": 2022.0,
+"x": 1600.5,
+"y": 5015.581818181819,
+"older": false
+},
+{
+"key": "Metz",
+"full": "Thaddeus Metz",
+"dates": "born 1966",
+"st": "africa",
+"yr": 2022.0,
+"x": 2560.4,
+"y": 5015.581818181819,
+"older": false
+},
+{
+"key": "Kolodny",
+"full": "Niko Kolodny",
+"dates": "born 1971",
+"st": "ethics",
+"yr": 2023.0,
+"x": 2166.8,
+"y": 5030.072727272727,
+"older": false
+},
+{
+"key": "Robeyns",
+"full": "Ingrid Robeyns",
+"dates": "born 1972",
+"st": "ethics",
+"yr": 2024.0,
+"x": 2166.8,
+"y": 5044.563636363637,
+"older": false
+},
+{
+"key": "Jankélévitch",
+"full": "Vladimir Jankélévitch",
+"dates": "1903–1985",
+"st": "france",
+"yr": 1957.0,
+"x": 684.2,
+"y": 3440.0,
+"older": true
+},
+{
+"key": "Vlastos",
+"full": "Gregory Vlastos",
+"dates": "1907–1991",
+"st": "analytic",
+"yr": 1971.0,
+"x": 1877.5,
+"y": 3706.7,
+"older": true
+},
+{
+"key": "Towa",
+"full": "Marcien Towa",
+"dates": "1931–2014",
+"st": "africa",
+"yr": 1971.0,
+"x": 2622.1,
+"y": 3706.7,
+"older": true
+},
+{
+"key": "Næss",
+"full": "Arne Næss",
+"dates": "1912–2009",
+"st": "ethics",
+"yr": 1973.0,
+"x": 2223.5,
+"y": 3750.1,
+"older": true
+},
+{
+"key": "Apel",
+"full": "Karl-Otto Apel",
+"dates": "1922–2017",
+"st": "crit",
+"yr": 1973.0,
+"x": 1288.0,
+"y": 3750.1,
+"older": true
+},
+{
+"key": "Eco",
+"full": "Umberto Eco",
+"dates": "1932–2016",
+"st": "struct",
+"yr": 1976.0,
+"x": 834.2,
+"y": 3807.2,
+"older": true
+},
+{
+"key": "Kennedy",
+"full": "Duncan Kennedy",
+"dates": "born 1942",
+"st": "crit",
+"yr": 1976.0,
+"x": 1281.6,
+"y": 3815.2,
+"older": true
+},
+{
+"key": "Dawkins",
+"full": "Richard Dawkins",
+"dates": "born 1941",
+"st": "analytic",
+"yr": 1976.0,
+"x": 1702.2,
+"y": 3815.2,
+"older": true
+},
+{
+"key": "Walzer",
+"full": "Michael Walzer",
+"dates": "born 1935",
+"st": "ethics",
+"yr": 1977.0,
+"x": 2213.9,
+"y": 3836.9,
+"older": true
+},
+{
+"key": "Laudan",
+"full": "Larry Laudan",
+"dates": "1941–2022",
+"st": "analytic",
+"yr": 1977.0,
+"x": 1696.4,
+"y": 3836.9,
+"older": true
+},
+{
+"key": "Virilio",
+"full": "Paul Virilio",
+"dates": "1932–2018",
+"st": "france",
+"yr": 1977.0,
+"x": 636.4,
+"y": 3836.9,
+"older": true
+},
+{
+"key": "Eboussi Boulaga",
+"full": "Fabien Eboussi Boulaga",
+"dates": "1934–2018",
+"st": "africa",
+"yr": 1977.0,
+"x": 2619.6,
+"y": 3836.9,
+"older": true
+},
+{
+"key": "Suits",
+"full": "Bernard Suits",
+"dates": "1925–2007",
+"st": "ethics",
+"yr": 1978.0,
+"x": 2205.9,
+"y": 3858.6,
+"older": true
+},
+{
+"key": "al-Attas",
+"full": "Syed Muhammad Naquib al-Attas",
+"dates": "born 1931",
+"st": "islam",
+"yr": 1978.0,
+"x": 471.9,
+"y": 3858.6,
+"older": true
+},
+{
+"key": "Beauchamp",
+"full": "Tom Beauchamp",
+"dates": "born 1939",
+"st": "ethics",
+"yr": 1979.0,
+"x": 2208.1,
+"y": 3880.3,
+"older": true
+},
+{
+"key": "Childress",
+"full": "James Childress",
+"dates": "born 1940",
+"st": "ethics",
+"yr": 1979.0,
+"x": 2142.1,
+"y": 3880.3,
+"older": true
+},
+{
+"key": "Hofstadter",
+"full": "Douglas Hofstadter",
+"dates": "born 1945",
+"st": "analytic",
+"yr": 1979.0,
+"x": 1686.5,
+"y": 3880.3,
+"older": true
+},
+{
+"key": "Finnis",
+"full": "John Finnis",
+"dates": "born 1940",
+"st": "ethics",
+"yr": 1980.0,
+"x": 2212.7,
+"y": 3902.0,
+"older": true
+},
+{
+"key": "Wittig",
+"full": "Monique Wittig",
+"dates": "1935–2003",
+"st": "struct",
+"yr": 1980.0,
+"x": 803.5,
+"y": 3906.0,
+"older": true
+},
+{
+"key": "Kofman",
+"full": "Sarah Kofman",
+"dates": "1934–1994",
+"st": "struct",
+"yr": 1980.0,
+"x": 755.5,
+"y": 3906.0,
+"older": true
+},
+{
+"key": "Maturana",
+"full": "Humberto Maturana",
+"dates": "1928–2021",
+"st": "latam",
+"yr": 1980.0,
+"x": 2771.7,
+"y": 3918.0,
+"older": true
+},
+{
+"key": "Winner",
+"full": "Langdon Winner",
+"dates": "born 1944",
+"st": "prag",
+"yr": 1980.0,
+"x": 2472.9,
+"y": 3902.0,
+"older": true
+},
+{
+"key": "Lefort",
+"full": "Claude Lefort",
+"dates": "1924–2010",
+"st": "france",
+"yr": 1981.0,
+"x": 624.4,
+"y": 3942.8,
+"older": true
+},
+{
+"key": "Rahman",
+"full": "Fazlur Rahman",
+"dates": "1919–1988",
+"st": "islam",
+"yr": 1982.0,
+"x": 469.6,
+"y": 3983.6,
+"older": true
+},
+{
+"key": "Patterson",
+"full": "Orlando Patterson",
+"dates": "born 1940",
+"st": "africa",
+"yr": 1982.0,
+"x": 2616.8,
+"y": 4059.6,
+"older": true
+},
+{
+"key": "Regan",
+"full": "Tom Regan",
+"dates": "1938–2017",
+"st": "ethics",
+"yr": 1983.0,
+"x": 2189.7,
+"y": 4024.4,
+"older": true
+},
+{
+"key": "Martin-Löf",
+"full": "Per Martin-Löf",
+"dates": "born 1942",
+"st": "analytic",
+"yr": 1984.0,
+"x": 1711.9,
+"y": 4065.2,
+"older": true
+},
+{
+"key": "Noddings",
+"full": "Nel Noddings",
+"dates": "1929–2022",
+"st": "ethics",
+"yr": 1984.0,
+"x": 2303.6,
+"y": 4049.2,
+"older": true
+},
+{
+"key": "Menkiti",
+"full": "Ifeanyi Menkiti",
+"dates": "1940–2019",
+"st": "africa",
+"yr": 1984.0,
+"x": 2556.2,
+"y": 4065.2,
+"older": true
+},
+{
+"key": "Borgmann",
+"full": "Albert Borgmann",
+"dates": "1937–2023",
+"st": "phen",
+"yr": 1984.0,
+"x": 1040.6,
+"y": 4065.2,
+"older": true
+},
+{
+"key": "Shklar",
+"full": "Judith Shklar",
+"dates": "1928–1992",
+"st": "ethics",
+"yr": 1984.0,
+"x": 2357.3,
+"y": 4049.2,
+"older": true
+},
+{
+"key": "Stroud",
+"full": "Barry Stroud",
+"dates": "1935–2019",
+"st": "analytic",
+"yr": 1984.0,
+"x": 1771.3,
+"y": 4065.2,
+"older": true
+},
+{
+"key": "Gauthier",
+"full": "David Gauthier",
+"dates": "1932–2023",
+"st": "ethics",
+"yr": 1986.0,
+"x": 2165.1,
+"y": 4146.8,
+"older": true
+},
+{
+"key": "Gonzalez",
+"full": "Lélia Gonzalez",
+"dates": "1935–1994",
+"st": "latam",
+"yr": 1988.0,
+"x": 2765.2,
+"y": 4228.4,
+"older": true
+}
+]

@@ -1,0 +1,5 @@
+# Hits from scan-sensitive.sh that are fine to publish, as file:text.
+# The map's own credit line and public contact, written by the map's author on purpose:
+index.html:Brendan
+index.html:matterdump@substack.com
+README.md:Brendan

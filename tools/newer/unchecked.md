@@ -1,0 +1,335 @@
+# What is still unchecked in the 433 new entries
+
+Dates confirmed against the SEP most-cited site (victorliwentao.github.io/sep-most-cited): 113 people.
+Every one-line description, key-works list and "where to start" is written from memory and has not been checked against a source.
+
+## Dates given only as a decade (26)
+
+- Talia Bettcher (continental): born 1960s
+- Michael Thompson (ethics): born 1960s
+- Uday Singh Mehta (ethics): born 1950s
+- Michael Della Rocca (history): born 1960s
+- Jan Westerhoff (history): born 1970s
+- Elisabeth Camp (mind): born 1970s
+- C. Thi Nguyen (mind): born 1970s
+- Edouard Machery (mind): born 1970s
+- Sarah Moss (mind): born 1980s
+- Adam Elga (mind): born 1970s
+- Thomas Kelly (mind): born 1970s
+- Quill Kukla (mind): born 1960s
+- Lorraine Code (mind): born 1940s
+- Daniel Hutto (mind): born 1960s
+- Elizabeth Barnes (mind): born 1980s
+- Michela Massimi (science): born 1970s
+- David Malament (science): born 1940s
+- Jenann Ismael (science): born 1960s
+- Joel David Hamkins (science): born 1960s
+- Kristie Dotson (world): born 1970s
+- Mogobe Ramose (world): born 1940s
+- Arindam Chakrabarti (world): born 1950s
+- Nkiru Nzegwu (world): born 1950s
+- Chike Jeffers (world): born 1980s
+- Jonathan Chimakonam (world): born 1980s
+- Gopal Guru (world): born 1950s
+
+## Disputed
+
+- Jesse Prinz: the SEP site says born 1950; I believe 1971 and kept it.
+- Dean Zimmerman: the SEP site says born 1950; I believe 1962 and kept it.
+
+## Dates from memory, not on the SEP site (294)
+
+- Étienne Balibar (continental): born 1942
+- Peter Sloterdijk (continental): born 1947
+- François Laruelle (continental): 1937–2024
+- Roberto Esposito (continental): born 1950
+- Catherine Malabou (continental): born 1959
+- Hartmut Rosa (continental): born 1965
+- Rainer Forst (continental): born 1964
+- Wendy Brown (continental): born 1955
+- Paul B. Preciado (continental): born 1970
+- Lauren Berlant (continental): 1957–2021
+- Mark Fisher (continental): 1968–2017
+- Jane Bennett (continental): born 1957
+- Timothy Morton (continental): born 1968
+- Manuel DeLanda (continental): born 1952
+- Michael Hardt (continental): born 1960
+- Yuk Hui (continental): born 1985
+- Michel Serres (continental): 1930–2019
+- Silvia Federici (continental): born 1942
+- Nick Land (continental): born 1962
+- Gillian Rose (continental): 1947–1995
+- Zygmunt Bauman (continental): 1925–2017
+- Camille Paglia (continental): born 1947
+- Fredric Jameson (continental): 1934–2024
+- Terry Eagleton (continental): born 1943
+- Eve Kosofsky Sedgwick (continental): 1950–2009
+- Elizabeth Grosz (continental): born 1952
+- Raymond Geuss (continental): born 1946
+- Alenka Zupančič (continental): born 1966
+- Rahel Jaeggi (continental): born 1967
+- Adriana Cavarero (continental): born 1947
+- Simon Critchley (continental): born 1960
+- Avital Ronell (continental): born 1952
+- Barbara Cassin (continental): born 1947
+- Michèle Le Doeuff (continental): born 1948
+- Jean-Louis Chrétien (continental): 1952–2019
+- Bernhard Waldenfels (continental): born 1934
+- Christoph Menke (continental): born 1958
+- Albrecht Wellmer (continental): 1933–2018
+- Paolo Virno (continental): born 1952
+- Franco Berardi (continental): born 1949
+- Massimo Cacciari (continental): born 1944
+- Ray Brassier (continental): born 1965
+- Brian Massumi (continental): born 1956
+- N. Katherine Hayles (continental): born 1943
+- Susan Buck-Morss (continental): born 1942
+- Amy Allen (continental): born 1970
+- Moishe Postone (continental): 1942–2018
+- Mladen Dolar (continental): born 1951
+- Lee Edelman (continental): born 1953
+- Susan Stryker (continental): born 1961
+- Frances Kamm (ethics): born 1948
+- Virginia Held (ethics): born 1929
+- Cora Diamond (ethics): born 1937
+- Mary Midgley (ethics): 1919–2018
+- Toby Ord (ethics): born 1979
+- Ruth Chang (ethics): born 1963
+- Chantal Mouffe (ethics): born 1943
+- Ernesto Laclau (ethics): 1935–2014
+- Joseph Carens (ethics): born 1945
+- Avishai Margalit (ethics): born 1939
+- David Benatar (ethics): born 1966
+- Stanley Hauerwas (ethics): born 1940
+- Sharon Street (ethics): born 1973
+- Francis Fukuyama (ethics): born 1952
+- Patrick Deneen (ethics): born 1964
+- Deirdre McCloskey (ethics): born 1942
+- James C. Scott (ethics): 1936–2024
+- Val Plumwood (ethics): 1939–2008
+- Erik Olin Wright (ethics): 1947–2019
+- Pierre Rosanvallon (ethics): born 1948
+- John Gray (ethics): born 1948
+- Roberto Unger (ethics): born 1947
+- Barbara Herman (ethics): born 1945
+- Larry Temkin (ethics): born 1954
+- Joan Tronto (ethics): born 1952
+- Kieran Setiya (ethics): born 1976
+- Nomy Arpaly (ethics): born 1973
+- Jonathan Glover (ethics): born 1941
+- Mark Schroeder (ethics): born 1976
+- Seana Shiffrin (ethics): born 1969
+- Niko Kolodny (ethics): born 1971
+- Margaret Urban Walker (ethics): born 1948
+- Hilary Greaves (ethics): born 1978
+- J. Baird Callicott (ethics): born 1941
+- Dale Jamieson (ethics): born 1947
+- Stephen Gardiner (ethics): born 1967
+- Danielle Allen (ethics): born 1971
+- Bonnie Honig (ethics): born 1959
+- William Connolly (ethics): born 1938
+- Sheldon Wolin (ethics): 1922–2015
+- Amy Gutmann (ethics): born 1949
+- James Fishkin (ethics): born 1948
+- Hélène Landemore (ethics): born 1976
+- Jane Mansbridge (ethics): born 1939
+- Jason Brennan (ethics): born 1979
+- David Schmidtz (ethics): born 1955
+- Hillel Steiner (ethics): born 1942
+- Michael Otsuka (ethics): born 1963
+- John Roemer (ethics): born 1945
+- Debra Satz (ethics): born 1956
+- Adam Swift (ethics): born 1961
+- Harry Brighouse (ethics): born 1961
+- Charles Beitz (ethics): born 1949
+- Lea Ypi (ethics): born 1979
+- Anna Stilz (ethics): born 1976
+- David Estlund (ethics): born 1961
+- Thomas Christiano (ethics): born 1956
+- Cécile Fabre (ethics): born 1971
+- Cécile Laborde (ethics): born 1971
+- Marcel Gauchet (ethics): born 1946
+- James Tully (ethics): born 1946
+- Robert Spaemann (ethics): 1927–2018
+- Bhikhu Parekh (ethics): born 1935
+- Bruce Ackerman (ethics): born 1943
+- Charles Larmore (ethics): born 1950
+- Anne Phillips (ethics): born 1945
+- Ingrid Robeyns (ethics): born 1972
+- Joseph Chan (ethics): born 1962
+- Pierre Manent (ethics): born 1949
+- Adela Cortina (ethics): born 1947
+- Robert Pippin (history): born 1948
+- Alexander Nehamas (history): born 1946
+- Béatrice Longuenesse (history): born 1950
+- Terry Pinkard (history): born 1947
+- Dieter Henrich (history): 1927–2022
+- Cheryl Misak (history): born 1958
+- Richard Bernstein (history): 1932–2022
+- Susan Neiman (history): born 1955
+- James Conant (history): born 1959
+- Rémi Brague (history): born 1947
+- Thomas Metzinger (mind): born 1958
+- Dan Zahavi (mind): born 1967
+- Jesse Prinz (mind): born 1971
+- Philip Goff (mind): born 1978
+- Alison Gopnik (mind): born 1955
+- Joshua Greene (mind): born 1974
+- Joshua Knobe (mind): born 1974
+- Jonathan Lear (mind): born 1948
+- Karl Friston (mind): born 1959
+- Francisco Varela (mind): 1946–2001
+- Susan Haack (mind): born 1945
+- Keith Frankish (mind): born 1959
+- Jennifer Nagel (mind): born 1968
+- Agnes Callard (mind): born 1976
+- Martin Hägglund (mind): born 1976
+- John Campbell (mind): born 1956
+- M. G. F. Martin (mind): born 1962
+- Quassim Cassam (mind): born 1961
+- Karen Neander (mind): 1954–2020
+- George Lakoff (mind): born 1941
+- Sarah-Jane Leslie (mind): born 1980
+- Keith DeRose (mind): born 1962
+- Catherine Elgin (mind): born 1940
+- Sebastian Rödl (mind): born 1967
+- Barbara Partee (mind): born 1940
+- Jonathan Haidt (mind): born 1963
+- Antonio Damasio (mind): born 1944
+- Robert Kane (mind): born 1938
+- David Rosenthal (mind): born 1939
+- Margaret Boden (mind): born 1936
+- Vladimir Jankélévitch (older): 1903–1985
+- Fazlur Rahman (older): 1919–1988
+- Gregory Vlastos (older): 1907–1991
+- Arne Næss (older): 1912–2009
+- Tom Regan (older): 1938–2017
+- Bernard Suits (older): 1925–2007
+- Per Martin-Löf (older): born 1942
+- Paul Virilio (older): 1932–2018
+- Karl-Otto Apel (older): 1922–2017
+- Umberto Eco (older): 1932–2016
+- Nel Noddings (older): 1929–2022
+- Claude Lefort (older): 1924–2010
+- Monique Wittig (older): 1935–2003
+- Sarah Kofman (older): 1934–1994
+- Humberto Maturana (older): 1928–2021
+- Lélia Gonzalez (older): 1935–1994
+- Marcien Towa (older): 1931–2014
+- Fabien Eboussi Boulaga (older): 1934–2018
+- Syed Muhammad Naquib al-Attas (older): born 1931
+- Ifeanyi Menkiti (older): 1940–2019
+- Tom Beauchamp (older): born 1939
+- James Childress (older): born 1940
+- Langdon Winner (older): born 1944
+- Albert Borgmann (older): 1937–2023
+- Duncan Kennedy (older): born 1942
+- Douglas Hofstadter (older): born 1945
+- Judith Shklar (older): 1928–1992
+- Barry Stroud (older): 1935–2019
+- Orlando Patterson (older): born 1940
+- Noël Carroll (religion): born 1947
+- Mohammed Arkoun (religion): 1928–2010
+- Hassan Hanafi (religion): 1935–2021
+- Abdullahi An-Na'im (religion): born 1946
+- William Lane Craig (religion): born 1949
+- Peter Kivy (religion): 1934–2017
+- Boris Groys (religion): born 1947
+- Sarah Coakley (religion): born 1951
+- David Bentley Hart (religion): born 1965
+- John Milbank (religion): born 1952
+- John D. Caputo (religion): born 1940
+- Richard Kearney (religion): born 1954
+- Judith Plaskow (religion): born 1947
+- Amina Wadud (religion): born 1952
+- Wael Hallaq (religion): born 1955
+- Shahab Ahmed (religion): 1966–2015
+- Moshe Halbertal (religion): born 1959
+- Elliot Wolfson (religion): born 1956
+- Dorothy Edgington (science): born 1941
+- Penelope Maddy (science): born 1950
+- David Albert (science): born 1954
+- Hasok Chang (science): born 1967
+- Evelyn Fox Keller (science): 1936–2023
+- Lorraine Daston (science): born 1951
+- Cristina Bicchieri (science): born 1950
+- Luciano Floridi (science): born 1964
+- Peter Galison (science): born 1955
+- Steven Shapin (science): born 1943
+- Sheila Jasanoff (science): born 1944
+- Andrew Pickering (science): born 1948
+- Michael Ruse (science): born 1940
+- Eva Jablonka (science): born 1952
+- Heather Douglas (science): born 1969
+- Deborah Mayo (science): born 1951
+- Stephen Mumford (science): born 1966
+- Dean Zimmerman (science): born 1962
+- Carlo Rovelli (science): born 1956
+- Peter Lipton (science): 1954–2007
+- Don Ihde (tech): 1934–2024
+- Andrew Feenberg (tech): born 1943
+- Shannon Vallor (tech): born 1971
+- Hortense Spillers (world): born 1942
+- Fred Moten (world): born 1962
+- Homi K. Bhabha (world): born 1949
+- Partha Chatterjee (world): born 1947
+- José Medina (world): born 1968
+- Sophie Olúwọlé (world): 1935–2018
+- Silvia Rivera Cusicanqui (world): born 1949
+- Ailton Krenak (world): born 1953
+- Robin Wall Kimmerer (world): born 1953
+- Jiang Qing (world): born 1953
+- Roger Ames (world): born 1947
+- Ueda Shizuteru (world): 1926–2019
+- Paul Gilroy (world): born 1956
+- Adrian Piper (world): born 1948
+- Glen Coulthard (world): born 1974
+- Eduardo Viveiros de Castro (world): born 1951
+- Ranajit Guha (world): 1923–2023
+- Wang Hui (world): born 1959
+- Bernard Boxill (world): born 1937
+- Olúfẹ́mi O. Táíwò (world): born 1990
+- Tsenay Serequeberhan (world): born 1952
+- Santiago Castro-Gómez (world): born 1958
+- Kyle Whyte (world): born 1980
+- Bai Tongdong (world): born 1970
+- Robert Gooding-Williams (world): born 1953
+- Lucius Outlaw (world): born 1944
+- Naomi Zack (world): born 1944
+- Frank Wilderson III (world): born 1956
+- Denise Ferreira da Silva (world): born 1963
+- Christina Sharpe (world): born 1965
+- George Yancy (world): born 1961
+- Nelson Maldonado-Torres (world): born 1971
+- Marilena Chaui (world): born 1941
+- Bolívar Echeverría (world): 1941–2010
+- Luis Villoro (world): 1922–2014
+- Rita Segato (world): born 1951
+- D. A. Masolo (world): born 1952
+- Thaddeus Metz (world): born 1966
+- Ashis Nandy (world): born 1937
+- Akeel Bilgrami (world): born 1950
+- Vandana Shiva (world): born 1952
+- Mark Siderits (world): born 1946
+- Cheng Chung-ying (world): 1935–2024
+- Stephen Angle (world): born 1964
+- Bryan Van Norden (world): born 1962
+- Azuma Hiroki (world): born 1971
+- Nasr Abu Zayd (world): 1943–2010
+- Abdelkebir Khatibi (world): 1938–2009
+- Leanne Betasamosake Simpson (world): born 1971
+- Aileen Moreton-Robinson (world): born 1956
+- Philippe Descola (world): born 1949
+- François Jullien (world): born 1951
+- Derrick Bell (world): 1930–2011
+- Ngũgĩ wa Thiong'o (world): 1938–2025
+- Chen Lai (world): born 1952
+- Philip J. Ivanhoe (world): born 1954
+- Chad Hansen (world): born 1942
+- David B. Wong (world): born 1949
+- Emmanuel Chukwudi Eze (world): 1963–2007
+- Paul C. Taylor (world): born 1967
+- Linda Tuhiwai Smith (world): born 1950
+- Boaventura de Sousa Santos (world): born 1940
+- Vladimir Bibikhin (world): 1938–2004
+- Uma Narayan (world): born 1958

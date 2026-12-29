@@ -1,0 +1,58 @@
+from areas import *
+S1="SEP most-cited (victorliwentao, Nov 2026)"; S2="Leiter Reports, Google Scholar lists 2025"; S3="SEP 279 most-cited works"; J="my judgment"
+adds = [
+# name, area, reason, sources
+("Robert Goodin",A_EP,"Founder of much modern political theory method; welfare state, deliberation, global duties","Leiter #4 moral & political (43,950); SEP 446"),
+("Brian Barry",A_EP,"Culture and Equality and Justice as Impartiality; main liberal critic of multiculturalism","SEP 446"),
+("Bhikhu Parekh",A_EP,"Rethinking Multiculturalism (2000), the main pluralist reply to Barry",J),
+("Bruce Ackerman",A_EP,"We the People; constitutional moments and stakeholder grants","Prospect 2020 list; "+J),
+("Charles Larmore",A_EP,"Political liberalism's other founder beside Rawls; The Morals of Modernity",J),
+("Anne Phillips",A_EP,"The Politics of Presence; feminist democratic theory",J),
+("Ingrid Robeyns",A_EP,"Capability approach and limitarianism (Limitarianism, 2024)","Leiter #14 moral & political"),
+("Richard Arneson",A_EP,"Luck egalitarianism's founding papers (equal opportunity for welfare)","SEP 446"),
+("Joseph Chan",A_EP,"Confucian Perfectionism (2014); Confucian political theory",J),
+("Uday Singh Mehta",A_EP,"Liberalism and Empire (1999)",J),
+("Pierre Manent",A_EP,"Leading French liberal-conservative political philosopher",J),
+("Paul Horwich",A_MK,"Minimalist theory of truth and use theory of meaning","SEP 446"),
+("Joseph Levine",A_MK,"Named the explanatory gap; Purple Haze (2001)","SEP 446"),
+("Colin McGinn",A_MK,"Mysterianism about consciousness","SEP 446"),
+("Robert Kane",A_MK,"Main libertarian theory of free will; The Significance of Free Will (1996)",S3+" (#247)"),
+("Alfred Mele",A_MK,"Free will, self-deception and the science of action","SEP 446"),
+("Margaret Gilbert",A_MK,"Founder of the philosophy of joint commitment and social groups","SEP 446; Leiter 12,800"),
+("Daniel Hutto",A_MK,"Radical enactivism",S2+" (mind #18)"),
+("David Rosenthal",A_MK,"Higher-order thought theory of consciousness",S2+" (mind #19)"),
+("Neil Levy",A_MK,"Neuroethics, moral responsibility, bad beliefs","SEP 446; Leiter 13,600"),
+("John Doris",A_MK,"Lack of Character (2002); situationist challenge to virtue ethics","SEP 446"),
+("Elizabeth Barnes",A_MK,"The Minority Body (2016); metaphysics of disability, fast-rising","SEP 446 (rising); "+S3),
+("Margaret Boden",A_MK,"Philosophy of AI and creativity",J),
+("Gregory Currie",A_AR,"Philosophy of fiction, imagination and film","SEP 446; Leiter 13,700"),
+("James Ladyman",A_SL,"Ontic structural realism; Every Thing Must Go (2007)","SEP 446; Leiter science #11"),
+("Paul Griffiths",A_SL,"Philosophy of biology and emotion; developmental systems","SEP 446; Leiter 17,300"),
+("Barry Smith",A_SL,"Applied ontology; built the ontologies used across biomedicine","SEP 446"),
+("Paul Thagard",A_SL,"Cognitive science of explanation and coherence","SEP 446; Leiter #2 multiple areas"),
+("Carl Craver",A_SL,"New mechanism in philosophy of neuroscience; two works in the SEP's top 279",S3+" (#84, #165)"),
+("Peter Lipton",A_SL,"Inference to the Best Explanation (1991), the standard account",S3+" (#247)"),
+("Jan Westerhoff",A_HI,"Madhyamaka and Buddhist metaphysics",J),
+("Richard Sorabji",A_HI,"Ancient Commentators project; time, matter and animals in ancient thought","SEP 446"),
+("Rémi Brague",A_HI,"The Law of God; Europe and Roman culture",J),
+("Wael Hallaq",A_AR,"The Impossible State (2013); Islamic law and modernity",J),
+("Shahab Ahmed",A_AR,"What Is Islam? (2016)",J),
+("Moshe Halbertal",A_AR,"Idolatry (with Margalit); Maimonides; Jewish thought",J),
+("Elliot Wolfson",A_AR,"Kabbalah and philosophy",J),
+("Chen Lai",A_RW,"Leading mainland Confucian philosopher",J),
+("Philip J. Ivanhoe",A_RW,"Confucian moral self-cultivation; comparative ethics",J),
+("Chad Hansen",A_RW,"A Daoist Theory of Chinese Thought (1992)",J),
+("David B. Wong",A_RW,"Natural Moralities (2006); pluralistic relativism",J),
+("Emmanuel Chukwudi Eze",A_RW,"Race and the Enlightenment; postcolonial African philosophy",J),
+("Paul C. Taylor",A_RW,"Race: A Philosophical Introduction; Black aesthetics","SEP Africana entry"),
+("Linda Tuhiwai Smith",A_RW,"Decolonizing Methodologies (1999)",J),
+("Boaventura de Sousa Santos",A_RW,"Epistemologies of the South","SEP Latin American entry; "+J),
+("Vladimir Bibikhin",A_RW,"Russia's leading post-Soviet philosopher",J),
+("Adela Cortina",A_EP,"Discourse ethics in Spanish; coined aporophobia",J),
+("Uma Narayan",A_RW,"Dislocating Cultures (1997)",J),
+]
+pre1990 = ["Vladimir Jankélévitch","Fazlur Rahman","Gregory Vlastos","Arne Næss","Tom Regan","David Gauthier","John Finnis","Michael Walzer","Bernard Suits","Per Martin-Löf","Larry Laudan","Paul Virilio","Karl-Otto Apel","Umberto Eco","Nel Noddings","Claude Lefort","Monique Wittig","Sarah Kofman","Humberto Maturana","Lélia Gonzalez","Marcien Towa","Fabien Eboussi Boulaga","Syed Muhammad Naquib al-Attas","Ifeanyi Menkiti","Tom Beauchamp","James Childress","Langdon Winner","Albert Borgmann","Duncan Kennedy","Douglas Hofstadter","Judith Shklar","Barry Stroud"]
+weak = ["Susan Brison","Valerie Tiberius","Cheshire Calhoun","Caspar Hare","Nancy Tuana","John Greco","Fiona Macpherson","Katherine Hawley","Delia Graff Fara","Stephen Houlgate","Ray Monk","Iain Hamilton Grant","Susan Oyama","Peter-Paul Verbeek","Michele Moody-Adams","Vinciane Despret"]
+cuts = pre1990+weak
+borderline = ["Hortense Spillers","Jon Elster","Mary Midgley","Ranajit Guha","Myles Burnyeat","Sheldon Wolin","Dieter Henrich","Marcel Gauchet","Roberto Unger","George Boolos","Hubert Dreyfus","Ernesto Laclau"]
+for x,a,*_ in adds: area[x]=a

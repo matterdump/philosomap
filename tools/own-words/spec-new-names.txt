@@ -1,0 +1,95 @@
+# For the new names. Full names here: build.py finds each one's key on the map, and leaves out anyone who isn't on it yet.
+# kind|full name|id|title shown|line under it|heading, if not the usual one
+# First block: found by Phistomap's videos thread for the first 100 new names (copied as it left them).
+o|Frances Kamm|vfFoeZXCXUo|Trolley Problem Mysteries|Lecture, part 1
+o|Shelly Kagan|PLEA18FAF1AD9047B0|Death|His whole Yale course
+o|Barbara Herman|3lM66tRTplQ|A public lecture at Harvard|2011
+o|Jeff McMahan|jX6-f8JqxCU|The Morality of War|Lecture at Bowdoin College
+o|Larry Temkin|INb6DsGXCEM|Being Good in a World of Need|Interview
+o|Thomas Pogge|S2w6BqUBghg|Ending Poverty|Royal Society of Arts
+o|Michael Walzer|9f4XuOkMCSA|What Is Just War Theory?|2013 lecture
+o|Jon Elster|PnubEyGzHeE|Emotions in History|Lecture
+o|Gerald Gaus|yqIJ-FNV3Qw|A Defense of Natural Liberty|Lecture at Duke University
+o|Joan Tronto|91g5IvWDhqk|Medical Care in a Caring Democracy|Lecture at the University of Lausanne
+o|Virginia Held|LCB1shK6iQo|Care and Justice in Society|Oxford Martin School
+o|Eva Feder Kittay|QTzdu2OVNjg|Disability and an Ethics of Care: Friends or Foes?|Lecture
+o|Rae Langton|TfcnXU1bWZk|Accommodating Injustice|Her 2015 John Locke Lectures
+o|Mary Midgley|kjIfjs9HpgI|An interview with Mary Midgley|Royal Institute of Philosophy
+o|Ruth Chang|8GQZuzIdeQQ|How to Make Hard Choices|TED talk
+o|Kieran Setiya|Dtw2ITOTGkM|Midlife and the Moral Pressure of Limited Time|Interview
+o|Toby Ord|eMMAJRH94xY|The Precipice|2019 talk
+o|Danielle Allen|aUTyxNb3bEM|Our Declaration|Talk at Hunter College
+o|Myisha Cherry|uysTk2EIotw|Anger Is Not a Bad Word|TEDx talk
+o|Ian Shapiro|PL2FD48CE33DFBEA7E|The Moral Foundations of Politics|His whole Yale course
+o|Robert Putnam|0fM4pbTkHKQ|Bowling Alone|Harvard Institute of Politics
+o|Hubert Dreyfus|M5Z9Tue0pu0|Being and Time, lecture 1 of 28|2007 Berkeley course, audio
+o|Hubert Dreyfus|H4_Tsjmqxak|Husserl, Heidegger and Existentialism|1987, with Bryan Magee
+o|Michael Bratman|y9isthrHg6s|The Rational Dynamics of Planning Agency|Royal Institute of Philosophy
+o|Shaun Gallagher|9AA1gcJDVlg|A lecture at Emory University|Center for Mind, Brain, and Culture
+o|Thomas Metzinger|ZFjY1fAcESs|The Ego Tunnel|TEDx talk
+o|Evan Thompson|StG-dmBWu7k|Waking, Dreaming, Being|Talks at Google
+o|Alva Noë|af3Vq-C1ck8|Out of Our Heads|Talks at Google
+o|Dan Zahavi|e6ZeZ0tofWc|Self-Consciousness and Knowledge of Others|Lecture
+o|Jesse Prinz|pbH-KN3geRQ|Morality: The Role of Emotions|Interview
+o|Philip Goff|UCxhoqzEaUE|Is There Consciousness Beyond the Brain?|TEDx talk
+o|Keith Frankish|557PDNSbcGE|Could Consciousness Be an Illusion?|Interview
+o|Susanna Siegel|SGQvLw9z3Kk|The Rationality of Perception|GBH Forum Network
+o|Alison Gopnik|cplaWsiu7Yg|What Do Babies Think?|TED talk
+o|Linda Zagzebski|Vgv0nYbO9gA|The Two Greatest Ideas|Lecture
+o|Paul Boghossian|A5hVne3FxRI|Is There an Objective Morality?|Institute of Art and Ideas
+o|Duncan Pritchard|pYnJq2TnLDA|Two Conceptions of Radical Scepticism|Lecture
+o|Jennifer Lackey|Q5IhWJhgI9Y|The Prison Education Paradox|TEDx talk
+o|Jennifer Nagel|uEiQH3_TjA0|The Natural Structure of Common Knowledge|2025 talk
+o|Tamar Gendler|PL3F6BC200B2930084|Philosophy and the Science of Human Nature|Her whole Yale course
+o|Penelope Maddy|p_r0bXrbddw|Objectivity in Mathematics|Lecture
+o|Huw Price|1_C8UzwQ63g|What Is Time?|Closer To Truth
+o|David Albert|MoRqvMa8XhE|What Is the Measurement Problem?|Interview clip
+o|David Wallace|bK9JE1HjPi8|Many Worlds of Quantum Theory|Closer To Truth
+o|Hasok Chang|ynRSXVAjA4U|Putting Science Back into the History of Science|2013 lecture
+o|Evelyn Fox Keller|zTGDxFeiuBs|Making Sense of Life|Linus Pauling Memorial Lecture
+o|Lorraine Daston|6xErFnyjMAA|A lecture at the Social Science Research Council|2019
+o|Michela Massimi|VjtqGGaHQeU|Perspectival Realism|Lecture
+o|Amie Thomasson|AbMtCIbBZNU|Easy Ontology and the Work of Metaphysics|Royal Institute of Philosophy
+o|Karen Bennett|Fv3RZEGADiM|Why I Am Not a Dualist|Talk
+o|Katherine Hawley|Dprlohv61Pk|What Are Social Groups?|Royal Institute of Philosophy
+o|Cristina Bicchieri|8mUe61Azywo|Social Norms Are Bundles of Expectations|Interview
+o|Luciano Floridi|lLH70qkROWQ|Ethics in the Age of Information|Alan Turing Institute
+o|Étienne Balibar|K5n_wV1jw3k|Migration and Contemporary Capitalism|Lecture
+o|Peter Sloterdijk|gbBYUMFRQ3A|On Friedrich Nietzsche|Stanford, 2018
+o|Paul Virilio|sgEjdw2kQvo|Art, Speed and Cinematic Energy|2009, a short clip
+o|François Laruelle|EQRjcdKPfXs|From Non-Philosophy to Non-Standard Philosophy|Lecture
+o|Roberto Esposito|jY-5PTrHakE|Biopolitics and Nazism|Lecture, in Italian
+o|Catherine Malabou|SuWFbQjhLp0|A Materialist Concept of Plasticity|2012
+o|Alenka Zupančič|rF1b2UUaZM4|After the End of Art|Lecture at Yale
+o|Rahel Jaeggi|nm9afwUT_2M|The Dialectics of Progress|2016 lecture
+o|Hartmut Rosa|G7Y4L8ie1jI|The Uncontrollability of the World|Lecture
+o|Rainer Forst|W9M3KhQD3JA|Legitimacy, Democracy and Justice|Lecture
+o|Wendy Brown|tqQ_dIjr3uU|In the Account of Neoliberalism|2016
+o|Adriana Cavarero|Bbi3Im77hkM|Singing with the Sirens|First of three lectures
+o|Paul B. Preciado|yJge51E4WMY|A conversation with Jack Halberstam|Institute of Contemporary Arts
+o|Lauren Berlant|xR7Iuf_jJIU|Cruel Optimism|2020 online lecture
+o|Mark Fisher|aCgkLICTskQ|The Slow Cancellation of the Future|Lecture
+o|Jane Bennett|P-lggQdkIIA|A talk by Jane Bennett|Material and Visual Worlds
+o|Timothy Morton|ihJiX7O6Wkw|This Is Hell, It’s Not the End of the World|Lecture
+o|Manuel DeLanda|0wW2l-nBIDg|Intensive and Topological Thinking|2011
+o|Simon Critchley|hXOQ2l1MpC0|To Philosophize Is to Learn How to Die|The New School
+o|Michael Hardt|swMwDa_0Pc0|For Love or Money|2011
+o|Yuk Hui|66ivnhe8YF4|We Are Living in a Gigantic Technological System|Interview
+o|Hortense Spillers|P1PTHFCN4Gc|The Idea of Black Culture|Lecture
+o|Fred Moten|G2leiFByIIg|Blackness and Nonperformance|Museum of Modern Art
+o|Homi K. Bhabha|TVQcdbSV6OI|Translation and Displacement|Lecture
+o|Partha Chatterjee|VyH2s87DNzM|Azadi Lecture|At Jawaharlal Nehru University
+o|Kristie Dotson|uR7Ake6BYLo|Quiet as It’s Kept: On Epistemic Frailty|Royal Institute of Philosophy
+o|José Medina|37wlemM8LBE|Epistemic Oppression and Decolonization|Lecture
+o|Olúfẹ́mi O. Táíwò|IsbvPHXLq0E|Elite Capture|Pluto Press
+o|Sophie Olúwọlé|ExKGqmnRfuM|On the Hot Seat|Television interview
+o|Mogobe Ramose|BoljcIlOyW4|Ubuntu and Inclusive Epistemology|Lecture
+o|Silvia Rivera Cusicanqui|1q6HfhZUGhc|Historias debidas|Television interview, in Spanish
+o|Santiago Castro-Gómez|YafDpoumWa8|Encuentro del Pensamiento Crítico y Filosófico|Talk, in Spanish
+o|Ailton Krenak|f48HAu0bNPc|20 Ideas to Change the World|In Portuguese
+o|Kyle Whyte|3sDjfDS0b7g|Indigenous Peoples and Climate Justice|Lecture
+o|Robin Wall Kimmerer|YsyAGlRsazE|On Reciprocity and the Living World|Interview
+o|Bai Tongdong|8__aVJvUcRA|Against Political Equality|Book talk
+o|Roger Ames|uCrm3xKA0YU|Confucian Role Ethics|Lecture
+o|Arindam Chakrabarti|HQAYp9kYJqE|Why Are We Afraid to Know Ourselves?|Lecture
+# Second block: found by this channel's videos thread, Dec 29 2026.

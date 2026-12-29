@@ -1,0 +1,359 @@
+# kind|name on the map|id|title shown|line under it|heading, if not the usual one
+o|Berlin|PLhP9EhPApKE_9uxkmfSIt2JJK6oKbXmd-|The Roots of Romanticism|His 1965 lectures
+o|Berlin|RDgw6ydB6lU|An Introduction to Philosophy|1977, with Bryan Magee
+o|Marcuse|U23Ho0m_Sv0|The Frankfurt School|1977, with Bryan Magee
+o|Ayer|x2SrXueVAos|Logical Positivism and Its Legacy|1978, with Bryan Magee
+o|Bernard Williams|9ztLmWvlS1c|The Spell of Linguistic Philosophy|1977, with Bryan Magee
+o|Hare|0D4zP5qHPIo|Moral Philosophy|1977, with Bryan Magee
+o|Quine|NnhUzp1txtk|The Ideas of Quine|1977, with Bryan Magee
+o|Searle|bij0psFO9tY|Minds, Brains and Science|His 1984 Reith Lectures
+o|Searle|FItTy4yizlw|The Philosophy of Language|1977, with Bryan Magee
+o|Chomsky|PxvSQnmcYLo|The Ideas of Chomsky|1977, with Bryan Magee
+o|Putnam|JJB2q8ufAgk|The Philosophy of Science|1977, with Bryan Magee
+o|Dworkin|gySLm3Z1OvA|Philosophy and Politics|1977, with Bryan Magee
+o|Murdoch|3tbr5Y7iLwY|Philosophy and Literature|1977, with Bryan Magee
+o|Charles Taylor|L3Hy31vv3uY|Disenchantment and Secularity|Lecture at Georgetown
+o|Charles Taylor|G5v6U1SJdtU|Marxist Philosophy|1977, with Bryan Magee
+o|Nussbaum|pJC9o3bpujI|On Aristotle|1987, with Bryan Magee
+o|Rawls|Z1iMwo8tPPk&list=PLiYWV5aO6Vc0nVps2B1UbuxHyfsM1iAUZ|Modern Political Philosophy, lecture 1|1984, his Harvard course, audio only
+o|Sandel|kBdfcR-8hEY|Justice, episode 1|His Harvard course
+o|Brandom|@BobBrandomPitt|His own channel|Lectures and seminars
+o|Brandom|U_UT9rlsY7w|Between Saying and Doing|His John Locke Lectures, first of six
+o|Elizabeth Anderson|fvwoXp54-Yo|Worker Rights and Private Government|2018, interview on EconTalk
+o|Heath|0yrhgKf4XbY|Understanding Human Sociality|Lecture at LSE
+o|Kripke|3zazonG6zBk|Naming and Necessity Revisited|Lecture
+o|Scanlon|fnhXhG_D5vE|Being Realistic about Reasons|First of his John Locke Lectures
+o|Parfit|UIuarGrMiqc|Kant’s Formula of Ends in Themselves|First of his Tanner Lectures
+o|Ostrom|kzHrBM6CHfE|An Interview with Elinor Ostrom|Annual Reviews
+o|G. A. Cohen|dZI1dHQDDQs|Against Capitalism|His television talk
+o|Russell|PLCFOtOThmlATv1-8CeZdDMUoUi2Fl9a51|Authority and the Individual|The first Reith Lectures, 1948
+o|Russell|wMsbD1L5IlQ|Debate with Frederick Copleston on God|1948, radio
+o|Arendt|dVSRJC4KAiE|What Remains?|1964, with Günter Gaus, in German with subtitles
+o|Foucault|SuusHGHzPEY|Discourse and Truth|His 1983 Berkeley lectures, audio
+o|Foucault|xpVQ3l5P0A4|Power versus Justice|1971, debate with Noam Chomsky
+o|Heidegger|LllyFO_-DEo|The Principle of Identity|1957 lecture, part 1 of 4, with English subtitles
+o|de Beauvoir|FsTKpoNoUtw|Interview on Radio-Canada|1959, in French with subtitles
+o|Sartre|tSRuzzdcJgQ|Interview with Simone de Beauvoir|1967, in French
+o|Merleau-Ponty|WyofKBRpRqU|The World of Perception|1948, radio talk in French, audio only
+o|Derrida|PLDD498CDE04B51C2D|On Forgiveness|2004 lecture, in short parts
+o|Popper|dBevKA5bMJ8|Falsification and Science|1989
+o|Foot|MJ44bqhPjG0|Moral Skepticism|1970, lecture
+o|Thomson|V-CAEhBBTp0|The Trolley Problem|1978
+o|Thomas Nagel|DovtGocRyAQ|The Last Word|1995, two lectures on reason
+o|Habermas|gDjDWA4XUkI|Modernity and Postmodernity|1984, lecture
+o|Adorno|4W0EeaBX08U|Popular Music and Protest|In German with subtitles
+o|Camus|ptwFwf6EmBs|Interview about Football|In French with subtitles
+o|Gadamer|UAQhM1MmyZQ|Language and Understanding|1970, in German
+o|Davidson|ecqO4LMbYvk|Language, Interpretation and Philosophy|1993, interview
+o|Nozick|Ldngi2WtGik|Interview|1990
+o|Rorty|zxlHYS4X8r8|Taking Time Seriously|1994
+o|Singer|Diuv3XZQXyc|The Why and How of Effective Altruism|TED talk
+o|Butler|mUGJWAP4n94|Gifford Lecture at Glasgow|2018, first lecture
+o|Said|tR_Gla885_8|Representations of the Intellectual|His 1993 Reith Lectures, first of six
+o|Said|fVC8EYd_Z_g|On Orientalism|Interview
+o|Deleuze|-3FA_f7rODw|Lectures on Spinoza|1980, first three, with subtitles
+o|Levinas|Zvnk6moRmEA|Interview|In French with subtitles
+o|Lacan|vwNJYCfMLuc|Le Discours|In French with subtitles
+o|Sen|kwKNpPSSOJA|Justice and the Idea of Objectivity|2015, lecture
+o|Fromm|OTu0qJG0NfU|The Mike Wallace Interview|1958
+o|Rand|3n2Gfs2ZNm0|The Mike Wallace Interview|1959
+o|Baldwin|oFeoS41xe7w|Debate with William F. Buckley|1965, at Cambridge
+o|Malcolm X|fhAmObHbjuc|Oxford Union Debate|1964
+o|M. L. King|2xsbt3a7K-8|A “New Phase” of the Struggle|1967, NBC interview
+o|Angela Davis|2kcipMOIz6o|Interview|AP Archive
+o|bell hooks|zQUuHFKP-9s|Cultural Criticism and Transformation|Interview film
+o|Crenshaw|M2z7FCPnxQQ|The Urgency of Intersectionality|TED talk
+o|Chalmers|bt7lxpqDVoQ|Constructing the World|His 2010 John Locke Lectures
+o|Chalmers|uhRhtFFhNzQ|How Do You Explain Consciousness?|TED talk
+o|Dennett|fjbWr3ODbAo|The Illusion of Consciousness|TED talk
+o|Bostrom|MnT1xgZgkpk|What Happens When Our Computers Get Smarter Than We Are?|TED talk
+o|MacAskill|WyprXhvGVYk|The Most Important Moral Problems of Our Time|TED talk
+o|Kahneman|XgRlrBl-7Yg|The Riddle of Experience vs. Memory|TED talk
+o|Appiah|u-4gjlUZfGI|Mistaken Identities|His 2016 Reith Lectures, first of four
+o|Frankfurt|W1RO93OS0Sk|On Bullshit|Interview, part 1
+o|MacIntyre|9nx0Kvb5U04|Common Goods, Frequent Evils|Lecture
+o|Strawson|aEheewfboi4|What Is Truth?|1973, discussion with Gareth Evans
+o|Evans|aEheewfboi4|What Is Truth?|1973, discussion with P. F. Strawson
+o|Lakatos|54O2X9kywgg|Science and Pseudoscience|1973, radio talk, audio only
+o|Feyerabend|8GrVlLYgeZ8|Interview|1993
+o|Dummett|hhAXEoQOfEA|Frege, Truth, Meaning and Realism|1997
+o|Plantinga|rbjp9PrtPS8|Where the Conflict Really Lies|Lecture on science and religion
+o|Ambedkar|KDqkCy9jPec|BBC interview|1955, audio only
+o|Gandhi|lY58sgwUSHs|Spiritual message at Kingsley Hall|1931, audio only
+o|Nhất Hạnh|Z3AtmPS1Wic|How to Listen with Compassion|Interview with Oprah Winfrey
+o|Heschel|FEXK9xcRCho|NBC interview|1972
+o|Žižek|cvakA-DF6Hc|First as Tragedy, Then as Farce|Lecture
+o|Sontag|w2D6uBS3BFk|Interview|1995
+o|Skinner|EfchAdViMtY|Day at Night|Television interview
+o|Korsgaard|uuv_iGdBk-k|Interacting with Animals|Lecture
+o|West|cAXjezpNKIU|Philosophic Prelude|First of his Edinburgh lectures
+o|Williamson|O3LXQJ31SG4|Is Philosophy a Science?|Lecture
+o|Manne|dtbDt77Ruzs|The Logic of Misogyny|Lecture
+o|Srinivasan|wSMNf6y80d4|Interview|Royal Institute of Philosophy
+o|Fricker|48cTwTzfHvM|Epistemic Injustice|Interview
+o|Charles Mills|KfYrXSPr_Zc|Liberalism and Racial Justice|Lecture
+o|Graeber|CZIINXhGDcs|Debt: The First 5,000 Years|Talk at Google
+o|Latour|MC3E6vdQEzk|Once Out of Nature|Gifford Lecture in Edinburgh
+o|Haraway|GrYA7sMQaBQ|Staying with the Trouble|Lecture
+o|Spivak|E3LYRYR_-XA|A Borderless World|Lecture
+o|Patricia Churchland|TOy3AVLGEs8|Royal Institute of Philosophy lecture|2020
+o|Fodor|2gBKeYiPDgo|Interview on Philosophy of Mind|Interview
+o|Priest|ISV-LUNWk3o|What Is Logic?|Short interview
+o|Audre Lorde|R4rDL-xZ8N0|Interview|1982
+o|Lévi-Strauss|G6aFlpSJHP8|The Birth of Historical Societies|Lecture
+o|Ricoeur|ru4G0zKXtps|Death and Eternity|In French with subtitles
+o|Gilligan|2W_9MozRoKE|Women and Moral Development|Short interview
+o|Girard|-HS3wD0HNfI|Insights with René Girard|Interview, part 1 of 5
+o|Andy Clark|kc-TdMjuJRU|What Is Extended Mind?|Short interview
+o|van Inwagen|vhFhV03k2Uo|What Is Free Will?|Short interview
+o|Swinburne|Hpe1X6FL5gI|Solutions to the Mind-Body Problem?|Short interview
+o|Goodman|5_6wkaeiPkY|Induction, Worldmaking, Symbols and Art|1989, interview
+o|Hempel|6v2XpGaKujE|Scientific Explanation|1963
+o|Sellars|5wx5THNuWRs|Science and Ethics|1966, lecture
+o|Cavell|srROBghhUCg|The Uncanniness of the Ordinary|1986, lecture
+o|Jaspers|kWXjbxhVQmA|What Is Philosophy?|1949
+o|Langer|BM43-aqdboA|Man and Animal: The City and the Hive|1957
+o|Danto|WxaEBajDejU|Analytical Philosophy|1967
+o|van Fraassen|-1J-5v0b1HM|On Empiricism|1990
+o|Feigl|8aaXZYk-ock|Science and Free Will|1963, lecture
+o|Einstein|URMWj1nrDac|The Common Language of Science|1941, audio only
+o|Blackburn|DSWWzeTN5JI|Truth, Objectivity and Rorty|2005, lecture
+o|Jackson|JhmncFBmHGg|The Knowledge Argument|Philosophy Overdose
+o|Papineau|BDh9-JF3wI4|On Consciousness|Philosophy Overdose
+o|Kymlicka|dwmXkV3Wa4s|Membership Rights for Animals|Lecture
+o|Burge|em0rwzHlJZ0|Perception: Where Mind Begins|2013, lecture
+o|Goldman|5bZ03dUXKSA|How Can We Decide Who the Experts Are?|Lecture
+o|Pettit|DUzuNVuEIYA|My Three Selves|2019, lecture
+o|Haslanger|8e2y4D-93Vc|What Is a Social Practice?|Lecture
+o|Alcoff|4LZnQoXXsz8|The Return of Cultural Racism|Lecture
+o|Shapiro|4wszEs000Ug|Potential Infinity|Lecture
+o|Schaffer|6Q6HkZUHLm4|Beyond Fundamentality|Lecture
+o|Stump|gIa4fi1iyIc|Love and Forgiveness|Lecture
+o|O’Neill|O1rm02PMKq8|Trust and Accountability in a Digital Age|Lecture
+o|Honneth|RWIvB8eXsao|Work: A Short History of a Modern Concept|2021, lecture
+o|Gordon|C08BLMdfH4w|Decolonising Philosophy|Lecture
+o|Ganeri|sE1-o_LMlC4|Fernando Pessoa: The Poet as Philosopher|Lecture
+o|Shelby|FZIHimjCj2s|Interview|With Darren Chetty
+o|Hayek|DP8Ymod_ses|In conversation with James Buchanan|Interview, part 1
+o|Keynes|0PYSFqCSsGU|Professor Keynes Is Optimistic|Two-minute newsreel
+o|Fanon|kZY5lVgZLC8|Speech at the Sorbonne|1956, in French, audio only
+o|Du Bois|kKXglS90qn4|Socialism and the American Negro|Speech, audio only
+o|Mbembe|omx5NuYBxIk|The Earthly Community|2024, Holberg Lecture
+o|MacKinnon|zpYegz1OqHA|Trafficking, Prostitution and Inequality|Lecture
+o|Benhabib|MoD5zsmEdF4|Dignity in Adversity|Lecture
+o|Fraser|zGXIZVI3PH8|Gender, Race and Class through the Lens of Labor|First of her Benjamin Lectures
+o|Nasr|NIhTUZeG92k|Knowledge and the Sacred|1999
+o|Tu Weiming|oTiPiMaroY0|Spiritual Humanism|2018, keynote
+o|Baudrillard|vB3baRqDbyY|Violence of the Image|2004, lecture
+o|Iris Marion Young|KyOut8zqJRI|Five Faces of Oppression|Lecture
+o|Stuart Hall|mSyFa9n9d_Y|Race, the Floating Signifier|Lecture
+o|Field|6terd4mJCac|Logic, Normativity and Rational Revisability|His John Locke Lectures
+o|Stalnaker|cPcoXNw6QlQ|Our Knowledge of the Internal World|His John Locke Lectures
+o|Railton|BVEaltiti08|Desire, Value and Learning|First of his John Locke Lectures
+o|Sider|OiY-uts5vF4|The Tools of Metaphysics|His John Locke Lectures
+o|McDowell|OFAHTyDm0zE|What Is the Phenomenology About?|Lecture on Hegel
+o|Dupré|QZGoVCOXmH8|Why Life Is All Process|First of his 2023 Gifford Lectures
+o|Gibbard|94iONGr0SvM|Insight, Consistency and Plans for Living|First of his Tanner Lectures
+o|Chakrabarty|CEPTyrQGgdI|Climate Change as Epochal Consciousness|Tanner Lecture at Yale
+o|Yablo|m1N8pr4XuLY|Ways and Relevance|Whitehead Lecture at Harvard, 2016
+o|Godfrey-Smith|pO6-iOfFerw|Whitehead Lecture at Harvard|2023, first of two
+o|Badiou|Z6FQkTajudY|What Is Philosophy?|2010, part 1
+o|Bourdieu|VZWo-ccPvGA|Sociology Is a Martial Art|A film about his work, in French
+o|Althusser|feepQg_Dx7U|The Crisis of Marxism|Interview
+o|Kristeva|8LwJ1_Of-HM|A lecture at the University of Toronto|1992
+o|Hacking|SOkuVqe3WBs|The Social Construction of What?|2009 Holberg Lecture
+o|Ryle|vT9U107Yn6M|Philosophy of Mind|With J. O. Urmson
+o|Leo Strauss|0mYUu62_OmE|Plato’s Apology and Crito|His 1966 Chicago course, audio
+o|Hart|PL3MAPgqN8JWiLdUqgmrQMzhao6b-RrS49|In conversation with David Sugarman|Audio, in nine parts
+o|Pateman|DLwowjvOY5Y|Participatory Democracy, Feminism and Basic Income|2018 talk
+o|Harding|xOAMc12PqmI|Standpoint Theory’s History|Talk at Villanova University
+o|C. L. R. James|VGwqTV5MDrE|Interview on The Black Jacobins|1970
+o|Césaire|XlqDm8UHRxE|Interview on Canadian television|1960, in French
+o|Mudimbe|AXnl5NFNIDk|A talk at the University of Richmond|1995
+o|Gutiérrez|c3kRwonwDLk|Poverty and Human Dignity|University of Notre Dame
+o|Dussel|h71YcSmeDjY|Transmodernidad|Lecture, in Spanish
+o|Luhmann|wBBAkh52GhA|Systems Theory and Postmodernism|1995, London School of Economics
+o|Hans Jonas|NbMpfEN--Es|On the ethics of responsibility|Interview
+o|Freire|aFWjnkFypFA|An Incredible Conversation|Interview
+o|Raz|8jhoySiwRLs|Symposium in Legal Theory|2014 talk in Singapore
+o|Gyekye|NE93MqP2V0A|Interpreting African Philosophy|A conversation
+o|Patricia Hill Collins|Qnr9VK_o-3k|Intersectionality and Sociology|Lecture at Cambridge
+o|D. T. Suzuki|xjQZNkOFRns|On Inner Realisation|Short clip
+o|Debord|xXALTbJxnAU|The Society of the Spectacle|The film he made of his book, 1974
+o|David Lewis|g3jQwDP_Lyc|A talk at La Trobe University|Recording
+o|Austin|JXo0YNZ3WsE|A lecture in Sweden|1959, part 1
+o|Kuhn|H6utXO-8P9A|Thomas Kuhn speaking|1995, a two-minute clip
+o|Carnap|I7ebOwmCAqE|Theoretical Concepts in Science|1959 lecture, audio
+o|Horkheimer|n9BTLAsUd9Y|Reform or Revolution?|1969, with English subtitles
+o|Bloch|gbeIGnjAJi4|An interview with Ernst Bloch|In German
+o|Dewey|kVCAg1URWLE|On Education|1929, about a minute long
+o|Freud|JanrbHfMaDQ|The only known recording of his voice|1938, two minutes
+o|Marcel|EC0hvxDOTsk|Interviews with Pierre Boutang|In French
+o|Deloria|JmFW0aXwSoM|On Native Americans|1972 interview
+o|Toulmin|XIPaGSPVrDY|The Importance of Dissent|John Adams Institute
+o|Kaplan|iaGRLlgPl6w|The Meaning of “Ouch” and “Oops”|Lecture at the University of California
+o|Perry|ejKOU0SRRX0|Identity|Interview, Conversations with History
+o|Block|4G0qebhhYIw|Can Only Meat Machines Be Conscious?|Lecture at the New School
+o|Dretske|VbLTj438mIg|Animal Minds|Lecture
+o|Peacocke|y5cvCu6Z9dg|Being Known|Discussion of his book
+o|Cartwright|iUa3R5f99G8|Why Big Theory Is Here to Stay|Talk at St Andrews
+o|Stich|Dfvciqm0W58|The Evolution of Morality?|Lecture
+o|Millikan|GaasITFDQdg|Widening Direct Reference to General Terms|Lecture at the University of Latvia
+o|Sober|SxhytaJRlvA|Ockham’s Razor: When Is the Simpler Theory Better?|Lecture
+o|Paul Churchland|qbzCNXxX2HM|On Color Vision|2014 talk
+o|Crispin Wright|F8-z2zgppSE|Making Sense of Faultless Disagreement|Lecture
+o|Kitcher|WrQHw3gOBKw|Alienation and Its Dangers|Lecture at Western University
+o|Hawthorne|Fios4PPxRhQ|What Is Truth?|Closer To Truth
+o|Annas|WoDGgj_cfKE|Is Stoic Virtue as Off-Putting as It Seems?|2016 talk
+o|Smith|zNkSg2DPcF8|Justice for Hedgehogs|Talk at Boston University
+o|Waldron|X3cyYnle0ec|The Rule of Law and Human Dignity|2011 lecture at Cambridge
+o|Velleman|if2-wqZmNr0|On his book Beyond Price|Short interview
+o|Darwall|8OBcXdOCsnk|Conceptual Foundations of Conflict Project|Lecture
+o|Diop|KGlbVk3V9es|A lecture by Cheikh Anta Diop|In French
+o|Nkrumah|-XAlNNcYxCc|We Must Unite or Perish|1963 speech on African unity
+o|Cixous|O1jKX3No3IU|Masterclass|France Culture, in French
+o|Guattari|UKHwd-h9NOk|Extended interview|1989, in French
+o|Rancière|CgZfUJkV3jw|A lecture at the University of Reading|
+o|Agamben|PLBE227E32DBC7CA58|What Is a Paradigm?|2002 lecture, in short parts
+o|Meillassoux|vmcIF2etD4A|The Materialist Divinization of the Hypothesis|Lecture, first part
+o|Mernissi|eyZ1HlX1lxk|Eqbal Ahmad Lecture|2002, Hampshire College
+o|Emma Goldman|hmmjV0mSnoE|Emma Goldman on a newsreel|1934, about a minute long
+o|Galen Strawson|ysA2MszmRHA|Panpsychism: Arguing Pro and Con|Closer To Truth
+o|Carruthers|DHzY-q2JPgU|Warren Steinkraus Lecture|2012
+o|Dancy|skgJrGK8oJk|Prichard on Causing a Change|Royal Institute of Philosophy
+o|Stanley|agX5v7h4_1g|How Fascism Works|Lecture at Williams College
+o|L. A. Paul|VKCl6uZ0pls|The Paradox of Transformation|Lecture at the New School
+o|Zhao Tingyang|FBljLrMk5Bg|GIP Lecture|
+o|Longino|XysYymrh7IE|Critical Contextual Empiricism and Diversity|Lecture at Tübingen
+o|Wolterstorff|G_FXZnXsfSA|On Justice|Global Faculty Initiative
+o|Allen Wood|aa5gwinxdN8|Kant on Lying|Lecture
+o|Van Parijs|D2vPyKWBfZw|Kissel Lecture in Ethics|2018, Harvard
+o|Wolf|BeqahwOVF5Q|The Meanings of Lives|Lecture
+o|Enoch|Pb7HGxUIVBw|Law, Philosophy, and the Susceptible Skins of Living Beings|Inaugural lecture at Oxford
+o|Negri|zIbUCGjh9lY|A lecture for the Global Centre for Advanced Studies|2014
+o|Han|bNkDeUApreo|The Burnout Society|2015 film, with English subtitles
+o|Karatani|PLE8C5A5493D27AB86|Lecture 1|In short parts
+o|Nancy|PLAACD5BA9DD791D9D|Love and Community|2001 lecture, in short parts
+o|Stiegler|vwvAlswwzOo|Forms of Knowledge in the Age of New Media|Lecture
+o|Stengers|1I0ipr61SI8|Cosmopolitics|Lecture
+o|Braidotti|OjxelMWLGCo|Memoirs of a Posthumanist|Lecture at Yale
+o|Barad|cS7szDFwXyg|Feminist Theory Workshop|Lecture at Duke
+o|Graham Harman|9eiv-rQw1lc|What Is an Object?|Lecture at Moderna Museet
+o|Gabriel|hzvesGB_TI0|Why the World Does Not Exist|TEDx talk
+o|Oyěwùmí|Kp9ZlvBtJQM|A public lecture|Institute for Pan-African Thought
+o|Diagne|F0ArCWrb-_c|In Praise of the Universal|Lecture at Columbia
+o|Hartman|DAMeXgIi5DU|Wayward Lives, Beautiful Experiments|Book talk
+o|Mignolo|ap3nqffXK3Y|On Coloniality and Western Modernity|Guggenheim Museum
+o|Asad|qBn6bo94uV8|Religion, Secularism, Politics|Interview, Conversations with History
+o|Mahmood|5QYjo3VBmoc|Religious Liberty, the Minority Problem and Geopolitics|Lecture
+o|Soroush|A_9cM6yEm_U|The Evolution of Shi’ism|Lecture
+o|Taha|n4e3rvATbJw|On Philosophy and Language|Interview
+o|Ahmed|avKJ2w1mhng|Uses of Use|Lecture at Cambridge
+o|Garfield|T7oFt_90cfo|What We Can Learn from Buddhist Ethics|2025 lecture
+o|Hadot|PLmoGGuHQ4XYsJf9yk5fKynOD4yfDCfXM1|Interview with Philippe Hoffmann|In French
+o|Hick|aqdeWBL_jps|What Is Ultimate Reality?|Closer To Truth
+o|Castoriadis|hs9ZsKj-o1k|On Autonomy and Democracy|1984 interview
+o|Vattimo|qK3ZsvPSLZI|Christianity as Secularisation|Lecture
+o|Rahner|fv6lldCxjMQ|Witnesses of the Century|1983 interview, in German
+o|Garvey|gY02D0tgVeo|Marcus Garvey speaking|1921, about four minutes
+o|Paz|WqXT4KeU3EI|Conversation with Octavio Paz|Interview
+o|Soames|uXc-pOFcHTY|Language and Meaning|Interview
+o|Nichols|8w-0J6ipEMU|The Elusive Self in Life and Death|Lecture
+o|Rosen|p75UvW4ZqkE|Questioning Materialism|Conversation with Robert Wright
+o|Skyrms|19svXoO-rbQ|Naturalizing the Social Contract|Lecture
+o|Sterelny|51h1YlZL-Bs|Norms: Cooperation, Scale and Complexity|Lecture
+o|Hartshorne|s59DOhnuMwI|The Idea of Dual Transcendence|1986 lecture
+o|von Neumann|vLbllFHBQM4|John von Neumann interviewed|A two-minute clip
+o|Senghor|_9tNaOO3Lh0|An interview with Léopold Sédar Senghor|
+o|Montessori|oBKzrHwnfMQ|Maria Montessori interviewed|A short clip
+o|von Wright|lF7dhumm1xs|A Philosopher and a Gentleman|1995 television film, in Swedish
+o|Soloveitchik|I_tCAFi4PV8|Concepts of Jewish Education|Lecture
+o|Maudlin|T68338z0Row|The Great Rift in Physics|Lecture at Padua
+o|Fine|6UWhPnbZv-o|What Are Numbers?|TEDx talk
+o|Sosa|ypDXH9dhUBQ|Theism, Naturalism, and Rationality|Berkley Center
+o|van Benthem|bQM_k1S0pvw|Logic in Play|2015 talk
+o|Woodward|gTYNzaWBkdU|Flagpoles, Anyone?|Lecture on causation
+o|Friedman|VcBGi5FqEOw|Scientific Philosophy from Kant to Kuhn and Beyond|Lecture at New York University
+o|David Miller|oIgQ2NIzNZ0|The Two Faces of Nationalism|Lecture
+o|Horgan|34c3pZ7wkm8|Philosophy of Mind in the 20th Century|Lecture
+o|Zalta|XUsro_ZvVFM|Behind the Stanford Encyclopedia|Interview
+o|Hintikka|hP2xR_ZTx3w|There Is No Set Theory|Lecture, part 1 of 2
+o|Quijano|OxL5KwZGvdY|A talk at a social science congress|In Spanish
+o|Leibowitz|t-VXnV7LrFE|Interview with Michael Shashar|In German
+o|Bergson|s9SwcAMCPrM|The only recording of his voice|On art, in French
+o|Mohanty|uw1Jd6TMFcg|A speech by J. N. Mohanty|Ramakrishna Mission
+o|Rescher|4tCd8jk29Q4|The Diminished Generation of Philosophers of Science|Lecture
+o|Hu Shi|uxG-dK85GpU|Dr. Hu Shih in Taiwan|In Chinese
+o|Marion|mcMVgl7HlPE|Givenness and Revelation|First of his 2014 Gifford Lectures
+o|Irigaray|d4NuAy4Ohac|In the Beginning, She Was|Short talk
+o|Okin|16B9XnqlxI8|International Development and the Importance of Gender|Lecture
+i|Plato|YNFF1s_8pMw|Socrates and Plato|1987, Myles Burnyeat with Bryan Magee
+i|Plato|oAp_POUGgB8|Plato’s Republic: An In-Depth Guide|by Jared Henderson|An introduction to the Republic
+i|Socrates|YNFF1s_8pMw|Socrates and Plato|1987, Myles Burnyeat with Bryan Magee
+i|Aristotle|pJC9o3bpujI|Aristotle’s Philosophy|1987, Martha Nussbaum with Bryan Magee
+i|Aristotle|GteRElF533Q|Aristotle’s Guide to the Good Life|by Jared Henderson|An introduction to the Nicomachean Ethics
+i|Aquinas|dpublMuRUAk|Medieval Philosophy|1987, Anthony Kenny with Bryan Magee|An introduction to medieval philosophy
+i|Scholasticism|dpublMuRUAk|Medieval Philosophy|1987, Anthony Kenny with Bryan Magee|An introduction to medieval philosophy
+i|Descartes|ba9-sCXRC-E|Descartes’ Philosophy|1987, Bernard Williams with Bryan Magee
+i|Spinoza|C7n7wfQOGaI|Spinoza and Leibniz|1987, Anthony Quinton with Bryan Magee
+i|Leibniz|C7n7wfQOGaI|Spinoza and Leibniz|1987, Anthony Quinton with Bryan Magee
+i|Locke|AHmKd2Cxpa4|Locke and Berkeley|1987, Michael Ayers with Bryan Magee
+i|Berkeley|AHmKd2Cxpa4|Locke and Berkeley|1987, Michael Ayers with Bryan Magee
+i|Hume|PV3U1w4wGPs|David Hume’s Philosophy|1987, John Passmore with Bryan Magee
+i|Kant|wlEMkAkGS1I|Immanuel Kant’s Philosophy|1987, Geoffrey Warnock with Bryan Magee
+i|Kant|kVUHirBTIzE|Just What Is Kant’s “Project”?|Dan Robinson, first of his lectures|An introduction to the Critique of Pure Reason
+i|Hegel|iQeS6EH8bPw|Hegel and Marx|1987, Peter Singer with Bryan Magee
+i|Hegel|PL4gvlOxpKKIgR4OyOt31isknkVH2Kweq2|Half Hour Hegel|by Gregory Sadler, a long series|A guide to the Phenomenology of Spirit
+i|Marx|iQeS6EH8bPw|Hegel and Marx|1987, Peter Singer with Bryan Magee
+i|Marx|35cr_whPC88|Lecture 1 on Marx|by Robert Paul Wolff
+i|Schopenhauer|6x8ydL5Jp70|Schopenhauer’s Philosophy|1987, Frederick Copleston with Bryan Magee
+i|Nietzsche|KxHszsVJiRY|Nietzsche’s Philosophy|1987, J. P. Stern with Bryan Magee
+i|Husserl|H4_Tsjmqxak|Husserl, Heidegger and Existentialism|1987, Hubert Dreyfus with Bryan Magee
+i|Heidegger|M5Z9Tue0pu0|Being and Time, lecture 1 of 28|2007, by Hubert Dreyfus, audio|An introduction to Being and Time
+i|Peirce|JgiBc9MF3_s|The American Pragmatists|1987, Sidney Morgenbesser with Bryan Magee|An introduction to the pragmatists
+i|William James|JgiBc9MF3_s|The American Pragmatists|1987, Sidney Morgenbesser with Bryan Magee|An introduction to the pragmatists
+i|Dewey|JgiBc9MF3_s|The American Pragmatists|1987, Sidney Morgenbesser with Bryan Magee|An introduction to the pragmatists
+i|Pragmatism|JgiBc9MF3_s|The American Pragmatists|1987, Sidney Morgenbesser with Bryan Magee
+i|Frege|Wi7wlTBSKlE|Frege, Russell and Modern Logic|1987, A. J. Ayer with Bryan Magee
+i|Frege|sDlFaOn71n8|On Sense and Reference|by Jeffrey Kaplan|An introduction to his theory of meaning
+i|Russell|ymGt7I4Yn3k|Russell’s Paradox|by Jeffrey Kaplan|An introduction to Russell’s paradox
+i|Later Wittgenstein|v_hQpvQYhOI|Wittgenstein’s Philosophy|1987, John Searle with Bryan Magee|An introduction to Wittgenstein
+i|Early Wittgenstein|S1RPRp5bDgg|Wittgenstein’s Tractatus|by Daniel Bonevac|An introduction to the Tractatus
+i|Gödel|LS3S2FNqxV4|Gödel’s Argument for God|by Daniel Bonevac|An introduction to his proof of God
+i|J. S. Mill|iaMsouzd3c0|Mill on Freedom of Speech|by Daniel Bonevac|An introduction to On Liberty
+i|Adam Smith|oxXeDFjxRUw|Sentiments and Spectators|by Geoffrey Sayre-McCord|An introduction to his moral philosophy
+i|Adam Smith|I6pKHKkAzCc|Life of Adam Smith|Marginal Revolution University
+i|Douglass|7QOTexnD-NE|Frederick Douglass|Crash Course Black American History
+i|Hart|MfSRaXY4xh8|Dworkin’s Attack on Hart’s Theory of Law|by Jeffrey Kaplan
+i|John Austin|0F62gA1LGfw|Hart on Austin’s Theory of Law|by Jeffrey Kaplan
+i|Ryle|gA-2Gc3PztI|Ryle on Descartes’ “Category Mistake”|by Jeffrey Kaplan
+i|Anscombe|1ybgL9jlEaI|“Modern Moral Philosophy” Revisited|by Jennifer Frey
+i|Moore|eCZ8zMdCvi0|On G. E. Moore|1959, by Norman Malcolm
+i|Utilitarianism|03ESwNlyG8k|Utilitarianism|by Jeffrey Kaplan
+i|Utilitarianism|peA_oIdpyv8|The Rights and Wrongs of Utilitarianism|by Kwame Anthony Appiah|For and against
+i|Stoicism|ggkd_uyDqz8|Stoicism: An In-Depth Explanation|by Jared Henderson
+i|Logical empiricism|x2SrXueVAos|Logical Positivism and Its Legacy|1978, A. J. Ayer with Bryan Magee
+i|Critical theory|U23Ho0m_Sv0|The Frankfurt School|1977, Herbert Marcuse with Bryan Magee
+i|Marxism|G5v6U1SJdtU|Marxist Philosophy|1977, Charles Taylor with Bryan Magee
+i|Existentialism|ry6aSsLAyag|Heidegger and Modern Existentialism|1977, William Barrett with Bryan Magee
+i|Ordinary language philosophy|9ztLmWvlS1c|The Spell of Linguistic Philosophy|1977, Bernard Williams with Bryan Magee
+i|Phenomenology|H4_Tsjmqxak|Husserl, Heidegger and Existentialism|1987, Hubert Dreyfus with Bryan Magee
+i|Marcus Aurelius|Auuk1y4DRgk|The Meditations: The Stoic Ideal|by Michael Sugrue
+i|Augustine|iWcQM0YsKmQ|Augustine and the Christian Self|by Michael Sugrue
+i|Machiavelli|mU7hdGKOGyk|Machiavelli|by Michael Sugrue
+i|Erasmus|po7QCNVnIzw|In Praise of Folly|by Michael Sugrue
+i|Pascal|rbl1DprliPE|The Pensées|by Michael Sugrue
+i|Hobbes|WHiPfvzap3o|Hobbes|by Michael Sugrue
+i|Voltaire|sU3yB_mBSAo|Candide|by Michael Sugrue
+i|Burke|xZg4VAUfasA|The Birth of Enlightened Conservatism|by Michael Sugrue
+i|Kierkegaard|SMJc9UMzFSE|Kierkegaard’s Christian Existentialism|by Michael Sugrue
+i|Montesquieu|OTFbLA1JDIU|The Beginnings of Political Science|by Michael Sugrue
+i|Luther|jYKyP0Az87I|Luther and the Reformation|by Michael Sugrue
+i|Comte|UTMbaRrchfE|The Origins of Sociology|by Michael Sugrue
+i|Meister Eckhart|q1Rp1OiFCK0|From Whom God Hid Nothing|by Michael Sugrue
+i|Dostoevsky|ACpLJQCt3uE|Dostoyevsky|by Michael Sugrue
+i|Barthes|_RLhq0jsnbM|Semiotics and the Revolt Against Structuralism|by Michael Sugrue
+i|Lyotard|Xdf41gsESTc|The Postmodern Condition|by Michael Sugrue
+i|Thomas More|0aUXzBEVsTQ|More’s Utopia|by Darren Staloff
+i|Max Weber|oV2dvFLPV3c|Weber’s Historical Sociology|by Darren Staloff
+i|Vico|9wjadICSX7Q|Vico’s New Science of History|by Darren Staloff

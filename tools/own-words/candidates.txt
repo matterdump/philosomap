@@ -1,0 +1,314 @@
+# name|id|title shown|note   (unverified until oembed)
+Samuel Scheffler|NHXDaA_QK94|Why Worry about Future Generations?|Lecture at Stanford
+Rosalind Hursthouse|mCozTVDuf08|On Virtue Ethics|Interview
+Cora Diamond|cCxZz40aYvI|The Forgotten Meaning of Being Human in Moral Philosophy|Lecture
+John Broome|GTbH8XFr5Lo|Climate Change: Life and Death|2016 lecture
+Annette Baier|ltkehBvfxNQ|?CHECK Doing Without Moral Theory?|
+Chantal Mouffe|VoyXN7qBmBc|The Future of Democracy in a Post-Political Age|Lecture
+Ernesto Laclau|3LRIXWpIzAc|Enacting Populism|Conversation with Davide Tarizzo, part 1
+Joseph Carens|nsXVz_rumNM|The Ethics of Immigration|2017 lecture
+Avishai Margalit|KkEVQkcQ954|Compromises and Rotten Compromises|Lecture
+Roger Scruton|jMAq1dPoB08|What Is Beauty and Why We Need It|Talk
+David Benatar|m7a04MAX2Cg|Better Never to Have Been|Talk
+Stanley Hauerwas|DG0Ex7uF8EA|Lumen Lecture|2014
+Sharon Street|MWKgYnsl4QI|?CHECK The Darwinian Dilemma for Moral Realism|
+Francis Fukuyama|JMFkJ3Xq2Go|The End of History Was Never What You Think|Interview
+Cass Sunstein|dbWk4qxwV7c|Freedom|2018 Holberg Lecture
+Allen Buchanan|qIKitggnzoE|Science, Ethics, and Democracy|Talk
+Patrick Deneen|pBA2aMrmiTE|Why Liberalism Failed|Talk
+Deirdre McCloskey|x-rf66RRtx4|Bourgeois Dignity: Why Economics Can’t Explain the Modern World|Talk
+James C. Scott|qKoNzNVaFA0|Seeing Like a State|Talk
+Val Plumwood|RvQkpXlPpT4|?CHECK Val Plumwood (1939–2008)|
+Erik Olin Wright|fOtRxg7ucm8|Envisioning Real Utopias|Lecture
+Pierre Rosanvallon|aeH5687VfKU|Democracy and Populism in the 21st Century|2018 Mosse Lecture
+John Gray|N0rIqAYq5js|Straw Dogs|Part 1 of 3
+Roberto Unger|ZoXcItn7rc4|Progressive Alternatives, lecture 1|2011, his Harvard course
+John Martin Fischer|dQHKEJ7i0gQ|Fatalism, Foreknowledge and Determinism|The Free Will Show, interview
+Derk Pereboom|tc62SR5dGgo|Living Without Free Will|Part 1
+Joshua Greene|frzfBnHHlik|Moral Tribes|Talk
+Joshua Knobe|vkc2UEWu5Lg|Experimental Philosophy: Should We Burn the Armchair?|Talk
+Michael Tomasello|gImbBBSvVFQ|The Gap Is Social: Human Shared Intentionality and Culture|Lecture
+Jonathan Lear|gQrQED5zdQs|Gratitude, Mourning, Hope, and Other Forms of Thought|2024 Ryerson Lecture, Chicago
+Karl Friston|3oXd48wUA70|I Am Therefore I Think|Distinguished lecture
+Francisco Varela|vgZMPcrRmio|On Science, Art and Religion|1983
+Dan Sperber|CaN5HAH91_s|?CHECK Dan Sperber at Aboagora|2011 talk
+Susan Haack|R0Vpy82Y3Cw|Six Signs of Scientism|Lecture
+Judea Pearl|IiXvpPyhMw8|The Mathematics of Cause and Effect|Lecture
+Roger Penrose|eJjydSLEVlU|Consciousness and the Foundations of Physics|Lecture
+Angelika Kratzer|AySe4c3fPR8|On Formal Semantics|Interview
+Kendall Walton|Tf23PL9CQcs|?CHECK Kendall Walton|
+Noël Carroll|dcX9dur-px8|The Paradox of Horror|Talk
+Peter Galison|QPnJ8ENDNwg|Objectivity: The Limits of Scientific Sight|Lecture
+Myles Burnyeat|YNFF1s_8pMw|Socrates and Plato|1987, with Bryan Magee
+Robert Pippin|HlLcc-fbWeE|Hegel, Allegiance, and the Problem of Ethical Standing|Lecture
+Michel Serres|nwdaQhIVQ38|A lecture at Stanford University|In French
+Silvia Federici|T2KjabftIvE|Caliban and the Witch|Book talk
+Nick Land|8byZUj0vmwE|Making the Machines of Tomorrow|Talk
+Gillian Rose|usd_gJfdL6s|?CHECK The Frankfurt School|Lecture
+Zygmunt Bauman|yqO26Mxb3eI|Old and New Dimensions of Inequality|Lecture
+# retry: Dorothy Edgington, George Boolos
+Camille Paglia|c-1V1V744uQ|?CHECK On Feminism and the Military|1997 talk
+Fredric Jameson|nVcEUZ2t9BU|?CHECK Postmodernism and Consumer Society|1983
+Terry Eagleton|HT2PUGnaEfE|The Death of God and the War on Terror|Theos Annual Lecture, 2016
+Elizabeth Grosz|gffbpls1lno|The Incorporeal|Lecture
+Raymond Geuss|2fTnEB_r_6Q|Lecture on Nietzsche|Part 1 of 7
+Paul Gilroy|Ta6UkmlXtVo|Never Again: Refusing Race and Salvaging the Human|2019 Holberg Lecture
+Adrian Piper|SKPtKrKvXyo|?CHECK Deconstructing Race in the Indexical Present|
+Glen Coulthard|ZslHtFie9uM|Global Red Power: Fourth World Resurgent|Antipode Annual Lecture
+Eduardo Viveiros de Castro|cNTdIG-Z_ho|Who Is Afraid of the Ontological Wolf?|Lecture
+Mohammed Arkoun|Ca15r_X0qNo|?CHECK Islam and Secularism|UNESCO 2000, in French, part 2
+Hassan Hanafi|aGPLO0phMw8|?CHECK Hassan Hanafi part 1|In Arabic
+Abdullahi An-Na'im|Muz-Fc2XHh4|Human Rights, Religion, and Secularism in Islam|2003 lecture
+# none found yet: Eve Kosofsky Sedgwick (only memorial lectures by others), Jiang Qing, Ueda Shizuteru, Ranajit Guha
+Wang Hui|0C0CDQ5OdQc|China and the Limits of Modernity|Lecture
+William Lane Craig|8ZNy4h6SA30|The Kalam Cosmological Argument|2015 Cadbury Lectures
+William Alston|Cz-Wt1HwEIE|?CHECK Divine Mystery and Our Knowledge of God|
+Thomas Hurka|I908TIa2ueg|?CHECK Plural Goods|Lecture
+Nomy Arpaly|2AjpyEYGPi8|Can We Act for Unconscious Reasons?|Talk
+Michael Slote|s1UmFAC-lIg|New Vistas for Empathy|Lecture
+Jonathan Glover|gYPbYDO0Bw0|?CHECK The Bentham Lecture|2008
+Jonathan Glover|kT_CUNgmysc|?ALT Interview|
+Roger Crisp|V-zxX1khPu0|?CHECK Morality, Well-Being, and the Life Worth Living|
+Russ Shafer-Landau|zRQk9AaPbQY|On Moral Realism|Interview
+Mark Schroeder|0nAVTE1xuWI|Why You’ll Regret Not Attending This Talk|Royal Institute of Philosophy
+R. Jay Wallace|QFpbfYkqPU0|Trust, Anger, and Resentment|Lecture
+Gary Watson|a7UustSJCIM|Interviewed by Sarah Buss|Watson Fest
+Niko Kolodny|73blqDAr6uk|?CHECK Niko Kolodny|
+# none: Julia Driver, Peter Unger, Seana Shiffrin
+Margaret Urban Walker|1nz7-bf8L-4|?CHECK Historical Accountability and Virtues of Civic Integrity|Lecture
+Hilary Greaves|Wz8lgjBLTpI|The Case for Longtermism|Talk
+Richard Kraut|uNsWVMnl24o|The Richness of Human Experience|2017 Tanner Lectures, first lecture
+Julian Savulescu|9_cSsohrDRc|Genetic Interventions and the Ethics of Enhancement of Human Beings|Lecture
+Norman Daniels|LFJIArOS91A|?CHECK Justice, Health, and Healthcare|Part 1
+J. Baird Callicott|_oS7ZY8wFus|Environmental Ethics|Interview
+Dale Jamieson|pDQ42bfCaMU|The Misunderstood Risks of Climate Change|Royal Institute of Philosophy lecture
+Stephen Gardiner|bSMEFRgDa9Y|Defending Climate Justice in a Perfect Moral Storm|Lecture
+Bonnie Honig|NwClVN8GJOU|Antigone, Interrupted|Lecture
+William Connolly|cJa00_SiK6c|Keynote at the Radical Democracy Conference|2013
+Sheldon Wolin|LGc8DMHMyi8|Can Capitalism and Democracy Coexist?|Conversation with Chris Hedges
+Amy Gutmann|muUHuItp5xw|?CHECK 2025 Berlin Lecture|
+James Fishkin|27tVMj6YUNM|Democracy When the People Are Thinking|Talk
+Hélène Landemore|tckgVXh4Dp8|Reinventing Democracy|Interview
+Jane Mansbridge|Nq0hRTKKTIY|Legitimate Coercion|Leff Lecture, 2015
+Jason Brennan|9aTaxubWrFU|Democracy versus Epistocracy|Talk
+David Schmidtz|FYarhUbDoH0|Equal Shares and the Idea of a Social Contract|Lecture
+Michael Huemer|xXBCD-bJ5wY|The Problem of Political Authority|Talk
+Hillel Steiner|m4e492ER0Ko|?CHECK Author Series 20|Interview
+Michael Otsuka|112VbN1n0qM|Determinism and the Value and Fairness of Equal Chances|Talk
+John Roemer|MkpEFmmf9rc|The Future of Capitalism|Lecture
+Debra Satz|AMt-JtDBiCM|?CHECK What Happens When Everything Is for Sale?|
+Jonathan Wolff|D4AAu3tcUD0|A public lecture|2012
+Harry Brighouse|fXZR-wvGZfk|Why Do We Educate?|Talk
+Joshua Cohen|fiWJAdFTIxQ|Democracy versus Citizens United|2011 Dewey Lecture
+Lea Ypi|5KHlL-nws1w|Indignity, Communism, and Personal History|Lecture
+Anna Stilz|5nVuGipqxbs|A keynote lecture|2017
+David Estlund|jB3v2NSB8Gk|?CHECK Interview|
+Thomas Christiano|E1c72K2gmCQ|Max Weber Lecture|2018
+Cécile Fabre|H6LU8N9NWzg|War, Crime and Punishment|Lecture
+# none: Adam Swift, Charles Beitz
+Cécile Laborde|_eQTlvJVuow|Minimal Secularism|Lecture
+Marcel Gauchet|vUbSGzIw4jY|Malaise dans la modernité|Lecture, in French
+James Tully|xrtODSS8o4c|CLSGC Annual Lecture|2018
+Elisabeth Camp|V10sWGr9Lco|Perspective as a Form of Interpretation|Lecture
+Agnes Callard|PwlONu13GoQ|The Aims of Education|2022 address at the University of Chicago
+C. Thi Nguyen|FUSLF60rPtI|Why Games Are Good but Gamification Is Terrible|2021 public lecture
+Martin Hägglund|urXw0RfBP-o|This Life: Why Mortality Makes Us Free|Talk
+Tim Crane|iohRFRfAQSo|Thoughts, Thinking and Thinkers|2017 Frege Lectures
+Jennifer Hornsby|s8my_1iDakc|Knowledge How vs. Means-End Beliefs|Royal Institute of Philosophy
+Quassim Cassam|DiDAsO0KPKQ|Misunderstanding Conspiracy Theories|Lecture
+Louise Antony|DsVNAr1pri0|Does God Love Us?|Lecture, part 1
+Edouard Machery|Hc4xh3L6vvY|Are Races Biologically Real?|Lecture
+# none: Susan Hurley, John Campbell, M. G. F. Martin, Karen Neander
+Owen Flanagan|Gb0G51SqpFg|Anger and Shame Across Cultures|Lecture at Duke
+George Lakoff|puiMnXZD2w0|?CHECK Metaphors We Live By|Talk
+François Recanati|I7sZJdhWxTM|Philosophy of Language and Mind|2019 lecture at the Collège de France, in French
+Herman Cappelen|Dqi_3vrUXZo|Conceptual Engineering vs. Conceptual Activism|Talk
+Sarah-Jane Leslie|MfhU16EE7-4|Andrew Carnegie Lecture|2018
+Keith DeRose|WvzXV8Yo4po|Certainty, Hell, Evil, and Universalism|Interview
+Laurence BonJour|Vu9I8jQAX4Q|?CHECK In Defense of the A Priori|
+Catherine Elgin|g_z_exoPKfU|Fallibilism’s Payoff|Lecture
+Adam Elga|oY4iR9NUHLs|Don’t Trust Anyone, Not Even Yourself|Talk
+Thomas Kelly|G9zlijYrAqo|Intellectual Humility, Dogmatism, and Disagreement|Lecture
+Hilary Kornblith|c3smAQNXZbc|Second Thoughts and the Epistemological Enterprise|Philosopher Meets Critics
+Quill Kukla|G0Z66pOkcB4|Consent to Sex in a Non-Ideal World|Lecture
+Lorraine Code|fLZnsep56lU|?CHECK Epistemic Responsibility and Climate Change Skepticism|Lecture
+Barry Loewer|9WtDFCIZ4no|Counterfactuals, Time’s Arrows, and Free Will|Lecture
+# none: Sarah Moss, David Malament
+John Earman|xciuUhnsx1k|Understanding Permutation Invariance in Quantum Mechanics|Lecture
+John Norton|jc-QqYCSzF4|Einstein’s Discovery of the General Theory of Relativity|Lecture
+Craig Callender|JBs8zkQFTnw|The Flow of Time: Stitching the World Together|Lecture
+Jenann Ismael|8fZm9HKstvM|How Physics Makes Us Free|Rotman Institute dialogue
+Steven Shapin|q_anPY9ok7U|History of Science Lecture Series|Lecture
+Sheila Jasanoff|EDCiJYKtdms|Democracy in an Unknowable World|2022 Holberg Lecture
+Andrew Pickering|V9kCihpe1V4|Being in an Environment|Lecture
+Alexander Rosenberg|_ox1gNp-k6I|On Science, Philosophy, and Meaning|Interview
+Michael Ruse|JaEO4PQez5Y|Why Darwin Still Matters|Lecture
+Samir Okasha|Du43uVDG1bE|Annual Lecture Series|Lecture
+Eva Jablonka|isAJIVkcmDY|The Extended Evolutionary Synthesis|2017 talk
+Heather Douglas|fUzPNpBHNUI|The Ethics of Science Communication|Keynote
+Deborah Mayo|OPKIvn0n_Xc|Severe Testing|Lecture
+Clark Glymour|bpmrHfKRRbA|?CHECK Lunchtime Talk|
+Solomon Feferman|s73BPdP5lm4|A talk at The Constructive in Logic and Applications|2012
+Charles Parsons|2wb7ILub0Qo|?CHECK Intuition|Lecture
+Joel David Hamkins|Kl90xKRrYwE|Mathematics and Philosophy of the Infinite|Lecture
+Bob Hale|haBXAaYuPVM|The Basis of Necessity and Possibility|Lecture
+JC Beall|bR4_D6-09ks|Divine Contradictions and Non-Classical Logic|Talk
+Greg Restall|8SI-OFAF8J8|Proofs and Models in Philosophical Logic|2021 talk
+Øystein Linnebo|XMwC2SFDyos|Potentialism and Critical Plural Logic|Gödel Conference talk
+Stephen Mumford|CEU9plUgW6o|Emergence and Demergence|Lecture
+Dean Zimmerman|VXjhil1S8JM|Why a Mind-Body Problem?|Lecture
+Achille Varzi|uyvY1rgCjYU|The Power of Boundaries|Lecture
+Helen Beebee|LUJXTV4ew-A|Lewis’s Response to the Consequence Argument Revisited|Lecture
+Jonathan Barnes|pe3l4mxHKFI|?CHECK Lo scetticismo antico|Lecture
+Alexander Nehamas|KW6xGJ-Lr8M|Provost’s Lecture|Lecture
+Peter Adamson|BJW7j6XnU00|?CHECK On Classical and Hellenistic Philosophy|
+Steven Nadler|mIYOC6RQ_LY|A talk on Spinoza|Part 1 of 2
+Béatrice Longuenesse|tl1eOLXq-vw|Whitehead Lecture at Harvard|2018, first of two
+Terry Pinkard|KR7M1LsHgkE|From Hegel to Marx: What Went Wrong?|Lecture, part 1
+# none: Terence Irwin, Frederick Beiser
+Dieter Henrich|CtcpOpVxvNQ|?CHECK Der Einzige, Hegel und Hölderlin|In German
+Brian Leiter|RT0v9m51Dsk|On Nietzsche|Interview, part 1
+Cheryl Misak|c_Nxr3ZQxqA|Cambridge Pragmatism|Royal Institute of Philosophy
+Richard Bernstein|gtc2SdIWErc|The Pragmatic Turn|Lecture
+Susan Neiman|9Md3E2GeLMw|Learning from the Germans: Race and the Memory of Evil|Talk
+Jerrold Levinson|UPLRCCoAPEs|The Meaning of Art|Interview
+Boris Groys|f9abvEHJjdU|Negative Totality|2013 lecture at ICI Berlin
+Marilyn McCord Adams|K4rsQmM1cx4|Caveat Emptor! Moral Theory and Problems of Evil|Lecture
+Robert Merrihew Adams|zy7AtOzmvlQ|Pantheism|Lecture
+Sarah Coakley|M6xiYZec1wE|Stories of Evolution, Stories of Sacrifice|First of her 2012 Gifford Lectures
+David Bentley Hart|3bTtd1vCjHs|The Mind’s Eye: The Conditions of Human Consciousness|Lecture
+John Milbank|bd2JcXhW7dU|Virtue, Integralism and the Priority of the Social|JP2 Lecture
+John D. Caputo|BRSkOUJ1b9w|The Challenge of God|Plenary address
+Richard Kearney|9DVVQKZoA0c|Anatheism: Returning to God after God|Lecture
+Graham Oppy|fo6ySCmEkls|Naturalism, Theism and Arguments about the Existence of God|Lecture
+# none: Peter Kivy
+Judith Plaskow|cGCiwom7wPo|Jewish Feminist Theology|Interview
+Amina Wadud|5daBUL2l5O8|BRISMES Annual Conference keynote|2021
+Talia Bettcher|X0MqP2h0XDM|?CHECK A talk by Talia Mae Bettcher|
+Avital Ronell|z1vTOo_DBK8|Abandonment|Lecture
+Barbara Cassin|kOJ_EOgN3-k|Penser en langues, l’expérience des intraduisibles|Lecture, in French
+Michèle Le Doeuff|hdgYQVDa6h4|?CHECK Le sexe du savoir|In French
+Jean-Louis Chrétien|lgUggGdCFBg|From God the Artist to Man the Creator|Lecture
+Bernhard Waldenfels|t6iOsQ_ho94|Response and Trust: Some Aspects of Responsive Ethics|Provost Lecture
+Christoph Menke|y9bjlojW3-Y|The Humanization of Nature|Lecture at ICI Berlin
+Paolo Virno|UOyTji3T-XA|Il fenomeno del déjà vu|2012 lecture, in Italian
+Franco Berardi|tAfQG-Wcspk|Game Over?|2013 lecture
+Massimo Cacciari|ksMioZwYl0g|Sorelle rivali|Lecture, in Italian
+Ray Brassier|91lBb43IbQU|How to Train an Animal That Makes Inferences|Lecture on Sellars
+Brian Massumi|AalNb_AuoXE|The Personality of Power|Lecture
+N. Katherine Hayles|l4LdB1eDoS4|Why We Are Still Posthuman|Lecture
+# none: Albrecht Wellmer
+Susan Buck-Morss|Lqz-99M0YPA|Hegel, World Spirit, Universal History and the Haitian Revolution|Lecture at Columbia
+Amy Allen|ZJ1MbfLJutk|Adorno, Foucault, and the End of Progress|Lecture
+Moishe Postone|U4oL0BkrXrU|Time, Labor, and Social Domination|Lecture
+Mladen Dolar|Uwb36p_Oh_8|What’s in a Voice?|Lecture, part 1 of 7
+Lee Edelman|G_MQodap9MY|Queer Theory Teaches Us Nothing|Lecture
+Nkiru Nzegwu|_mh-m9P9F1A|Africana Philosophy and Feminism|Lecture
+Robert Gooding-Williams|Diind3KxndA|Beauty as Propaganda: On the Political Aesthetics of W. E. B. Du Bois|Lecture
+Lucius Outlaw|fk47AIS1VV4|Dialectic, Democracy and the Phenomenology of Double Consciousness|Talk
+Frank Wilderson III|zc3xvQn0qUs|Afropessimism|Conversation
+Denise Ferreira da Silva|5k-7sUTmnL4|Unpayable Debt: A Black Feminist Reading of the Scenes of Value|Lecture
+Christina Sharpe|DLbD1EzEBbE|?CHECK Zell Visiting Writers Series|Reading and talk
+George Yancy|g1joITaW3-w|Between Pessimism and Optimism: White Crisis|Lecture
+Chike Jeffers|W4CuimB-PEM|What Is Africana Philosophy?|Talk
+# none: Bernard Boxill, Tsenay Serequeberhan, Naomi Zack
+Nelson Maldonado-Torres|I2-_BhsUiAc|Are Decolonial Humanities Possible?|Stanford, online lecture
+Marilena Chaui|YB3SnE4RMos|Sociedade autoritária, ética e violência no Brasil|Lecture, in Portuguese
+Bolívar Echeverría|3qBEpIEYe_g|?CHECK El barroquismo como fundamento del ethos y modernidad en América Latina|In Spanish
+Luis Villoro|VqA9xQtgINg|?CHECK De la libertad a la comunidad|In Spanish
+Rita Segato|HFkYLLSstnc|Las estructuras elementales de la violencia|Keynote lecture, in Spanish
+D. A. Masolo|35Qii5F9964|Naturalizing Culture and the Pitfalls of Domination|Lecture
+Jonathan Chimakonam|vZUY1hITnxY|The Logic of Decoloniality|2021 lecture
+Thaddeus Metz|t9lVivXlAQc|Ubuntu’s Implications for Philosophical Ethics|Lecture at the University of Pretoria
+Ashis Nandy|TTNXAGILFNA|Yohsin Lecture|Habib University
+Akeel Bilgrami|Pv9m6L_mptU|Gandhi and the Mentality of Modernity|Lecture
+Vandana Shiva|6ic6lj0SSew|Making Peace with the Earth|Lecture
+Gopal Guru|WxMASxmpxME|Casteism Is Dead: Long Live Caste|Lecture
+Mark Siderits|y32VSLlsHe4|A Dharma Chat with Mark Siderits|Interview
+Stephen Angle|7IdXGRSQEVs|Philosophy as a Way of Life in Confucian Philosophy|Lecture
+Bryan Van Norden|9qWX9mkjKWM|Taking Back Philosophy|Talk
+# none: Cheng Chung-ying
+Azuma Hiroki|QdhBnaszDG8|Is a Post-European Philosophy of Technology Possible?|Conversation with Hidetaka Ishida and Yuk Hui
+Nasr Abu Zayd|Wql2yIVNCPg|On Islam in Europe|2008 discussion
+Leanne Betasamosake Simpson|duidxcdBqw0|Distinguished Faculty Lecture|Lecture
+Aileen Moreton-Robinson|nN5zwy2Y8AY|Aboriginal Sovereignty, Foucault, and the Limits of Power|Lecture
+Don Ihde|ctc-RYc30yM|?CHECK Postphenomenology, Embodiment and Transhumanism|
+Andrew Feenberg|-HzJ_Jkqa2Q|Ten Paradoxes of Technology|Lecture
+Shannon Vallor|343MELAKNy8|The AI Mirror|Book talk
+P. M. S. Hacker|fcNEqdGGnvc|Wittgenstein and His Impact upon Anglophone Philosophy|Lecture
+James Conant|anyXexAJZxE|Some Socratic Aspects of Wittgenstein|Lecture
+Robert Audi|VMVeuRtWytI|Moral Perception|Lecture
+Robert Spaemann|MT3X-nNjhwk|Was macht Personen zu Personen?|Lecture, in German
+Michael Della Rocca|sIzwqhjzbRI|?CHECK Hume’s Encounter with Spinoza’s Rationalism|Lecture
+Christian List|BOC2yQGVi6s|The Naturalistic Case for Free Will|Lecture
+Sebastian Rödl|KE2xCEx58vw|?CHECK Hegel 250: Too Late?|Lecture
+Michael Thompson|qibC3Dpb_d0|She Did It Because She Promised Meredith She Would|Royal Institute of Philosophy
+# none: Abdelkebir Khatibi
+Philippe Descola|uL5ihgaEoX4|Beyond Nature and Culture|Lecture
+François Jullien|O2RjDU42Gpw|Universels, universalisme, universalité?|Lecture, in French
+Susan Stryker|xItD1FbI8e4|Transgender Histories: From Sickness to Citizenship?|Lecture
+Barbara Partee|TpKpjiS1aic|Formal Semantics and Pragmatics: Origins, Issues, Impact|Lecture
+Carlo Rovelli|2WA1dSxNILM|Relational Quantum Mechanics and Scientific Realism|Lecture
+Derrick Bell|tPLhi6Q435Y|?CHECK On Racial Libel|
+Jonathan Haidt|8SOQduoLgRw|The Moral Roots of Liberals and Conservatives|TED talk
+Antonio Damasio|PrVJflJLooc|Feeling and Knowing: Making Minds Conscious|Lecture
+Ngũgĩ wa Thiong'o|rxygy_KbvVo|Decolonizing the Mind|2018 PEN World Voices Festival
+Robert Goodin|Wq6jGuBnFNY|An Epistemic Case for Legal Moralism|Lecture
+Bhikhu Parekh|6-eXwNx3V9w|Golden Jubilee Lecture|Centre for the Study of Developing Societies
+Bruce Ackerman|s010PMxS0cE|The Decline and Fall of the American Republic|Lecture
+Anne Phillips|5DDCcoQw68A|The Human in Politics|Lecture
+Ingrid Robeyns|bGdAW476kZI|Limitarianism from a Global Perspective|Lecture
+# none: Brian Barry, Charles Larmore
+Richard Arneson|qv9-AQn6AnY|Should We Reward the Deserving? Some Puzzles|Lecture
+Joseph Chan|5R9Qw_A6fNk|A talk at the Singapore Symposium in Legal Theory|2017
+Uday Singh Mehta|OuIpCiZYHRM|Militant Nonviolence|De Gruyter Lecture
+Pierre Manent|-en6E7ZGWJU|Les métamorphoses de la cité|Lecture, in French
+Paul Horwich|uWS4SnHXxkA|Wittgenstein on Truth|2020 talk
+Joseph Levine|IU4AD0mTMiE|?CHECK Joseph Levine|
+Colin McGinn|ArlVxdypVIU|Why Is Consciousness So Baffling?|Closer To Truth
+Robert Kane|o9E5q5w3Cxk|Rethinking Free Will: New Perspectives on an Ancient Problem|Lecture
+Alfred Mele|yFqhuCf2A9w|Two Theories of Free Will|Royal Institute of Philosophy
+Daniel Hutto|b1BiSqZY5Ks|Going Radically Enactive: Why, and What Follows?|Lecture
+David Rosenthal|hJmhwsMTOxs|Consciousness and Its Function|Lecture
+Neil Levy|KbQ4Mz46oFE|Why Do People Believe Weird Things? They Don’t (Much)|Lecture
+John Doris|GORGNufWFTI|Making Good: Can We Realize Our Moral Aspirations?|Lecture
+Elizabeth Barnes|EAid6ygJp9U|Hermeneutical Injustice and Disability Pride|Lecture
+Margaret Boden|zNr2BSzqObY|The Margaret Boden Lecture|First lecture, Sussex
+# none: Margaret Gilbert
+Gregory Currie|qAjoqTd1Xbk|The Epistemology of Narrative|Lecture
+James Ladyman|fh-hXMhg4Cg|What Is Ontic Structural Realism?|Lecture
+Paul Griffiths|i7hdEnjcKuI|A Process Theory of Biological Sex|2020 public lecture
+Barry Smith|@BarrySmithOntology|His own channel|Lectures on ontology
+Paul Thagard|3UENusCySGA|Waterloo Brain Day lecture|2019
+Carl Craver|HYlzST4nPkg|Memory, Time and Agency|Lecture
+Jan Westerhoff|94jXHlvE4Qk|Madhyamaka|Lecture
+Richard Sorabji|uaC2uHimlLc|Aristotle’s Commentators|Lecture
+Rémi Brague|JqRLsm9hM1E|Un humanisme est-il encore possible?|Lecture, in French
+Wael Hallaq|t0I6_wvjCCs|?CHECK A Critique of Modernity: The State and Its Forms of Knowledge|Lecture
+Moshe Halbertal|FyEvREFZVvc|Three Concepts of Human Dignity|Lecture
+Elliot Wolfson|tHhqctPzjgQ|Infinity at the Perimeter of Thought, Silence at the Edge of Language|Lecture
+Chen Lai|R_fV3t2NAss|?CHECK Reading the Great Learning|Lecture, in Chinese, part 1
+Philip J. Ivanhoe|__QnAQg0wLw|Confucianism: Then and Now|Lecture
+# none: Peter Lipton, Shahab Ahmed (only others on his book)
+Chad Hansen|-M9xQJJhrKA|Believing in Dào|2021 talk
+David B. Wong|tjB27Pp_AD0|C. R. Parekh Memorial Lecture|Centre for the Study of Developing Societies
+Emmanuel Chukwudi Eze|nQmjlZRnVqw|?CHECK A lecture by Emmanuel Chukwudi Eze|Part 1
+Paul C. Taylor|ydKP-lW8_eM|A Funny Thing Happened on the Way to Post-Racialism|Conversation with Adam Ferner
+Linda Tuhiwai Smith|6InW9NtsD7A|Decolonising Methodologies: Indigenous Knowledges and Māori Stories|Lecture
+Boaventura de Sousa Santos|JTr-LOcR-N8|Decoloniality and Southern Epistemologies|African Studies Global Virtual Forum
+Vladimir Bibikhin|PL9_4ZFQIFq87Ra9mvP7FKljc4BD2vBKtM|The Language of Philosophy|His 1989 lecture course, audio, in Russian
+Adela Cortina|0hin_kUDI3k|Aporofobia, el miedo a las personas pobres|TED talk, in Spanish
+Uma Narayan|4qDwgld1xBo|?CHECK The Project of Feminist Epistemology|
+Richard Dawkins|dw4w1UsOafQ|Growing Up in the Universe|1991 Royal Institution Christmas Lectures
+Orlando Patterson|B2bXVUMznQw|Slavery and Genocide|2022 Rainwater Lecture
+# gaps
+Anscombe|o_34DU3ZejI|?CHECK Causality and Determination|
+O’Neill|1PNX6M_dVsk|What We Don’t Understand about Trust|TED talk
+# Wiredu, Buber: still nothing of them speaking. O'Neill Reith Lectures and Block Nicod lectures: not found on YouTube.
+Eve Kosofsky Sedgwick|DE1_Rg3mJf4|?CHECK Kessler Lecture 1998|CLAGS
+Ueda Shizuteru|lU8OPVwE5Xs|?CHECK 人間の根底にあるもの 第二回|in Japanese
+Charles Beitz|Wnv6PdfqaJU|?CHECK The Moral Standing of States|Justice, Culture, and Tradition seminar
+John Campbell|mm6vAMpKld4|What Does Visual Experience Have to Do with Visual Science?|
+Terence Irwin|tmpBL1raU9k|?CHECK Habs PhilSoc talk, part 1|
+Frederick Beiser|ThMmyYizd38|?CHECK Hegel|
+Ranajit Guha|mcODJVCLqY4|?CHECK Guha turns 90|
