@@ -20,6 +20,7 @@ rep('<button id="sun"></button>', '<button id="ach" aria-label="Achievements"><s
 
 css='''<style>
 #zoom #ach{display:grid;place-items:center;gap:3px;font-size:12px;line-height:1.1;padding:8px 0 7px}
+#zoom #ach,html.night #zoom #ach{background:#ffd36b;color:#17191f}
 #zoom #ach svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #con .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px 6px;margin:8px 0 4px}
 #con .bh{margin:18px 0 0;font-size:16px;font-weight:800}#con .bh small{display:inline;font-weight:400;font-size:14px;opacity:.75;margin-left:8px}
@@ -79,7 +80,7 @@ $('ach').onclick=()=>{quiz();open()};quiz();
 const note=id=>{const q=QZ.find(x=>x[0]===id),m=MY.find(x=>x[0]===id),t=TE.find(x=>x[0]===id),x=q||m||t;if(!x)return null;const n=el('button','unlocked'),d=el('span','disc'),w=el('span');n.type='button';n.setAttribute('role','status');if(t)d.append(picture(t[0],t[2]));else d.innerHTML=q?q[2]:m[3];w.append(el('small','','Badge unlocked'),el('b','',x[1]));n.append(d,w);n.onclick=open;return n};
 let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(note).filter(Boolean);due=[];if(!list.length)return;if(I.hidden){say('','');$('say').textContent='';c.textContent='';I.hidden=false}$('say').prepend(...list);I.scrollTop=0};
 document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='object'?e.detail:{};if(!add(id))return;if(box){const n=note(id);if(n){box.prepend(n);requestAnimationFrame(()=>n.scrollIntoView({block:'nearest'}))}}else{due.push(id);clearTimeout(wait);wait=setTimeout(tellDue,120)}
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('ach').animate([{boxShadow:'inset 0 0 0 999px #ffc53d00'},{boxShadow:'inset 0 0 0 999px #ffc53daa',offset:.3},{boxShadow:'inset 0 0 0 999px #ffc53d00'}],{duration:900,iterations:2})})}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('ach').animate([{boxShadow:'inset 0 0 0 999px #ffffff00'},{boxShadow:'inset 0 0 0 999px #ffffffcc',offset:.3},{boxShadow:'inset 0 0 0 999px #ffffff00'}],{duration:900,iterations:2})})}
 '''
 rep('\n}\n</script><script>{const P=', '\n'+js+'}\n</script><script>{const P=')
 rep('</body></html>', css+'</body></html>')
