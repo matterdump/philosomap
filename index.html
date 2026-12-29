@@ -2918,6 +2918,10 @@ const trolleyScene = (() => {
     const trolley = T => {
       if (T.x > W + 160) return;
       const o = place(T), sh = T.shake || 0, p = P();
+      // its top faces, going back from the near side: drawn first, so the body's outline parts them from it
+      { const jx = sin(S.t * 61) * sh * .5, jy = sin(S.t * 47) * sh, at2 = (lx, ly) => [o.ax + jx + o.ux * (lx - 146), o.ay + jy + o.uy * (lx - 146) + K * (ly - 297)], dp = 46, off = [dp * o.cz, -dp * o.cx * FLAT];
+        const face = (a, b) => { c.beginPath(); for (const q of [a, b, [b[0] + off[0], b[1] + off[1]], [a[0] + off[0], a[1] + off[1]]]) c.lineTo(q[0], q[1]); c.closePath(); c.fill(); if (halo) { c.lineWidth = HALO; c.stroke() } };
+        if (!T.tilt) { solid(() => { face(at2(44, 64), at2(546, 64)); face(at2(106, 34), at2(482, 34)) }); cut(() => { const a = at2(106, 34), b = at2(482, 34); line(1.6, [a[0] + off[0] * .5, a[1] + off[1] * .5], [b[0] + off[0] * .5, b[1] + off[1] * .5]) }) } }
       c.save(); c.translate(o.ax + sin(S.t * 61) * sh * .5, o.ay + sin(S.t * 47) * sh); c.rotate(T.tilt || 0); c.transform(o.ux, o.uy, 0, K, 0, 0); c.translate(-146, -297);
       // the pole and its spark
       solid(() => { line(10, [318, 34], [132, -34]); oval(128, -36, 11) });
@@ -3116,16 +3120,41 @@ const trolleyScene = (() => {
     };
   };
 })();
+// Thomson's transplant surgeon: five patients in bed, a healthy visitor and the surgeon. Same API as a trolley scene
+const transplantScene=()=>{const W=640,H=264,cv=document.createElement('canvas'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');cv.className='tscene';cv.style.cssText=`display:block;width:100%;aspect-ratio:${W}/${H}`;cv.setAttribute('role','img');
+ const SAY=['Five patients will die without new organs. A healthy visitor has come in for a check-up, and he is a match for all five. You are the surgeon.','You operate. The visitor never wakes up, and the five recover.','You send the visitor home. He walks out, and the five die waiting for organs.'];
+ let go=-1,t0=0,raf=0,ink='#000';const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,u)=>{const k=cl((u-a)/(b-a));return k*k*(3-2*k)},mix=(a,b,k)=>a+(b-a)*k;
+ const L=(w,...p)=>{c.lineWidth=w;c.beginPath();c.moveTo(...p[0]);for(const q of p.slice(1))c.lineTo(...q);c.stroke()},O=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+ const stand=(x,y,arms=0,t=0)=>{O(x,y-73,11.5);L(14,[x,y-30],[x,y-56]);const s=Math.sin(t*10)*arms;L(8,[x-2,y-30],[x-6+s*4,y-16],[x-8+s*7,y]);L(8,[x+2,y-30],[x+6-s*4,y-16],[x+8-s*7,y]);L(6.6,[x-3,y-54],[x-13,y-44],[x-9,y-32]);L(6.6,[x+3,y-54],[x+13,y-44],[x+9,y-32])};
+ const bed=x=>{c.fillRect(x-32,204,64,9);L(5,[x-30,213],[x-30,232]);L(5,[x+30,213],[x+30,232]);L(5,[x-32,190],[x-32,213])};
+ const draw=now=>{const w=cv.clientWidth;if(!w)return;const d=Math.min(3,devicePixelRatio||1),pw=Math.round(w*d),ph=Math.round(w*d*H/W);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+  ink=getComputedStyle(cv).color;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,pw,ph);c.setTransform(pw/W,0,0,pw/W,0,0);c.lineCap=c.lineJoin='round';c.fillStyle=c.strokeStyle=ink;
+  const t=now/1000,u=go<0?0:still.matches?1:cl((now-t0)/4200);L(4,[8,232],[632,232]);
+  // the door, and the operating table
+  L(4,[18,232],[18,120],[62,120],[62,232]);c.fillRect(168,196,74,8);L(5,[180,204],[180,232]);L(5,[230,204],[230,232]);
+  // the five, in bed, each with a monitor
+  for(let i=0;i<5;i++){const x=314+i*68;bed(x);const up=go===0?ss(.55+i*.05,.75+i*.05,u):0,dead=go===1?ss(.45+i*.06,.6+i*.06,u):0;
+   if(up<.5){O(x-20,194,10);L(13,[x-8,198],[x+24,198]);c.fillRect(x-6,196,34,10)}else{const a=Math.sin(t*6+i)*6;O(x-14,160,10.5);L(13,[x-14,174],[x-12,200]);L(6,[x-16,180],[x-28,166],[x-30+a*.3,150]);L(6,[x-10,180],[x+2,166],[x+4-a*.3,150]);c.fillRect(x-14,196,42,10)}
+   L(3,[x+4,150],[x+30,150],[x+30,172],[x+4,172],[x+4,150]);const fl=go===1?dead:0;c.lineWidth=2.4;c.beginPath();for(let k=0;k<=12;k++){const px=x+6+k*2,bump=(k===5||k===7)?(k===5?-7:5):0;c.lineTo(px,161+bump*(1-fl)*(.6+.4*Math.sin(t*8+i)))}c.stroke()}
+  // the visitor and the surgeon
+  const vx=go===1?mix(110,30,ss(.15,.5,u)):go===0?mix(110,205,ss(.08,.32,u)):110;
+  if(go===0&&u>.36){const k=ss(.36,.5,u);O(178,190,10);L(13,[190,193],[230,193]);c.globalAlpha=ss(.4,.55,u);c.fillRect(166,180,78,16);c.globalAlpha=1}else{c.globalAlpha=go===1?1-ss(.45,.55,u):1;stand(vx,232,go>=0&&u<.5?1:0,t);c.globalAlpha=1}
+  stand(270,232);L(6.6,[273,178],[258,192],[246,200])};
+ let seen=false;const frame=now=>{raf=0;if(!cv.isConnected){io.disconnect();return}draw(now);if(seen&&go>=0&&now-t0<6000&&!still.matches)raf=requestAnimationFrame(frame)};
+ const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(frame)});io.observe(cv);new ResizeObserver(()=>draw(performance.now())).observe(cv);
+ cv.setAttribute('aria-label',SAY[0]);
+ return{el:cv,reset(){go=-1;cv.setAttribute('aria-label',SAY[0]);draw(performance.now())},answer(i,instant){go=i;t0=performance.now()-(instant?9e3:0);cv.setAttribute('aria-label',SAY[i+1]);if(!raf)raf=requestAnimationFrame(frame)},stop(){io.disconnect();cancelAnimationFrame(raf);raf=0}}};
 // the other classic versions of the trolley problem, each with its own scene and buttons
 const VARIANTS=[
  {k:'driver',n:'The driver',w:'Philippa Foot, 1967',q:'You are driving a trolley and the brakes have failed. Five people are on the track ahead. You can steer onto a side track where there is one.',o:['Steer onto the side track','Keep going straight'],r:'Here you would kill someone either way, so most people say steer. Foot set this beside a judge who could frame and execute one innocent man to stop a riot that would kill five. Almost nobody thinks he should, and she asked why the two feel so different.'},
- {k:'switch',n:'The bystander',w:'Judith Jarvis Thomson, 1976',q:'Now you are not driving. You are standing by the lever. If you do nothing, the trolley kills the five.',o:['Pull the lever to switch tracks','Don’t pull the lever'],r:'This brings in doing and allowing. Pulling the lever is killing one person; leaving it is letting five die, and many think killing is worse than letting die. Even so, most people still say pull.'},
+ {k:'transplant',n:'The transplant surgeon',w:'Judith Jarvis Thomson, 1976',q:'A surgeon has five patients who will die without new organs. A healthy visitor in for a check-up is a match for all five. If the surgeon kills him and shares out his organs, the five live.',o:['Operate','Send him home'],r:'Five lives for one again, but almost everyone says the surgeon mustn’t. Thomson set this case beside Foot’s driver in the 1976 paper that gave the trolley problem its name: why may the driver turn onto one person when the surgeon may not kill one patient to save five?'},
+ {k:'switch',n:'The bystander',w:'Judith Jarvis Thomson, 1985',q:'Now you are not driving. You are standing by the lever. If you do nothing, the trolley kills the five.',o:['Pull the lever to switch tracks','Don’t pull the lever'],r:'This brings in doing and allowing. Pulling the lever is killing one person; leaving it is letting five die, and many think killing is worse than letting die. Even so, most people still say pull.'},
  {k:'push',n:'The footbridge',w:'Judith Jarvis Thomson, 1985',q:'You are on a bridge above the track, behind a very large man. If you push him off, his body will stop the trolley before it reaches the five.',o:['Push him','Don’t push him'],r:'The numbers are the same, but most people say don’t push. One answer is the doctrine of double effect: you may cause a harm you foresee as a side effect of doing good, but not use a harm as your means. At the lever the one person’s death is a side effect; here his death is how you stop the trolley.'},
  {k:'loop',n:'The loop',w:'Judith Jarvis Thomson, 1985',q:'The side track loops back round to the five. One person stands on the loop. If you turn the trolley, it is his body that stops it before it comes back round.',o:['Pull the lever to switch tracks','Don’t pull the lever'],r:'Now you would be using him as a means, as on the bridge, yet many people still say pull. Thomson used the loop to argue that the doctrine of double effect can’t be the whole story.'},
  {k:'trapdoor',n:'The trapdoor',w:'Joshua Greene and colleagues, 2009',q:'The large man stands on a trapdoor over the track. You can drop him in front of the trolley by pulling a lever, without touching him.',o:['Pull the lever','Don’t pull the lever'],r:'In Greene’s experiments, many more people approved of dropping him with a switch than of pushing him with their hands, though he dies either way and is used as a means either way.'}];
 const variants=()=>{const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e},box=el('div','variants'),chips=el('div','vchips'),panel=el('div','vpanel');let sc=null;
- box.append(el('h3','','Other versions of the problem'),el('p','vintro','Philippa Foot first set out the trolley in 1967, in a paper about abortion and the doctrine of double effect, a principle from Catholic moral teaching that goes back to Thomas Aquinas. Others have been changing the story ever since, to find out what makes the difference.'),chips,panel);
- const pick=i=>{const v=VARIANTS[i];[...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(sc)sc.stop();panel.textContent='';sc=trolleyScene(v.k);const t=el('p','vhead'),r=el('p','point',v.r),B=el('div','vbuttons');t.append(el('b','',v.n),el('span','who',' '+v.w));r.hidden=true;
+ box.append(el('h3','','Other versions of the problem'),el('p','vintro','Philippa Foot first set out the trolley in 1967, in a paper about abortion and the doctrine of double effect, a principle from Catholic moral teaching that goes back to Thomas Aquinas. Judith Jarvis Thomson gave it the name “the trolley problem” in 1976, and others have been changing the story ever since, to find out what makes the difference.'),chips,panel);
+ const pick=i=>{const v=VARIANTS[i];[...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(sc)sc.stop();panel.textContent='';sc=v.k==='transplant'?transplantScene():trolleyScene(v.k);const t=el('p','vhead'),r=el('p','point',v.r),B=el('div','vbuttons');t.append(el('b','',v.n),el('span','who',' '+v.w));r.hidden=true;
   v.o.forEach((o,j)=>{const b=el('button','op',o);b.type='button';b.onclick=()=>{sc.answer(j);r.hidden=false;[...B.children].forEach((x,n)=>x.setAttribute('aria-pressed',n===j))};B.append(b)});panel.append(t,el('p','ask',v.q),sc.el,B,r)};
  VARIANTS.forEach((v,i)=>{const b=el('button','',v.n);b.type='button';b.onclick=()=>pick(i);chips.append(b)});pick(0);return box};
 // the scene for a question on the map, by its number in the survey list, or null if it hasn't got one
