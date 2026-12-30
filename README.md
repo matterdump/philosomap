@@ -19,13 +19,14 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 | `index.html` | The live map, and the only place to change it. |
 | `CONTRIBUTING.md` | How to help, the rules, and where things are in `index.html`. |
 | `LICENSE.md`, `LICENSES/` | What others may do with the map. |
-| `tools/streams/` | The schools you see when you tap China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome. The one set of scripts that's meant to be run again. See its README. |
+| `tools/streams/` | The schools you see when you tap China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome. Meant to be run again. See its README. |
 | `tools/newer/` | The newer philosophers (since about 1990): one line per person in `entries_*.txt`, and `patch.py` to put them on a copy of the map. See its README. |
 | `tools/fields/` | The 14 fields and 5 religious traditions, and `patch.js` that adds them to the map. |
 | `tools/own-words/` | Lecture and talk videos for each person ("in their own words"): `spec.txt` → `build.py` → `videos.json` → `patch.js`. |
 | `tools/steps/`, `tools/four-sequences/`, `tools/chineseroom/` | Step-by-step thought experiments. |
 | `tools/four-animations/` | Movement for four of the pictures. |
 | `tools/achievements/` | The badges. |
+| `tools/poster/` | `build.py` makes the poster from the live map: letter, 18 × 24 inches and PNG. Meant to be run again. |
 | `tools/survey-pictures/` | Pictures and explainers for questions from the PhilPapers survey. |
 | `tools/trolley/` | The trolley-problem scenes. |
 | `tools/bigger-names/`, `tools/dark-mode/` | How the names got bigger and the dark look was made. Already run, kept as a record. |
@@ -33,7 +34,7 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 | `notes/` | What's been checked about the connections (`connections-check.md`), sources for the links between traditions (`links-added.md`), fact-checks of the newer names (`factcheck-newer.md`) and draft name lists. |
 | `checks/` | `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.sh`, `overlap.js`, `flip.js`, which need Node and Playwright). |
 
-**The scripts in `tools/` have already done their work.** Each one added something to an earlier copy of the map, and stops if you run it on today's. They're kept as a record and as examples. Their own notes date from when they were written, so some mention files that aren't here. To change the map now, edit `index.html`.
+**Apart from `tools/streams/` and `tools/poster/`, the scripts in `tools/` have already done their work.** Each one added something to an earlier copy of the map, and stops if you run it on today's. They're kept as a record and as examples. Their own notes date from when they were written, so some mention files that aren't here. To change the map now, edit `index.html`.
 
 ## Before every commit
 

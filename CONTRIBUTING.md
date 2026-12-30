@@ -57,8 +57,8 @@ Search the file for the text in the second column. Some of these lines are very 
 
 ## Rules for names
 
-- Exactly 500 on the main map, which ends at 1990, and exactly 500 in small print. Adding someone means taking someone off.
-- Suggest swaps in an issue first, with your reasons. The map's owner decides.
+- **The names are settled for now** (December 30, 2026): 500 on the main map, which ends at 1990, 500 in small print, and 500 since 1990. Adding someone means taking someone off.
+- If you think someone important is missing, say so in an issue, with your reasons. The map's owner decides.
 - People with their own Stanford Encyclopedia entry come first, then people from the Internet Encyclopedia of Philosophy, if the entry is a good one. There are a few exceptions.
 - Iris Marion Young, Patricia Hill Collins and Anna Julia Cooper get their full names. "M. L. King" stays short.
 - Leave the introduction to the years since 1990 as it is, including the line about Frege and Nietzsche.
@@ -72,7 +72,7 @@ Search the file for the text in the second column. Some of these lines are very 
 - In dark mode the streams keep their full colours with dark lettering. Never put white text on a dark colour there.
 - Red is what you're pointing at. Gold is what you've picked.
 - Everything opens in the sidebar (a sheet on phones). No pop-ups at the bottom.
-- The poster shows only the simple map.
+- The poster shows only the simple map. To remake it after a change, run `python3 tools/poster/build.py`. It makes a letter-size PDF, an 18 × 24 inch PDF and a PNG. Always look at the PDFs too, because printing can shift things that look fine on screen.
 - On a computer, the zoom bar runs along the bottom with Detail in it. The header shrinks as you scroll, as it does on a phone.
 - On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
@@ -90,10 +90,6 @@ Search the file for the text in the second column. Some of these lines are very 
 - Plain, short and easy to read aloud.
 - Honest, considered opinions are welcome. Present them as opinions.
 - Most of the text and connections came from general knowledge, so check a claim before you build on it, and give your source in the pull request. The newer names were checked in December 2026 (`notes/factcheck-newer.md`).
-
-## The mirrored poster
-
-There's a second poster with the streams the other way round, on the [`mirrored-poster`](https://github.com/matterdump/philosomap/tree/mirrored-poster) branch. Read `mirrored/README.md` there before changing it. Push poster changes to that branch, and don't merge it into `main` until the map's owner says yes.
 
 ## Links into the map
 
