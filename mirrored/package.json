@@ -1,0 +1,17 @@
+{
+  "name": "philosomap-mirrored",
+  "private": true,
+  "description": "Builds the mirrored poster of the Philosomap from the live map",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node build.js --check",
+    "arrange": "node arrange.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.0.0",
+    "playwright": "^1.40.0"
+  }
+}

@@ -3,3 +3,8 @@
 index.html:Brendan
 index.html:matterdump@substack.com
 README.md:Brendan
+# The same credit line and contact, printed at the foot of the mirrored poster:
+mirrored/poster.json:Brendan
+mirrored/poster.json:matterdump@substack.com
+posters/philosomap-mirrored.svg:Brendan
+posters/philosomap-mirrored.svg:matterdump@substack.com

@@ -17,6 +17,8 @@ The whole map is one self-contained file, `index.html`. It needs nothing but a w
 | `tools/steps/` | Step-by-step scenes for thought experiments (not on the map yet). |
 | `tools/survey-pictures/` | Pictures and explainers for questions from the PhilPapers survey. |
 | `tools/trolley/` | The trolley-problem scenes. |
+| `mirrored/` | Builds the mirrored poster (Latin America on the left, China on the right) from `index.html`. See its README. |
+| `posters/` | The finished mirrored poster as PNG, PDF and SVG. |
 | `notes/` | Sources for the links between traditions (`links-added.md`) and draft name lists. |
 | `checks/` | `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.js`, `flip.js`, which need Playwright and take the map's path as an argument). |
 
