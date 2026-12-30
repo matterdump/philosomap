@@ -4666,7 +4666,7 @@ const shut=()=>{const f=wide(),c=spot(innerWidth/2,mid_());clear();if(f)rise(Mat
  // the search boxes stay behind the magnifying glass until they're wanted, and open over the map
  const seek=on=>{const B=document.body;if(on===B.classList.contains('seeking'))return;B.classList.toggle('seeking',on);if(on)used('search');for(const b of['seek','pill'])$(b).setAttribute('aria-expanded',on);bar();$('seek').setAttribute('aria-label',on?'Close the search':'Search')};
  $('pill').onclick=$('seek').onclick=()=>seek(!document.body.classList.contains('seeking'));box.addEventListener('pointerdown',()=>seek(false));addEventListener('keydown',e=>{if(e.key==='Escape')seek(false)});document.addEventListener('found',()=>seek(false))}
-{const rm=$('rm'),rail=$('rail'),hd=document.querySelector('header'),put=()=>{const ph=PH();if(ph&&rm.parentNode!==hd)hd.append(rm);else if(!ph&&rm.parentNode!==rail)rail.append(rm)};put();addEventListener('resize',put)}
+{const rm=$('rm'),rail=$('rail'),hd=document.querySelector('header'),put=()=>{if(rm.parentNode!==hd)hd.append(rm)};put()}
 $('close').onclick=()=>leave(away);
 // it slides up when it opens, and not when one story takes the place of another
 // the map is lit and drawn first, and its pictures hold still, so that nothing else is being drawn while the card moves
@@ -4880,6 +4880,10 @@ let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(n
 document.addEventListener('click',e=>{if(e.target.closest?.('#notes li button'))document.dispatchEvent(new CustomEvent('ach',{detail:'moment'}))},true);
 document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='object'?e.detail:{};if(!add(id))return;if(box){const n=note(id);if(n){box.prepend(n);requestAnimationFrame(()=>n.scrollIntoView({block:'nearest'}))}}else{due.push(id);clearTimeout(wait);wait=setTimeout(tellDue,120)}
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('ach').animate([{boxShadow:'inset 0 0 0 999px #ffffff00'},{boxShadow:'inset 0 0 0 999px #ffffffcc',offset:.3},{boxShadow:'inset 0 0 0 999px #ffffff00'}],{duration:900,iterations:2})})}
+// keep that row's right end just inside the map's right edge, wherever the moments or the sidebar leave it
+{const g=$('gut'),set=()=>{const r=g.getBoundingClientRect();if(r.height)$('zoom').style.setProperty('--zr',Math.max(14,document.documentElement.clientWidth-r.left+8)+'px')},ro=new ResizeObserver(()=>requestAnimationFrame(set));for(const e of[g,$('scroll'),document.body])ro.observe(e);addEventListener('resize',set);document.addEventListener('transitionend',set);set()}
+// on a computer: the top rolls up once you go down the map or zoom in past the fitted view, and comes back at the top of the fitted map
+{const R=document.documentElement,m=document.querySelector('.map'),f=$('fit'),set=()=>{const zoomed=f.getAttribute('aria-pressed')==='false',y=m.scrollTop,was=R.classList.contains('compact'),v=!PH()&&(zoomed||y>(was?0:24)&&(was||m.scrollHeight-m.clientHeight>130));if(v===was)return;R.classList.toggle('compact',v);document.body.classList.remove('seeking');for(const b of['seek','pill'])$(b).setAttribute('aria-expanded',false)};m.addEventListener('scroll',set,{passive:true});new MutationObserver(set).observe(f,{attributeFilter:['aria-pressed']});addEventListener('resize',set);set()}
 // links from the quiz: #who=Name opens one person's profile, #matches=Name|Name lights those people up, #seq=key opens a thought experiment
 {const go=()=>{if(location.hash==='#badges'){$('ach').click();return}const s=/^#seq=([a-z]+)$/.exec(location.hash);if(s){const q=svg.querySelector(`.ic[data-t="${s[1]}"]`);if(q){document.dispatchEvent(new Event('found'));if(!low)mode(false);visit(q);snap()}return}
   const m=/^#(who|matches)=(.+)$/.exec(location.hash);if(!m)return;let v;try{v=m[2].split('|').map(x=>plain(decodeURIComponent(x)))}catch{return}
@@ -4919,5 +4923,38 @@ P(want());addEventListener('hashchange',()=>P(want()));addEventListener('beforep
 @keyframes won{0%,100%{box-shadow:0 0 6px #ffd36b55}50%{box-shadow:0 0 20px 4px #ffd36bcc}}
 @media(prefers-reduced-motion:reduce){#info .unlocked .disc{animation:none;box-shadow:0 0 14px #ffd36b99}}
 html.poster #ach{display:none}
+
+/* on a computer the zoom buttons run in a row at the bottom right of the map, clear of the dates */
+@media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
+#zoom{flex-direction:row;width:auto;left:auto;right:var(--zr,14px)}#zoom button,#zoom #plain,#zoom #ach,#zoom #sun{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;padding:0 11px;border-top:0;border-left:1px solid var(--line)}#zoom button[hidden]{display:none}#zoom button:first-child,#zoom #plain[hidden]+button{border-left:0}#zoom #plain i{margin:0}#zoom #out{order:1}#zoom #full{order:2}#zoom #in{order:3}#zoom #fit{order:4}}}
+
+/* on a computer the top is like the phone's: a search button and a round moments button, and it rolls up once you go down the map or zoom in */
+@media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
+html:not(.poster) header.pad{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;padding:14px 64px 0;transition:padding .25s}
+html:not(.poster) header h1{font-size:min(52px,4.6vw);min-height:0;transition:font-size .25s}html:not(.poster) header h1 :is(s,span){display:none}
+html:not(.poster) header .sub{display:block;margin:0;padding:2px 0 8px;font-size:18px;line-height:1.3;max-height:40px;overflow:hidden;color:var(--soft);transition:max-height .25s,opacity .2s,padding .25s}
+html:not(.poster) #pill{display:flex;align-items:center;gap:8px;min-height:42px;height:42px;margin:0 0 12px;padding:0 20px 0 16px;border:0;border-radius:21px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:700;overflow:hidden;transition:height .25s,min-height .25s,margin .25s,opacity .2s}
+html.night:not(.poster) #pill{background:var(--accent);color:#17191f}
+html:not(.poster) header :is(#rm,#seek){position:absolute;z-index:3;top:14px;right:16px;display:grid;place-items:center;width:40px;height:40px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:none;transition:top .25s}
+html:not(.poster) header #seek{display:none;right:64px}html:not(.poster) #seek .sx,html:not(.poster) .seeking #seek .gl{display:none}html:not(.poster) .seeking #seek .sx{display:inline}
+html.night:not(.poster) header :is(#rm,#seek){background:var(--raised);color:var(--ink);border:1px solid #444c5e}
+html:not(.poster) header #rm i{width:10px;height:10px;border:solid;border-width:2.5px 2.5px 0 0}html:not(.poster) header #rm[aria-expanded=false] i{transform:translateX(2px) rotate(-135deg)}html:not(.poster) header #rm[aria-expanded=true] i{transform:translateX(-2px) rotate(45deg)}
+html:not(.poster) #tools{display:none;position:absolute;z-index:6;top:100%;left:0;right:0;width:auto;box-sizing:border-box;padding:6px 16px 14px;background:var(--bg);box-shadow:0 10px 16px -8px #0006}
+html:not(.poster) .seeking #tools{display:flex}html:not(.poster) #tools .tools input{width:270px}html:not(.poster) #tools .zoom{display:none}
+html.compact:not(.poster) header.pad{padding-top:6px;padding-bottom:6px}
+html:not(.poster) body.side{--pw:372px}html:not(.poster) body.side:has(.map.fit){--pw:346px}
+html:not(.poster) body.side header.pad{padding-right:calc(var(--pw) + 112px)}html:not(.poster) body.side header #rm{right:calc(var(--pw) + 16px)}html:not(.poster) body.side header #seek{right:calc(var(--pw) + 64px)}html:not(.poster) body.side #tools{right:var(--pw)}
+html.compact:not(.poster) header h1{font-size:28px;line-height:40px}
+html.compact:not(.poster) header .sub{max-height:0;padding:0;opacity:0}
+html.compact:not(.poster) #pill{height:0;min-height:0;margin:0;opacity:0;visibility:hidden}
+html.compact:not(.poster) header :is(#rm,#seek){top:6px}html.compact:not(.poster) header #seek{display:grid}
+@media(prefers-reduced-motion:reduce){html header.pad,html header :is(h1,.sub,#pill,#rm,#seek){transition:none!important}}
+}}
+
+/* on a computer the foot of the page runs right across: the quiz button on one side, everything else beside it */
+@media screen{@media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
+html:not(.poster) .map footer{grid-column:1/-1;grid-row:2;align-self:start;display:grid;grid-template-columns:minmax(240px,340px) minmax(0,680px);justify-content:center;align-content:start;column-gap:56px;padding:28px max(16px,3vw) 84px;font-size:15px}
+html:not(.poster) .map footer>*{grid-column:2;min-width:0}html:not(.poster) .map footer>#underquiz{grid-column:1;grid-row:1/span 30;align-self:start;width:100%;margin:0}
+}}}
 </style>
 </body></html>
