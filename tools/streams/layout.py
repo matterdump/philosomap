@@ -86,7 +86,7 @@ def solve(stm,BS,per):
         if sa is not None: a0=min(sa,a-20)
         if sb is not None: b0=max(sb,b+20)+(9 if sb>=4390 else 0)
         if lab=='Confucianism': b0=max(1035,b+30)
-        if lab=='Church Fathers': b0=max(1010,b+30)
+        if lab=='Church Fathers': b0=max(1090,b+30)
         spans.append((max(a0,y0-START if y0 else 0),b0))
     top=min(a for a,b in spans);on=[i for i in range(G) if top-ST<Y[i]<=yend+ST/2];n=len(on);ys=Y[on];NL=nl[on];NR=nr[on]
     # before the stream begins on the map there is no shape to follow, so it starts from a point
@@ -146,7 +146,7 @@ def solve(stm,BS,per):
     return ST,Y,V[:-1],V[1:],V[-1]-V[0],nl,nr,yend
 # how far a band runs before its first name and after its last; how thin a living school with no names may get; how stiff the outside and inside lines are;
 # how hard the stream is held to a narrow width, and to its shape on the map
-EASE,TAIL,START,OUT,INN,WIDE,BACK=105,26,70,8,.6,.08,.00012
+EASE,TAIL,START,OUT,INN,WIDE,BACK=140,26,70,8,5,.08,.00012
 if __name__=='__main__':
     res={}
     for stm,BS in((STM,STREAMS[STM]),):
