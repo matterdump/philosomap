@@ -27,9 +27,18 @@ for k,BS in STREAMS.items():
         d=(lo+hi)/2-x if lo+2*half>hi else max(0,lo-(x-half))-max(0,x+half-hi)
         if .2<abs(d)<14: x+=d
         items.append([3 if q['k']==3 else 1,q['n'],round(x,1),round(y,1),q['f'],b,round(w,1),round(h,1)])
+    # a living school can run a long way with nobody in it. Its name goes down the middle of it again, small, so that it isn't lost
+    tails=[]
+    for b in range(len(BS)):
+        if X[b+1][-1]-X[b][-1]<4: continue
+        I=sorted((q['y']-q['h']/2,q['y']+q['h']/2) for q in v['items'] if q['b']==b);at=max(I[0][1],0)
+        for lo,hi in I[1:]+[(4330,4330)]:
+            if lo-at>430:
+                k_=max(1,round((lo-at)/950));tails+=[[b,round(at+(lo-at)*(j+.5)/k_)] for j in range(k_)]
+            at=max(at,hi)
     big=max((q for q in v['items'] if q['k']==0),key=lambda q:(q['f'],-abs(q['x']-sum(X[z][int(q['y']//16)] for z in(0,-1))/2)))
     top=min(q['y']-q['h']/2 for q in v['items'])-40
-    D[k]=dict(label=LABELS[k],st=16,focus=round(big['x']),top=round(top) if top>200 else 0,shade=v['shade'],bands=v['bands'],nl=f(v['nl']),nr=f(v['nr']),X=X,items=items)
+    D[k]=dict(label=LABELS[k],st=16,focus=round(big['x']),top=round(top) if top>200 else 0,shade=v['shade'],bands=v['bands'],nl=f(v['nl']),nr=f(v['nr']),X=X,items=items,tails=tails)
 js=open(H+'/streams.js',encoding='utf8').read().replace('/*DATA*/',json.dumps(D,ensure_ascii=False,separators=(',',':')))
 css=open(H+'/streams.css',encoding='utf8').read()
 A,Z='/* streams within streams: made by tools/streams/build.py, so change it there */','/* streams within streams: end */'

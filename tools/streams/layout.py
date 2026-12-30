@@ -3,10 +3,9 @@
 Reads measured.json (from measure.py), schools.py and index.html. Writes layouts/<stream>.json, which build.py puts into the map.
 Takes a minute or a few for each stream. The same input always gives the same layout.
 
-How it works: solve.cpp packs each school's names, pictures and label into its own band, keeping everyone at their date.
-The bands are then stacked side by side, the stream's outline is smoothed, and solve.cpp settles everything once more inside
-the finished bands. Wherever something still touches or pokes out, that band is widened, and it goes round again.
-Every line of output that says "touch" or "outside" in the LAST round is something to look at.
+How it works: solve.cpp packs each school's names, pictures and label into a block of its own, keeping everyone at their date.
+solve() then draws every line between the schools at once: as smooth as it can be with everybody inside, and with the whole
+stream spreading over its neighbours no more than it has to. The settings are above "if __name__". Needs cvxpy (pip install cvxpy).
 """
 import json,re,subprocess,sys,os
 import numpy as np
@@ -50,8 +49,8 @@ def run(stm,BS):
             if not o: continue
             z=1.05 if 'k0' in ic['k'] else ({'river':.55,'cave':.6,'ship':.72,'garden':.8,'butterfly':.8}.get(ic['t'],.85))
             L.append(dict(k=2,n=ic['t'],w=ic['bb'][2]*z,h=ic['bb'][3]*z,yt=L[ix[o[0]]]['yt'],own=ix[o[0]],z=z))
-        lf=(35 if len(N)>=5 else 31) if sch else 21
-        if lab in('Neo-Confucianism','New Confucianism','Aristotelianism','Socrates’ circle','Tiantai and Nichiren','Buddhist logic','Yogācāra','Andalusian falsafa','Ismaili philosophy','Kashmir Shaivism','Theistic Vedānta','Advaita Vedānta','Sāṃkhya and Yoga','Modern Jewish thought','Reform and freedom','Bhakti and Sikhism','Illuminationism','School of Isfahan'): lf=30
+        lf=(31 if len(N)>=5 else 28) if sch else 21
+        if lab in('Neo-Confucianism','New Confucianism','Aristotelianism','Socrates’ circle','Tiantai and Nichiren','Buddhist logic','Yogācāra','Andalusian falsafa','Ismaili philosophy','Kashmir Shaivism','Theistic Vedānta','Advaita Vedānta','Sāṃkhya and Yoga','Modern Jewish thought','Reform and freedom','Bhakti and Sikhism','Illuminationism','School of Isfahan'): lf=26
         t0=min(ys)
         L.append(dict(k=3,n=lab,w=M['lab'][lab]*lf+8,h=lf*1.02,yt=t0,f=lf))
         lo,hi=min(ys),max(ys)
@@ -66,91 +65,96 @@ def run(stm,BS):
         for q,(u,y) in zip(L,out): q['u'],q['y'],q['b']=u,y,bi
         print(lab,r.stderr.strip(),'width',round(max(q['u']+q['w']/2 for q in L)-min(q['u']-q['w']/2 for q in L)),'y',round(lo),round(hi));per.append(L)
     return per
-EX={}
-# the shape of every band down the page, and of the whole stream
-def bounds(stm,BS,per):
-    st=8;Y=np.arange(0,4398+st,st);G=len(Y);nat=M['out'][stm]
-    ny=np.array([e[0] for e in nat if e[1] is not None]);nl=np.interp(Y,ny,[e[1] for e in nat if e[1] is not None]);nr=np.interp(Y,ny,[e[2] for e in nat if e[1] is not None]);yend=ny.max()+8
-    gs=lambda a,s:np.convolve(np.pad(a,60,'edge'),(lambda k:k/k.sum())(np.exp(-.5*(np.arange(-60,61)*st/s)**2)),'valid')
-    l,r=[],[]
+# the shape of every band down the page, and of the whole stream, worked out in one go
+def solve(stm,BS,per):
+    """Smooth bands with everybody inside.
+
+    The unknowns are the lines between the bands (one point every ST units down the page) and where each name sits sideways.
+    Names keep their height. The rules: a name stays between its band's two lines, names in a band don't touch, a band has no
+    width before it starts and after it ends, and the open stream is never narrower than the stream on the map. Within those
+    rules the lines bend as little as they can, and the outside edge follows the stream's own shape, only wider.
+    """
+    import cvxpy as cp
+    ST=8;Y=np.arange(0,4398+ST,ST);G=len(Y);nat=[e for e in M['out'][stm] if e[1] is not None]
+    ny=np.array([e[0] for e in nat]);nl=np.interp(Y,ny,[e[1] for e in nat]);nr=np.interp(Y,ny,[e[2] for e in nat]);foot=ny.max()>4380
+    y0=0 if ny.min()<30 else ny.min();yend=4398 if foot else ny.max()+8
+    B=len(BS);spans=[]
     for (lab,sch,N,end),L in zip(BS,per):
-        a=min(q['y']-q['h']/2 for q in L);b=max(q['y']+q['h']/2 for q in L);sa,sb=end if isinstance(end,tuple) else(None,end);a0=0 if a<60 else a-62;a0=a0 if sa is None else sa;b0=sb or min(b+75,4398)
-        if lab=='Confucianism':b0=1035
-        if lab=='Platonism':b0=665
-        if lab=='Church Fathers':b0=1010
-        lo=np.full(G,-24.);hi=np.full(G,24.)
-        for q in L:
-            m=(Y>=q['y']-q['h']/2-34)&(Y<=q['y']+q['h']/2+34);lo[m]=np.minimum(lo[m],q['u']-q['w']/2-11);hi[m]=np.maximum(hi[m],q['u']+q['w']/2+11)
-        e_=EX.get((stm,lab,N[0]));
-        if e_ is not None: hi=hi+e_
-        lo,hi=gs(lo,17),gs(hi,17)
-        ss=lambda t:(lambda x:x*x*(3-2*x))(np.clip(t,0,1))
-        tp=(ss((Y-a0)/62) if a0>0 else np.ones(G))*(ss((b0-Y)/62) if b0<4398 else np.ones(G));tp[(Y<a0)|(Y>b0)]=0
-        l.append(lo*tp);r.append(hi*tp)
-    w=[b-a for a,b in zip(l,r)];T=sum(w)
-    y0=ny.min() if stm=='islam' else 0
-    if LATER: mn=np.maximum(nr-nl,290*ss((Y-y0)/170))+4;mn[Y<y0]=0
-    else: mn=np.maximum(nr-nl,300 if stm=='china' else 330*ss((yend-Y)/70))+6;mn[Y>yend]=0
-    W_,S_=(17,72) if stm=='buddhism' else (12,48) if stm in('islam','india') else (9,34);env=np.array([T[max(0,i-W_):i+W_+1].max() for i in range(G)]);env=np.maximum(gs(env,S_),mn)
-    if stm=='greek': env*=ss((yend-Y)/50)
-    if stm in('buddhism','islam'): env=mn+(env-mn)*ss((Y-y0)/(110 if stm=='buddhism' else 64));env[Y<y0]=0
-    need=np.maximum(T,1);k=env/need if stm in('buddhism','islam') else np.maximum(env/need,1);w=[q*k for q in w];T=sum(w)
-    if stm=='china': base=np.zeros(G)
-    else:
-        c=(nl+nr)/2;base=np.clip(c-T/2,4,2836-T);pass
-    X=[base]
-    for q in w: X.append(X[-1]+q)
-    LE=X[:-1];RE=X[1:]
-    return st,Y,LE,RE,T,nl,nr,yend
-VIO=[];ROUND=0
-# everything at once, inside the finished bands
-def phase2(BS,per,st,Y,LE,RE):
-    F=[q for L in per for q in L];off=0;a=[]
+        a=min(q['y']-q['h']/2 for q in L);b=max(q['y']+q['h']/2 for q in L);sa,sb=end if isinstance(end,tuple) else(None,end)
+        # a band opens well before its first name and closes well after its last, so that it swells rather than bursts
+        a0=0 if a<EASE else a-EASE;b0=min(b+EASE,yend)
+        if sa is not None: a0=min(sa,a-20)
+        if sb is not None: b0=max(sb,b+20)+(9 if sb>=4390 else 0)
+        if lab=='Confucianism': b0=max(1035,b+30)
+        if lab=='Church Fathers': b0=max(1010,b+30)
+        spans.append((max(a0,y0-START if y0 else 0),b0))
+    top=min(a for a,b in spans);on=[i for i in range(G) if top-ST<Y[i]<=yend+ST/2];n=len(on);ys=Y[on];NL=nl[on];NR=nr[on]
+    # before the stream begins on the map there is no shape to follow, so it starts from a point
+    X=[cp.Variable(n) for _ in range(B+1)];F=[q for L in per for q in L];x=cp.Variable(len(F));C=[];O=[]
+    act=np.array([[a-.1<=y<=b+.1 for y in ys] for a,b in spans]);D=np.diff(np.eye(n),2,axis=0)
+    import scipy.sparse as sp
+    D=sp.diags([1.,-2.,1.],[0,1,2],shape=(n-2,n)).tocsr();D1=sp.diags([-1.,1.],[0,1],shape=(n-1,n)).tocsr()
+    # nobody covers a row: the nearest band stretches over it
+    for i in range(n):
+        if not act[:,i].any():
+            j=min(range(B),key=lambda b:min(abs(ys[i]-spans[b][0]),abs(ys[i]-spans[b][1])));act[j,i]=True
+    for b in range(B):
+        w=X[b+1]-X[b];A=act[b];off=np.where(~A)[0];onn=np.where(A)[0]
+        if len(off): C.append(w[off]==0)
+        a0,b0=spans[b];sw=lambda t:np.clip(t,0,1)
+        lo=TAIL*np.ones(n)*np.minimum(sw((ys-a0)/90) if a0>0 else 1,sw((b0-ys)/90) if b0<yend-1 else 1)
+        C.append(w[onn]>=lo[onn])
+    # sideways room for names
+    k=0;pos={}
     for bi,L in enumerate(per):
         for q in L:
-            y=q['y'];le=np.interp(y,Y,LE[bi]);re_=np.interp(y,Y,RE[bi]);x=q.get('x')
-            if x is None: x=(le+re_)/2+q['u']-q.get('uc',0)
-            a.append(f"{q['k']} {q['w']} {q['h']} {q['yt']} {q['ylo']} {q['yhi']} {q.get('own',0)+off} {bi} {x} {y}")
-        off+=len(L)
-    inp=f"2 {len(F)} {len(BS)}\n"+'\n'.join(a)+f"\n{len(Y)} {st}\n"+'\n'.join(' '.join(f'{v:.1f}' for v in e) for b in range(len(BS)) for e in(LE[b],RE[b]))
-    r=subprocess.run(['./solve','70',str(ROUND)],input=inp,capture_output=True,text=True);out=[tuple(map(float,l.split())) for l in r.stdout.split('\n') if l]
-    for q,(x,y) in zip(F,out): q['x'],q['y']=x,y
-    bad=0;again=0;VIO.clear()
-    for i,p in enumerate(F):
-        for q in F[:i]:
-            ox=(p['w']+q['w'])/2-abs(p['x']-q['x']);oy=(p['h']+q['h'])/2-abs(p['y']-q['y'])
-            if ox>1 and oy>1:
-                for z in(p,q):
-                    if z['k']==2 and z['z']>.45: z['z']*=.86;z['w']*=.86;z['h']*=.86;again+=1
-                if LATER and p['k']!=2 and q['k']!=2 and p['b']==q['b']: VIO.append((p['b'],(p['y']+q['y'])/2,p['h']+q['h'],min(ox,36)))
-                bad+=1;print('   touch',p['n'],q['n'],round(ox),round(oy))
-        b=p['b'];o=max(np.interp(p['y']+f*p['h'],Y,LE[b])-p['x']+p['w']/2 for f in(-.5,0,.5));o2=max(p['x']+p['w']/2-np.interp(p['y']+f*p['h'],Y,RE[b]) for f in(-.5,0,.5))
-        if max(o,o2)>(-3 if LATER and p['k']!=2 else 1):
-            if p['k']==2 and max(o,o2)>4 and p['z']>.45: p['z']*=.86;p['w']*=.86;p['h']*=.86;again+=1
-            else:
-                VIO.append((b,p['y'],p['h'],max(o,0)+max(o2,0)+(2 if LATER else 0)));print('   outside',p['n'],round(o),round(o2))
-    print(r.stderr.strip(),'touching',bad,'again',again);return again
+            P=5 if q['k']==2 else 9;m=np.where((ys>=q['y']-q['h']/2-7)&(ys<=q['y']+q['h']/2+7))[0]
+            C.append(X[bi][m]+P+q['w']/2<=x[k]);C.append(x[k]+q['w']/2+P<=X[bi+1][m]);m0=np.argmin(abs(ys-q['y']));O.append(.0006*cp.square(x[k]-(X[bi][m0]+X[bi+1][m0])/2));pos[id(q)]=k;k+=1
+        S=sorted(L,key=lambda q:q['u'])
+        for i,p in enumerate(S):
+            for q in S[i+1:]:
+                gx=max(0,(p['w']+q['w'])/2-abs(p['u']-q['u']));gy=max(0,(p['h']+q['h'])/2-abs(p['y']-q['y']))
+                if (p['h']+q['h'])/2+2.5>abs(p['y']-q['y']): C.append(x[pos[id(q)]]-x[pos[id(p)]]>=min((p['w']+q['w'])/2+8,max(q['u']-p['u'],(p['w']+q['w'])/2+1.5)))
+    natural=np.where((ys>=y0)&(ys<=ny.max()))[0]
+    if stm=='china': C.append(X[0]==0)
+    else: C+= [X[0]>=0]
+    C+=[X[B]<=2840]
+    C+=[X[0][natural]<=NL[natural]+.5,X[B][natural]>=NR[natural]-.5]
+    dl=X[0]-NL;dr=X[B]-NR
+    if y0: C+=[X[0][0]==X[B][0]]
+    if not foot: C+=[X[0][n-1]>=NL[n-1]-60,X[B][n-1]<=NR[n-1]+60]
+    # the outside: follow the stream's own shape, and spread wider only slowly
+    K=12
+    for d in(dl,dr): O+=[OUT*K*cp.sum_squares(D@d),BACK*ST*cp.sum_squares(d),.05*cp.sum_squares(D1@d)]
+    O.append(WIDE*ST*cp.sum(X[B]-X[0]))
+    for b in range(1,B): O+=[INN*K*cp.sum_squares(D@X[b]),.006*cp.sum_squares(D1@X[b])]
+    for b in range(B): O.append(.000012*ST*cp.sum_squares(X[b+1]-X[b]))
+    p=cp.Problem(cp.Minimize(cp.sum(O)),C);p.solve(solver=cp.CLARABEL);print(stm,p.status,round(p.value,1))
+    assert p.status in('optimal','optimal_inaccurate'),p.status
+    V=np.zeros((B+1,G))
+    for b in range(B+1):
+        V[b][on]=X[b].value;V[b][:on[0]]=X[b].value[0];V[b][on[-1]+1:]=X[b].value[-1]
+    for q in F: q['x']=float(x.value[pos[id(q)]])
+    # beyond both ends the stream has no width
+    for i in range(G):
+        if i<on[0] or i>on[-1]: V[:,i]=V[0,i]
+    if y0: V[:,on[0]]=V[:,on[0]].mean()
+    if not foot:
+        for t in range(6):
+            i=on[-1]-t;m=(V[0,i]+V[-1,i])/2;V[:,i]=m+(V[:,i]-m)*(1-(1-t/6)**2.2)
+    for b in range(B): V[b+1]=np.maximum(V[b+1],V[b])
+    return ST,Y,V[:-1],V[1:],V[-1]-V[0],nl,nr,yend
+# how far a band runs before its first name and after its last; how thin a living school with no names may get; how stiff the outside and inside lines are;
+# how hard the stream is held to a narrow width, and to its shape on the map
+EASE,TAIL,START,OUT,INN,WIDE,BACK=105,26,70,8,.6,.08,.00012
 if __name__=='__main__':
     res={}
     for stm,BS in((STM,STREAMS[STM]),):
         per=run(stm,BS)
-        st,Y,LE,RE,T,nl,nr,yend=bounds(stm,BS,per)
-        # centre of a band's own frame on the page
         for bi,L in enumerate(per):
-            for q in L:
-                m=[z for z in L if abs(z['y']-q['y'])<(z['h']+q['h'])/2+34]
-                q['uc']=(max(z['u']+z['w']/2 for z in m)+min(z['u']-z['w']/2 for z in m))/2
-        for r in range(15 if LATER else 9):
-            ROUND=r;again=phase2(BS,per,st,Y,LE,RE)
-            if not again and not VIO: break
-            for b,y,h,v in VIO:
-                key=(stm,BS[b][0],BS[b][2][0]);e=EX.setdefault(key,np.zeros(len(Y)));m=abs(Y-y)<h/2+36;e[m]+=min(v,40)*.8+3
-            if VIO and r<(14 if LATER else 8):
-                mid=[(a+b)/2 for a,b in zip(LE,RE)]
-                st,Y,LE,RE,T,nl,nr,yend=bounds(stm,BS,per)
-                for bi,L in enumerate(per):
-                    for q in L: q['x']+=np.interp(q['y'],Y,(LE[bi]+RE[bi])/2)-np.interp(q['y'],Y,mid[bi])
-        print(stm,'widest',round(T.max()),'at',Y[T.argmax()],[ (int(y),int(t)) for y,t in list(zip(Y,T))[::25]])
+            for q in L: q['b']=bi
+        st,Y,LE,RE,T,nl,nr,yend=solve(stm,BS,per)
+        print(stm,'widest',round(T.max()),'at',Y[T.argmax()],'wider than the map by up to',round(max(T-np.where((Y>=0),nr-nl,0))))
         # neighbours never share a shade
         nB=len(BS);adj=np.zeros((nB,nB))
         for i in range(len(Y)):
