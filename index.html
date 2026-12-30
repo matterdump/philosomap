@@ -4995,7 +4995,7 @@ let leave=f=>(f||shut)();{const calm=matchMedia('(prefers-reduced-motion:reduce)
  I.addEventListener('touchstart',e=>{if(e.touches.length===1)start(e.touches[0].clientY,e.target);else end(false)},{passive:true});I.addEventListener('touchmove',e=>{if(move(e.touches[0].clientY)&&e.cancelable)e.preventDefault()},{passive:false});I.addEventListener('touchend',()=>end(true));I.addEventListener('touchcancel',()=>end(false));
  $('grab').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;$('grab').setPointerCapture(e.pointerId);start(e.clientY,$('grab'))});$('grab').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')move(e.clientY)});$('grab').addEventListener('pointerup',e=>{if(e.pointerType==='mouse')end(true)})}
 addEventListener('keydown',e=>e.key==='Escape'&&leave());
-const G=[...svg.querySelectorAll('.p')],plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’ʿʾ]/g,'').toLowerCase(),tip=$('hint').textContent;
+const G=[...svg.querySelectorAll('.p')],plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’‘ʼʿʾ]/g,'').toLowerCase().replace(/ł/g,'l').replace(/ø/g,'o').replace(/æ/g,'ae'),tip=$('hint').textContent;
 const sign=n=>{const q=GP[n]&&svg.querySelector(`[data-t="${GP[n]}"]`);if(q&&seen(q))q.classList.add('to')};
 // a country, an institution or a movement: its people light up, and the map moves to the middle of them
 // the groups that have a picture of their own
@@ -5124,21 +5124,30 @@ FIND.push([key('Browse by category'),Object.assign(()=>browse(''),{stay:1}),['ca
  m.onchange=()=>{const k=m.value;m.value='';if(!k)return;$('g').value='';document.dispatchEvent(new Event('found'));browse(k);snap();if(matchMedia('(hover:none)').matches)m.blur()}}
 // the list is in order of surname, so some names in it are turned round: Smith, Adam
 const TURN=new Map([...$('who').options].filter(o=>o.dataset.n).map(o=>[plain(o.value),plain(o.dataset.n)]));
-const someone=v=>{v=TURN.get(v)||v;const g=G.find(g=>plain(g.dataset.n)===v)||G.find(g=>plain(P[g.dataset.n][0]).includes(v))||G.find(g=>plain(g.dataset.n).includes(v));return g&&(()=>visit(g))};
+// how well what's typed fits a name, 0 is best and 9 is not at all: the whole name, its start, the start of a word, anywhere in it, each typed word in any order (Charles Peirce), or with no spaces (JS Mill). Dots, commas and hyphens don't count
+const flat=t=>plain(t).replace(/\./g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const fits=(v,t)=>t===v?0:t.startsWith(v)?1:(' '+t).includes(' '+v)?2:t.includes(v)?3:v.split(' ').every(w=>(' '+t).includes(' '+w))?4:v.length>2&&t.replace(/ /g,'').startsWith(v.replace(/ /g,''))?5:9;
+// people go by the short name on the map and by their full name: Chang and Ruth Chang. A full name comes first, then a surname. When two fit equally well, the bigger name on the map comes first
+const WHO=G.map(g=>[g,flat(g.dataset.n),flat(P[g.dataset.n][0])]);
+const people=v=>{v=flat(TURN.get(plain(v))||v);return v?WHO.map(([g,a,b])=>[v===b?-1:v===a||b.endsWith(' '+v)?0:Math.min(fits(v,a),fits(v,b)),g]).filter(q=>q[0]<9).sort((a,b)=>a[0]-b[0]||sizeOf(b[1])-sizeOf(a[1])||a[1].dataset.n.length-b[1].dataset.n.length).map(q=>q[1]):[]};
+const someone=v=>{const g=people(v)[0];return g&&(()=>visit(g))};
 const something=v=>{v=key(v);for(const f of[a=>a===v,a=>a.startsWith(v),a=>v.length>2&&a.includes(v)]){const g=FIND.find(q=>f(q[0]))||FIND.find(q=>q[2].some(f));if(g)return g[1]}};
 const find=(b,...ways)=>{const v=plain($(b).value.trim());$('hint').textContent=tip;$('hint').className='';if(!v)return;
  for(const w of ways){const go=w(v);if(go){const x=$(b),o=$(b==='q'?'g':'q');o.value='';document.dispatchEvent(new Event('found'));if(!low&&!go.stay)mode(false);go();snap();if(matchMedia('(hover:none)').matches)x.blur();return}}$('hint').textContent='Not on the map.';$('hint').className='no'};
 for(const[b,...w]of[['q',someone,something],['g',v=>FIND.some(q=>q[0]===key(v)||q[2].includes(key(v)))?something(v):(g=>g&&(()=>visit(g)))(G.find(g=>plain(g.dataset.n)===v)),something,someone]]){const f=()=>find(b,...w);const x=$(b),wipe=document.createElement('button');wipe.type='button';wipe.className='cx';wipe.setAttribute('aria-label','Clear the search');wipe.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>';wipe.onpointerdown=e=>e.preventDefault();wipe.onclick=e=>{e.preventDefault();x.value='';$('hint').textContent=tip;$('hint').className='';x.focus()};x.after(wipe);
  x.onchange=f;x.onkeydown=e=>{if(e.key==='Enter')f()};}
-// as you type, the five best matches drop down under the box: whole name first, then names that start with it, then words that do
+// every picture is in the list for the second box
+{const d=$('any'),have=new Set([...d.options].map(o=>key(o.value)));for(const[t]of things('P'))if(!have.has(key(t))){const o=document.createElement('option');o.value=t;d.append(o)}}
+// as you type, the five best matches drop down under the box, best first. People are listed by their full names, and schools and places can be found by their other names too
 for(const[b,lst]of[['q','who'],['g','any']]){const x=$(b),src=$(lst),u=document.createElement('ul');let hi=-1,sh=[];
  x.removeAttribute('list');u.className='sug';u.id='sug-'+b;u.setAttribute('role','listbox');u.hidden=true;x.setAttribute('role','combobox');x.setAttribute('aria-controls',u.id);x.setAttribute('aria-expanded','false');x.parentNode.append(u);
- const pool=()=>[...src.options].map(o=>[o.value,plain(o.value),o.dataset.n?plain(o.dataset.n):'']);let P_=null;
- const rank=(v,[,a,n])=>{let r=9;for(const t of[a,n])if(t){const k=t===v?0:t.startsWith(v)?1:(' '+t).includes(' '+v)||t.includes('-'+v)||t.includes('('+v)?2:t.includes(v)?3:9;if(k<r)r=k}return r};
+ const pool=()=>{const O=[...src.options].map(o=>o.value),have=new Set(O.map(key)),also=new Map();for(const[t,,L]of FIND)also.set(t,[...(also.get(t)||[]),...L.filter(a=>!have.has(a))]);return O.map(t=>[t,flat(t),...(also.get(key(t))||[]).map(flat)])};let P_=null;
+ const rank=(v,[,...T])=>Math.min(...T.map(t=>fits(v,t)));
+ const best=v=>{if(b==='q')return people(v).slice(0,5).map(g=>P[g.dataset.n][0]);v=flat(v);if(!v)return[];P_??=pool();return P_.map(p=>[rank(v,p),p[0]]).filter(q=>q[0]<9).sort((a,c)=>a[0]-c[0]||a[1].length-c[1].length).slice(0,5).map(q=>q[1])};
  const shut=()=>{u.hidden=true;hi=-1;x.setAttribute('aria-expanded','false');x.removeAttribute('aria-activedescendant')};
  const mark_=()=>{[...u.children].forEach((li,i)=>li.setAttribute('aria-selected',i===hi));if(hi>=0)x.setAttribute('aria-activedescendant',u.id+'-'+hi);else x.removeAttribute('aria-activedescendant')};
  const pick=t=>{x.value=t;shut();x.onchange()};
- const draw=()=>{const v=plain(x.value.trim());if(!v){shut();return}P_??=pool();sh=P_.map(p=>[rank(v,p),p]).filter(q=>q[0]<9).sort((a,c)=>a[0]-c[0]||a[1][0].length-c[1][0].length).slice(0,5).map(q=>q[1][0]);
+ const draw=()=>{if(!x.value.trim()){shut();return}sh=best(x.value.trim());
   u.textContent='';hi=-1;sh.forEach((t,i)=>{const li=document.createElement('li');li.id=u.id+'-'+i;li.setAttribute('role','option');li.textContent=t;li.onpointerdown=e=>e.preventDefault();li.onclick=()=>pick(t);u.append(li)});
   u.hidden=!sh.length;x.setAttribute('aria-expanded',String(!!sh.length))};
  x.addEventListener('input',draw);x.addEventListener('focus',draw);x.addEventListener('blur',()=>setTimeout(shut,150));
