@@ -10,6 +10,8 @@ This repository is the only up-to-date copy of the map. Make every change here. 
 
 The map is one large file (3.3 MB), so two people editing it at once will often clash. Keep each change small, pull often, and say in an issue what you're working on.
 
+Whatever you send is shared under the same licences as the rest: MIT for code, and CC BY-NC-SA 4.0 for words, drawings and data (see [LICENSE.md](LICENSE.md)). Only send work that's yours to share.
+
 If you use an AI tool, point it at this file first. Check what it writes, because it can be confidently wrong about philosophers.
 
 ## Before you send a change
@@ -64,6 +66,8 @@ Search the file for the text in the second column. Some of these lines are very 
 - Red is what you're pointing at. Gold is what you've picked.
 - Everything opens in the sidebar (a sheet on phones). No pop-ups at the bottom.
 - The poster shows only the simple map.
+- On a computer, the zoom bar runs along the bottom with Detail in it. The header shrinks as you scroll, as it does on a phone.
+- On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
 ## Rules for pictures
 
@@ -80,9 +84,13 @@ Search the file for the text in the second column. Some of these lines are very 
 - Honest, considered opinions are welcome. Present them as opinions.
 - Most of the text and connections came from general knowledge, so check a claim before you build on it, and give your source in the pull request. The newer names were checked in December 2026 (`notes/factcheck-newer.md`).
 
+## The mirrored poster
+
+There's a second poster with the streams the other way round, on the [`mirrored-poster`](https://github.com/matterdump/philosomap/tree/mirrored-poster) branch. Read `mirrored/README.md` there before changing it. Push poster changes to that branch, and don't merge it into `main` until the map's owner says yes.
+
 ## Links into the map
 
-The quiz uses these, so keep them working:
+The [quiz](https://github.com/matterdump/philquiz) uses these, so keep them working:
 
 - `#who=Hume` opens a profile.
 - `#matches=Hume|Kant` lights people up.

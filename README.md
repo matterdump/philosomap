@@ -18,6 +18,7 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 |---|---|
 | `index.html` | The live map, and the only place to change it. |
 | `CONTRIBUTING.md` | How to help, the rules, and where things are in `index.html`. |
+| `LICENSE.md`, `LICENSES/` | What others may do with the map. |
 | `tools/newer/` | The newer philosophers (since about 1990): one line per person in `entries_*.txt`, and `patch.py` to put them on a copy of the map. See its README. |
 | `tools/fields/` | The 14 fields and 5 religious traditions, and `patch.js` that adds them to the map. |
 | `tools/own-words/` | Lecture and talk videos for each person ("in their own words"): `spec.txt` → `build.py` → `videos.json` → `patch.js`. |
@@ -57,4 +58,6 @@ Brendan Lin, with Claude, an AI. Questions or corrections: [matterdump.substack.
 
 Inspired by John B. Sparks's 1931 [Histomap](https://davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~200375~3001080). Icons are adapted from [game-icons.net](https://game-icons.net) (Lorc, Delapouite, Caro Asercion, Skoll and Zajkonur, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)) and Material Design Icons.
 
-No licence has been chosen for the map itself yet, so please ask before reusing it somewhere else.
+## Licence
+
+The code is under the [MIT licence](LICENSES/MIT.txt). The words, drawings and data are under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt): share and adapt them with credit, not commercially, and under the same licence. [LICENSE.md](LICENSE.md) has the details and what isn't covered.
