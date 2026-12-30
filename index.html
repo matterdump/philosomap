@@ -2742,7 +2742,9 @@ const SW=[$('less').firstChild,$('plain')],layers=(a,l)=>{if(a===all&&l===late)r
 const again=()=>{const g=last;if(!g||!who_())return;const y=$('info').scrollTop,q=lit,h_=$('info').hidden;if(q&&h_)return;clear();if(q)queueMicrotask(snap);last=g;g.matches('.p')?person(g):g.dataset.t?thing(g):label(g);$('info').scrollTop=y},who_=()=>last&&!last.matches('.unk')&&(last.matches('.p')||last.dataset.l||last.dataset.t);
 const small_=()=>{if(all)return;const first=!found;found=true;layers(true,late);again();if(first)setTimeout(tell)};
 // said once, when it turns up: in the sidebar, or at the top of it if a search has just opened somebody there
-const tell=()=>{if(!all||lit&&$('info').hidden)return;const n=`${N1-N0-MAIN.size+0+(late?250:0)} more philosophers and ${svg.querySelectorAll('.ic.k0').length} more pictures. Toggle the Detail switch to hide.`;{if(who<0){say('','');$('say').textContent='';$('con').textContent=''}const p=document.createElement('p');p.className='tell new';p.textContent='You’ve found the small print! '+n;$('con').prepend(p)}};
+const tell=()=>{if(!all||lit&&$('info').hidden)return;const n=`${N1-N0-MAIN.size+0+(late?250:0)} more philosophers and ${svg.querySelectorAll('.ic.k0').length} more pictures. Toggle the Detail switch to hide.`;{if(who<0){say('','');$('say').textContent='';$('con').textContent=''}const p=document.createElement('p');p.className='tell new';p.textContent='You’ve found the small print! '+n;$('say').prepend(p);noteUp()}};
+// the note about the small print is always first in the box, with its badge just over it when that has only now been unlocked
+const noteUp=()=>{const s=$('say'),t=s.querySelector('.tell.new');if(!t)return;s.prepend(t);const d=s.querySelector('.unlocked[data-id=detail]');if(d)s.prepend(d);$('info').scrollTop=0};
 const since=on=>{layers(all,on);if(on){clear();const u=svg.querySelector('.unk');u.classList.add('on');last=u;say('Since 1990','More contemporary philosophers. It takes about a generation to see whose work lasts: Frege and Nietzsche were barely read while they were writing. Tap the arrow to roll it back up.')}else if(last&&!seen(last))clear()};
 // the bottom edge unrolls like a blind, and rolls back up
 let rolling=false;const roll=(down,end=()=>{})=>{const G=[svg.querySelector('.unk'),svg.querySelector('rect.nt[fill^=url]')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,E=H1-H0;
@@ -5273,9 +5275,7 @@ const open=()=>{const have=read(),has=id=>have.includes(id);
 $('ach').onclick=()=>{quiz();open()};quiz();
 // said once, where it happened: under the last answer, or at the top of the sidebar once that has been filled
 const note=id=>{const q=QZ.find(x=>x[0]===id),m=MY.find(x=>x[0]===id),t=TE.find(x=>x[0]===id),x=q||m||t;if(!x)return null;const n=el('button','unlocked'),d=el('span','disc'),w=el('span');n.type='button';n.dataset.id=id;n.setAttribute('role','status');if(t)d.append(picture(t[0]));else d.innerHTML=q?q[2]:m[3];w.append(el('small','','Badge unlocked'),el('b','',x[1]));n.append(d,w);n.onclick=open;return n};
-let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(note).filter(Boolean);due=[];if(!list.length)return;if(I.hidden){say('','');$('say').textContent='';c.textContent='';I.hidden=false}$('say').prepend(...list);
- // the note about the small print goes straight under its badge
- const t=c.querySelector('.tell.new'),d=$('say').querySelector('.unlocked[data-id=detail]');if(t&&d)d.after(t);I.scrollTop=0};
+let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(note).filter(Boolean);due=[];if(!list.length)return;if(I.hidden){say('','');$('say').textContent='';c.textContent='';I.hidden=false}$('say').prepend(...list);noteUp();I.scrollTop=0};
 // one of the moments beside the map, opened
 document.addEventListener('click',e=>{if(e.target.closest?.('#notes li button'))document.dispatchEvent(new CustomEvent('ach',{detail:'moment'}))},true);
 document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='object'?e.detail:{};if(!add(id))return;if(box){const n=note(id);if(n){box.prepend(n);requestAnimationFrame(()=>n.scrollIntoView({block:'nearest'}))}}else{due.push(id);clearTimeout(wait);wait=setTimeout(tellDue,120)}
