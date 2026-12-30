@@ -2137,7 +2137,7 @@ html.night footer a,html.night .sub a{text-decoration-color:#ece9e166}
  color:var(--tx);background:radial-gradient(circle,#ff8fb13d 0 9px,transparent 10px) 20px 40px/230px 310px,radial-gradient(circle,#6fc3b83d 0 6px,transparent 7px) 110px 120px/170px 190px,radial-gradient(circle,#ffb3473d 0 4px,transparent 5px) 60px 10px/110px 140px,var(--pg)}
 #info#info:has(.steps) #close{background:var(--pn);color:var(--tx);border:2.5px solid var(--eg);border-radius:14px;box-shadow:0 3px 0 var(--eg);font-weight:800}
 #info#info:has(.steps) #con .w.hot,#info#info:has(.steps) #con .ask b{color:var(--pk)}
-#info#info:has(.steps) button.unlocked{background:#17191f!important;color:#f3f1eb;border-width:2px!important;border-radius:16px}
+#info#info:has(.steps) .unlocked{background:#17191f!important;color:#f3f1eb;border-width:2px!important;border-radius:16px}
 #info#info #con .steps{--sk:var(--pk);border-top:0;padding-top:0}
 #info#info #con .steps .sh{display:block}
 #info#info #con .steps .sh b{display:block;color:var(--tx);font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.01em;padding-right:88px;min-height:44px;align-content:center}
@@ -2741,11 +2741,15 @@ const SW=[$('less').firstChild,$('plain')],layers=(a,l)=>{if(a===all&&l===late)r
 // whatever was picked is picked again, so that its lines and lists take in the people who have just appeared
 const again=()=>{const g=last;if(!g||!who_())return;const y=$('info').scrollTop,q=lit,h_=$('info').hidden;if(q&&h_)return;clear();if(q)queueMicrotask(snap);last=g;g.matches('.p')?person(g):g.dataset.t?thing(g):label(g);$('info').scrollTop=y},who_=()=>last&&!last.matches('.unk')&&(last.matches('.p')||last.dataset.l||last.dataset.t);
 const small_=()=>{if(all)return;const first=!found;found=true;layers(true,late);again();if(first)setTimeout(tell)};
+// each note about a badge, or about the small print, has its own cross. A box with nothing else in it goes too
+let notes=[];const cross=(n,what)=>{const b=document.createElement('button');b.type='button';b.className='nx';b.setAttribute('aria-label',what);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>';b.onclick=e=>{e.stopPropagation();n.remove();notes=notes.filter(x=>x!==n);if(!$('say').textContent.trim()&&!$('con').childElementCount)leave();else $('close').focus({preventScroll:true})};n.append(b);return n};
+// when the notes are all there is in the box
+const alone=()=>{notes=[];trail('note',()=>{clear();if(!notes.length)return;say('','');$('say').replaceChildren(...notes);noteUp()})};
 // said once, when it turns up: in the sidebar, or at the top of it if a search has just opened somebody there
-const tell=()=>{if(!all||lit&&$('info').hidden)return;const n=`${N1-N0-MAIN.size+0+(late?250:0)} more philosophers and ${svg.querySelectorAll('.ic.k0').length} more pictures. Toggle the Detail switch to hide.`;{if(who<0){say('','');$('say').textContent='';$('con').textContent=''}const p=document.createElement('p');p.className='tell new';p.textContent='You’ve found the small print! '+n;$('say').prepend(p);noteUp()}};
+const tell=()=>{if(!all||lit&&$('info').hidden)return;const n=`${N1-N0-MAIN.size+0+(late?250:0)} more philosophers and ${svg.querySelectorAll('.ic.k0').length} more pictures. Toggle the Detail switch to hide.`;{if(who<0){say('','');$('say').textContent='';$('con').textContent='';alone()}const p=document.createElement('p');p.className='tell new';p.textContent='You’ve found the small print! '+n;cross(p,'Dismiss this note');notes.push(p);$('say').prepend(p);noteUp()}};
 // the note about the small print is always first in the box, with its badge just over it when that has only now been unlocked
 const noteUp=()=>{const s=$('say'),t=s.querySelector('.tell.new');if(!t)return;s.prepend(t);const d=s.querySelector('.unlocked[data-id=detail]');if(d)s.prepend(d);$('info').scrollTop=0};
-const since=on=>{layers(all,on);if(on){clear();const u=svg.querySelector('.unk');u.classList.add('on');last=u;say('Since 1990','More contemporary philosophers. It takes about a generation to see whose work lasts: Frege and Nietzsche were barely read while they were writing. Tap the arrow to roll it back up.')}else if(last&&!seen(last))clear()};
+const since=on=>{layers(all,on);if(on){clear();const u=svg.querySelector('.unk');u.classList.add('on');last=u;say('Since 1990','More contemporary philosophers. It takes about a generation to see whose work lasts: Frege and Nietzsche were barely read while they were writing. Tap the arrow to roll it back up.');trail('u',()=>visit(u))}else if(last&&!seen(last))clear()};
 // the bottom edge unrolls like a blind, and rolls back up
 let rolling=false;const roll=(down,end=()=>{})=>{const G=[svg.querySelector('.unk'),svg.querySelector('rect.nt[fill^=url]')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,E=H1-H0;
  if(down){const b=svg.getBoundingClientRect(),foot=innerHeight-cover_(),d=Math.min(b.bottom+10-foot,b.top+HM*K-70);if(d>0)upDown().scrollBy({top:d,behavior:calm?'auto':'smooth'})}
@@ -2942,8 +2946,10 @@ let last=null,lit=null;const LIT=['on','to','in','hot'],snap=()=>{const A=LIT.ma
   else{person(g);last=g;put();const o=q.last?.matches('.p')&&q.last;if(o){o.classList.remove('on');o.classList.add('to')}g.classList.remove('to','in');g.classList.add('on')}
   $('info').classList.add('ppl');$('info').scrollTop=0;$('info').hidden=false;glide(g)};
 const clear=()=>{if(SUB.on&&!SUB.hold)SUB.shut();lit=null;motion.free();cur=-1;last=null;drop();const had=who>=0;who=-1;if(document.body.classList.contains('side')){sl=$('scroll').scrollLeft;setTimeout(()=>sl=null)}document.body.classList.remove('side');if(hold){({fit,zoom}=hold);hold=null;size()};lk.textContent='';lk.classList.remove('one');$('con').textContent='';$('info').classList.remove('ppl');svg.classList.remove('dim','many');box.querySelectorAll('.to,.hot,.in').forEach(x=>x.classList.remove('to','hot','in'));box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));$('info').hidden=true};
-const pick=(id,t,sep)=>{const S=[...svg.querySelectorAll(`.s[data-i="${id}"]`)].filter(seen);{const d=l=>S.filter(s=>s.classList.contains('lt')===l).map(s=>s.getAttribute('d')).join('');veil(d(false),d(true))}S.forEach(s=>s.classList.add('on'));svg.querySelectorAll(`.p[data-s="${id}"],.name[data-s="${id}"]`).forEach(x=>x.classList.add('in'));inside('.name,.ic,.vc,.an,.trn,.dv:not(.axl):not([data-t=divide])',p=>S.some(s=>s.isPointInFill(p)));const i=D[id].indexOf('. ');say(t||D[id].slice(0,i),D[id].slice(i+2),sep);folk([...svg.querySelectorAll(`.p[data-s="${id}"]`)].map(g=>NM.indexOf(g.dataset.n)),$('con'));if(!SUB.hold)SUB.open(id,!!t)};
-const person=g=>{const[n,d,x,...sep]=P[g.dataset.n];g.classList.add('on');say(n,x,sep,d);const w=IE[g.dataset.n];if(w)$('say').append(sep.length?' and ':'',link('https://iep.utm.edu/'+w+'/','Internet Encyclopedia of Philosophy'));const N=g.dataset.n,f=FF[N],W=WK[N];show(NM.indexOf(N));const top=document.createElement('div');
+const pick=(id,t,sep)=>{pick_(id,t,sep);trail('s:'+id,()=>SUB.on===id?SUB.home():again_(id))};
+const pick_=(id,t,sep)=>{const S=[...svg.querySelectorAll(`.s[data-i="${id}"]`)].filter(seen);{const d=l=>S.filter(s=>s.classList.contains('lt')===l).map(s=>s.getAttribute('d')).join('');veil(d(false),d(true))}S.forEach(s=>s.classList.add('on'));svg.querySelectorAll(`.p[data-s="${id}"],.name[data-s="${id}"]`).forEach(x=>x.classList.add('in'));inside('.name,.ic,.vc,.an,.trn,.dv:not(.axl):not([data-t=divide])',p=>S.some(s=>s.isPointInFill(p)));const i=D[id].indexOf('. ');say(t||D[id].slice(0,i),D[id].slice(i+2),sep);folk([...svg.querySelectorAll(`.p[data-s="${id}"]`)].map(g=>NM.indexOf(g.dataset.n)),$('con'));if(!SUB.hold)SUB.open(id,!!t)};
+const person=g=>{person_(g);trail('p:'+g.dataset.n,()=>visit(g))};
+const person_=g=>{const[n,d,x,...sep]=P[g.dataset.n];g.classList.add('on');say(n,x,sep,d);const w=IE[g.dataset.n];if(w)$('say').append(sep.length?' and ':'',link('https://iep.utm.edu/'+w+'/','Internet Encyclopedia of Philosophy'));const N=g.dataset.n,f=FF[N],W=WK[N];show(NM.indexOf(N));const top=document.createElement('div');
  if(f){const p=document.createElement('p'),b=document.createElement('b');p.className='fact';b.textContent='Fun fact';p.append(b,' '+f);top.append(p)}
  if(VID[N])top.append(films(N,n));
  if(W){const[ws,k,ti,qu,ad]=W,enc=encodeURIComponent(qu),home=sep[0]?['https://plato.stanford.edu/entries/'+sep[0]+'/','Stanford article']:w?['https://iep.utm.edu/'+w+'/','Internet Encyclopedia article']:0;
@@ -2965,7 +2971,8 @@ const HOLE={axial:'M0 0H2840V402H0Z',vienna:'M1527 3006a125 125 0 1 0 250 0a125 
 const inside=(q,hit)=>svg.querySelectorAll(q).forEach(x=>{if(!seen(x)||x.classList.contains('on'))return;const b=(x.matches('.ic')?x.firstElementChild:x).getBBox(),m=x.transform.baseVal.consolidate()?.matrix;let p=svg.createSVGPoint();p.x=b.x+b.width/2;p.y=b.y+b.height/2;if(m)p=p.matrixTransform(m);if(hit(p)){x.classList.add('in');x.classList.remove('to')}});
 const light=(M,age)=>{if(!M)return;const c=age?'in':'to';veil(age?HOLE[age]:'');M.filter(vis).forEach(i=>el(i).classList.add(c));if(!age)return;
  const sh=$('sh-'+age);inside('.p,.name,.ic,.vc,.an,.trn,.dv',p=>age==='axial'?p.y<402:sh?.isPointInFill(p))};
-const label=(g,quiet)=>{const n=g.dataset.l,[id,x,...sep]=L[n];g.classList.add('on');if(id)pick(id,n,sep);else{if(!quiet)say(n,x,sep);light(GR[n]);const k=NM.indexOf('@'+n);if(k>0&&!quiet)show(k);else if(!quiet&&GR[n])folk(GR[n],$('con'))}signs(n,id?'in':'to');if(!id)sign(n);if(VID[n]&&!quiet)$('con').prepend(films(n,n))};
+const label=(g,quiet)=>{label_(g,quiet);if(!quiet)trail('l:'+g.dataset.l,()=>visit(g))};
+const label_=(g,quiet)=>{const n=g.dataset.l,[id,x,...sep]=L[n];g.classList.add('on');if(id)pick(id,n,sep);else{if(!quiet)say(n,x,sep);light(GR[n]);const k=NM.indexOf('@'+n);if(k>0&&!quiet)show(k);else if(!quiet&&GR[n])folk(GR[n],$('con'))}signs(n,id?'in':'to');if(!id)sign(n);if(VID[n]&&!quiet)$('con').prepend(films(n,n))};
 // a question to go with a picture. An answer shows how philosophers answered it, and can be changed
 const PLAY={trolley:['Want more of these? Try ','https://neal.fun/absurd-trolley-problems/','Absurd Trolley Problems',' by Neal Agarwal.'],Hume:['Two farmers need each other’s help to bring in the harvest, says Hume. Neither trusts the other, so both lose their crops. It’s now called a prisoner’s dilemma. Try it yourself in ','https://ncase.me/trust/','The Evolution of Trust',', a game by Nicky Case.'],Condorcet:['He saw that most voters can prefer A to B, B to C, and still C to A, so that nobody clearly wins. See how voting goes wrong in ','https://ncase.me/ballot/','To Build a Better Ballot',', an interactive guide by Nicky Case.'],contract:['A city can end up split by race even if each person is only slightly biased. See how in ','https://ncase.me/polygons/','Parable of the Polygons',' by Vi Hart and Nicky Case.'],clip:['Want to be the machine? Play ','https://www.decisionproblem.com/paperclips/','Universal Paperclips',' by Frank Lantz. It works best on a computer.'],Darwin:['Rich patterns can grow from very simple rules. This isn’t natural selection, but it’s fun to watch. Draw a few cells and set them going in ','https://playgameoflife.com/','the Game of Life',', invented by John Conway. This version is by Edwin Martin.']};
 // videos of the philosophers speaking, and introductions to them by others. Each opens YouTube
@@ -4780,7 +4787,10 @@ const stepsFor = k => { const Q = STEPS[k]; if (!Q) return null;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e }, btn = (c, x, f) => { const b = el('button', c, x); b.type = 'button'; b.onclick = f; return b };
   const root = el('section', 'steps'), T = stepsTold.get(k) || []; stepsTold.set(k, T); const N = Q.steps.length; let scene;
   const room = () => { const p = root.closest('#info'); if (!p || !root.isConnected) return; const up = PH() && !(innerHeight <= 500 && innerWidth > innerHeight); if (up) p.classList.add('full'); const H = up ? innerHeight - 64 : p.clientHeight, pad = up ? 28 : 12; root.style.minHeight = Math.max(0, H - pad) + 'px'; return { p, H, pad, y: e => e.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop } };
-  const go = (n, quiet) => { stepsAt.set(k, n); draw(n); if (!quiet) { const r = room(); if (r) r.p.scrollTop = r.y(root) - r.pad; root.querySelector('.ask')?.focus({ preventScroll: true }) } };
+  const ic = last, first = n => { const j = Q.lock ? [...Array(n).keys()].findIndex(j => T[j] === undefined) : -1; return j < 0 ? n : j };
+  // each question is a step back or forward in the browser too
+  root.mark = () => { const n = stepsAt.get(k); trail('t:' + ic.dataset.t + '#' + n, () => { const r = $('con').querySelector('.steps'); if (r && last === ic && !$('info').hidden) r.go(first(n)); else { stepsAt.set(k, first(n)); visit(ic) } }) };
+  const go = root.go = (n, quiet) => { stepsAt.set(k, n); draw(n); if (!quiet) { root.mark(); const r = room(); if (r) r.p.scrollTop = r.y(root) - r.pad; root.querySelector('.ask')?.focus({ preventScroll: true }) } };
   // when an answered step is too tall for the sheet, fold away the other answers; tapping the chosen one brings them back
   const tidy = () => { const r = room(), box = root.querySelector('.poll2'), after = root.querySelector('.after'); if (!r || !box) return; box.classList.remove('tight'); if (box.classList.contains('told') && r.y(after) + after.offsetHeight - r.y(root) + r.pad > r.H - 8) box.classList.add('tight') };
   // on opening, the sequence starts at the top of the sheet
@@ -4813,11 +4823,12 @@ const told=new Map(),poll=k=>{const c=$('con'),el=(t,k,x)=>{const e=document.cre
   if(EX[SV[s][0]]){ab=document.createElement('details');ab.className='about';ab.append(el('summary','','About this question'),el('p','',EX[SV[s][0]]))}b.append(mine,slot,...(ab?[ab]:[]),src);c.append(b);if(told.has(s))show();else end.hidden??=true});
  const line='See how your answers to philosophical questions compare with philosophers’';if(QUIZ)end.append(line+'.',quizBtn());else end.append(el('b','',line+'.'),' The full quiz is coming soon.');end.hidden=!AK.some(([s])=>told.has(s));if(PLAY[k]&&k!=='trolley')c.append(play(k));if(!end.parentNode)c.append(end)};
 // a picture, a sign, an arrow or an age: its story, and the people or the label it belongs to
-const thing=q=>{const k=q.dataset.t;q.classList.add('on');if(q.matches(MV))motion.keep(q);svg.querySelectorAll(`[data-w="${k}"]`).forEach(x=>x.classList.add('on'));if(q.dataset.m){cur=+q.dataset.m;mark(cur)}if(LB[k]){const g=[...svg.querySelectorAll('.name')].find(g=>g.dataset.l===LB[k]);if(g)label(g,1)}else if(GR['#'+k])light(GR['#'+k],k);else if(RI[k]){veil();RI[k].filter(vis).forEach(i=>el(i).classList.add('to'))}else veil();svg.querySelectorAll('.an.on .a').forEach(a=>{const c=a.cloneNode();c.setAttribute('class','a lit');lk.append(c)});say(...Q[k],SJ[k]);srcs($('con'),k);if(k==='vienna')show(NM.indexOf('@vienna'));else if(GR['#'+k])folk(GR['#'+k],$('con'));else{const M=(RI[k]||[]).filter(i=>vis(i)||SINCE(i));if(M.length)chips(cat($('con'),'','Goes with'),M.map(i=>[full(i),()=>visit(el(i))]));for(const n in GP)if(GP[n]===k){const g=GS.find(g=>g[0]===n),l=[...svg.querySelectorAll('.name')].find(g=>g.dataset.l===n);if(g||l)chips(cat($('con'),'','The group'),[[n,()=>g?gather(g):visit(l)]])}}poll(k)};
+const thing=q=>{thing_(q);const s=$('con').querySelector('.steps');if(s)s.mark();else trail('t:'+q.dataset.t,()=>visit(q))};
+const thing_=q=>{const k=q.dataset.t;q.classList.add('on');if(q.matches(MV))motion.keep(q);svg.querySelectorAll(`[data-w="${k}"]`).forEach(x=>x.classList.add('on'));if(q.dataset.m){cur=+q.dataset.m;mark(cur)}if(LB[k]){const g=[...svg.querySelectorAll('.name')].find(g=>g.dataset.l===LB[k]);if(g)label(g,1)}else if(GR['#'+k])light(GR['#'+k],k);else if(RI[k]){veil();RI[k].filter(vis).forEach(i=>el(i).classList.add('to'))}else veil();svg.querySelectorAll('.an.on .a').forEach(a=>{const c=a.cloneNode();c.setAttribute('class','a lit');lk.append(c)});say(...Q[k],SJ[k]);srcs($('con'),k);if(k==='vienna')show(NM.indexOf('@vienna'));else if(GR['#'+k])folk(GR['#'+k],$('con'));else{const M=(RI[k]||[]).filter(i=>vis(i)||SINCE(i));if(M.length)chips(cat($('con'),'','Goes with'),M.map(i=>[full(i),()=>visit(el(i))]));for(const n in GP)if(GP[n]===k){const g=GS.find(g=>g[0]===n),l=[...svg.querySelectorAll('.name')].find(g=>g.dataset.l===n);if(g||l)chips(cat($('con'),'','The group'),[[n,()=>g?gather(g):visit(l)]])}}poll(k)};
 // the moment before and the one after, since the list in the margin is behind the sidebar
 const turn=i=>{clear();moment(i);if(PH()){glide(pointOf(i));return}const e=svg.querySelector(`[data-m="${i}"]`),z=$('scroll');z.scrollTo({left:C[i][3]*K-(z.clientWidth-over_())*.4+(PH()?34:0),behavior:'smooth'});if(e)upDown().scrollBy({top:e.getBoundingClientRect().top-aim(),behavior:'smooth'})};
 const mark=i=>box.querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('on',+e.dataset.m===i));
-let cur=-1;const moment=i=>{cur=i;mark(i);say(C[i][1],C[i][2],MS[i],0,C[i][0]);for(const[j,t]of[[i-1,'Before this'],[i+1,'After this']])if(C[j])chips(cat($('con'),'',t),[[C[j][1],()=>turn(j)]])};
+let cur=-1;const moment=i=>{moment_(i);trail('m:'+i,()=>turn(i))};const moment_=i=>{cur=i;mark(i);say(C[i][1],C[i][2],MS[i],0,C[i][0]);for(const[j,t]of[[i-1,'Before this'],[i+1,'After this']])if(C[j])chips(cat($('con'),'',t),[[C[j][1],()=>turn(j)]])};
 // a tap that just misses a name still counts as the name
 const FS=new Map(),sizeOf=g=>{let f=FS.get(g);if(!f)FS.set(g,f=parseFloat(getComputedStyle(g.querySelector('text')).fontSize));return f},tiny=g=>PH()&&sizeOf(g)*K<3;
 const near=(e,m0=8)=>{if(!e.clientX)return;let b,best=1e9;for(const g of G){if(tiny(g))continue;const m=Math.min(best,PH()&&K<NEAR&&sizeOf(g)>20?REACH:m0);const r=g.getBoundingClientRect();if(!r.width)continue;const x=Math.max(r.left-e.clientX,e.clientX-r.right,0),y=Math.max(r.top-e.clientY,e.clientY-r.bottom,0),d=Math.hypot(x,y);if(d<m){best=d;b=g}}return b};
@@ -4924,7 +4935,7 @@ const BD=(()=>{const NOTE={"buddhism|china":["Buddhism and China","Buddhism came
   svg.addEventListener('mousemove',e=>{if(!hv||q)return;q=requestAnimationFrame(()=>{q=null;const t=e.target;if(!t.closest||!t.closest('.s')||t.closest('.p,.name,[data-t],[data-m]')){off();return}const f=find(e);if(!f){off();return}
    if(mem&&mem.el===f.el&&f.y>=mem.y0&&f.y<=mem.y1)return;const d=run(f.y,f.a,f.b,f.lt);const Y=[...d.matchAll(/ (-?[\d.]+)/g)].map(m=>+m[1]);mem={el:f.el,y0:Math.min(...Y),y1:Math.max(...Y)};hv.setAttribute('d',d)})});
   svg.addEventListener('mouseleave',off);svg.addEventListener('click',off)}
- return{hit,open}})();
+ return{hit,open:el=>{open(el);trail('b:'+el.dataset.b,()=>{clear();last=el;BD.open(el)})}}})();
 
 const tap=e=>{const sd=e.target.closest('[data-side]');if(sd&&motion.side(TR,sd.dataset.side))return;const go=e.target.closest(MV);if(go&&go===last&&seen(go)&&(go===TR||motion.picks(go))){motion.tap(go,e);return}if(go)motion.tap(go,e);if(go?.dataset.t==='nut')feast(go);if(go?.dataset.t==='teleport')poked=performance.now();let t=e.target;if(e.detail&&t.closest('.p')&&tiny(t.closest('.p')))t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>svg.contains(x)&&!x.closest('.p'))||svg;const ln=t.closest('#lk g');if(ln&&!near(e,3)){open(ln.dataset.j,1);return}let g=t.closest('.p');if(t.closest('.unk')||!g&&!late&&e.clientX&&!t.closest('[data-t],[data-w],.name,[data-m],a')&&spot(e.clientX,e.clientY)[1]>=HM){if(rolling)return;if(late)leave(()=>{$('info').hidden=true;roll(false,()=>{since(false);clear()})});else{since(true);roll(true)}return}const q=t.closest('[data-w]')?svg.querySelector(`.ic[data-t="${t.closest('[data-w]').dataset.w}"]`):t.closest('[data-t]'),l=t.closest('.name'),m=t.closest('[data-m]'),p=t.closest('.s');let bh=t.closest('.bdh')||(!g&&!q&&!l&&!m&&(p||t===svg)?BD.hit(e):null);if(bh&&!t.closest('.bdh')&&(g=near(e,0)))bh=null;if(!g&&!q&&!l&&!bh)g=near(e);
  // a second click on the thing that was picked closes it; anything else, even its own label or picture, switches to that
@@ -4997,10 +5008,32 @@ let leave=f=>(f||shut)();{const calm=matchMedia('(prefers-reduced-motion:reduce)
 addEventListener('keydown',e=>e.key==='Escape'&&leave());
 const G=[...svg.querySelectorAll('.p')],plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’ʿʾ]/g,'').toLowerCase(),tip=$('hint').textContent;
 const sign=n=>{const q=GP[n]&&svg.querySelector(`[data-t="${GP[n]}"]`);if(q&&seen(q))q.classList.add('to')};
+// Back and forward. Everything that fills the box is a step in the browser's history, and so is each question of a sequence: Back retraces them,
+// Back from the first one closes the box, and only then does it leave the page. Closing the box by hand drops the whole trail.
+// Each view calls trail(name, how to open it again) once it's drawn. The same name twice is one step
+const trail=(()=>{const I=$('info'),log=new Map(),BASE={key:null,d:0},run=Date.now().toString(36);let n=0,cur=BASE,want=null,moving=0,dead=false,due=false;
+ const jump=d=>{moving=setTimeout(land,800,null);history.go(-d)},land=s=>{clearTimeout(moving);moving=0;cur=s&&log.get(s.trail)||BASE;settle()};
+ // where things stand now: a view in the box, an opened stream with the box put away, or nothing
+ const now=()=>{if(!I.hidden)return want;want=null;const k=SUB.on;return k?{key:'z:'+k,redo:()=>{if(SUB.on!==k)again_(k);I.hidden=true}}:null};
+ const settle=()=>{due=false;if(dead||moving)return;const w=now();if(!w){if(I.hidden&&cur.d){const d=cur.d;cur=BASE;jump(d)}return}
+  if(w.key===cur.key){cur.redo=w.redo;return}if(I.hidden&&cur.d){const d=cur.d;cur=BASE;jump(d);return}
+  const e={...w,d:cur.d+1,top:0},id=run+n++;try{history.scrollRestoration='manual';history.pushState({trail:id,d:e.d},'')}catch{dead=true;return}log.set(id,e);cur=e};
+ const soon=()=>{if(!due){due=true;queueMicrotask(settle)}};
+ addEventListener('popstate',e=>{if(dead)return;if(moving){land(e.state);return}const t=e.state&&log.get(e.state.trail);
+  if(!t){cur=BASE;if(!I.hidden)leave(SUB.on?undefined:away);else if(SUB.on)clear();return}
+  cur=t;const top=t.top;t.redo();if(want&&!I.hidden)cur.key=want.key;if(top&&!t.key.includes('#')){if(PH()&&!sideways())I.classList.add('full');I.scrollTop=top}settle()});
+ I.addEventListener('scroll',()=>{if(!I.hidden&&cur.d)cur.top=I.scrollTop},{passive:true});
+ new MutationObserver(soon).observe(I,{attributeFilter:['hidden']});new MutationObserver(soon).observe(svg,{attributeFilter:['class']});
+ // after a reload the box is shut, so its old steps are skipped
+ if(history.state?.d)jump(history.state.d);
+ return(key,redo)=>{want={key,redo};soon()}})();
+// a stream, opened again
+const again_=id=>{const s=[...svg.querySelectorAll(`.s[data-i="${id}"]`)].find(seen);clear();if(s){last=s;pick(id)}};
 // a country, an institution or a movement: its people light up, and the map moves to the middle of them
 // the groups that have a picture of their own
 const GP={'Plato’s Academy':'academy',Pythagoreanism:'bean','Nālandā':'nalanda',Baghdad:'wisdom','White Deer Grotto Academy':'deer',Kabbalah:'sefirot','Querelle des femmes':'ladies','School of Salamanca':'frog','The Encyclopédie':'volumes','Jena Romanticism':'flower',Abolitionism:'northstar','École normale supérieure':'goldfish','Republic of Letters':'letter','Young Hegelians':'wine',Transcendentalism:'walden',Stoicism:'stoa','Kyoto School':'canal'};
-const gather=([n,k,t,I,sep])=>{const fr=k==='F'||k==='R';if(!all&&I.some(DET))small_();if(!fr&&I.filter(vis).length<2&&I.some(i=>!vis(i)))need(...I);clear();const M=I.filter(vis),one=M.length===1,In=/^(Netherlands|United|Czech|Democratic)/.test(n)?'the '+n:n;
+const gather=q=>{gather_(q);trail('g:'+q[0],()=>gather(q))};
+const gather_=([n,k,t,I,sep])=>{const fr=k==='F'||k==='R';if(!all&&I.some(DET))small_();if(!fr&&I.filter(vis).length<2&&I.some(i=>!vis(i)))need(...I);clear();const M=I.filter(vis),one=M.length===1,In=/^(Netherlands|United|Czech|Democratic)/.test(n)?'the '+n:n;
  say(n,k==='C'?`${one?'The one person on this map who was':'Everyone on this map who was'} born in ${In} or did much of ${one?'the':'their'} work there. Borders have moved since, so it’s a rough guide.`:t+(k==='I'?' Lit up: people on this map who studied or taught there.':''),sep||0);
  who=NM.length;document.body.classList.add('side');if(PH())size();$('info').classList.add('ppl');$('info').scrollTop=0;light(M);sign(n);if(fr)svg.classList.add('many');if(fr)kin_(k,n,I);folk(M,$('con'));lift();snap()};
 // a date on the scale: everyone on the map alive in that year is lit, with a note on what was going on then.
@@ -5078,7 +5111,8 @@ const SCENE={
 "2010":"After the 2008 financial crash, philosophers are asking about inequality and fairness again. Parfit is about to publish On What Matters, and effective altruism, shaped by Singer and MacAskill, is becoming a movement. Fricker’s idea of epistemic injustice, that people can be wronged as knowers, is spreading fast.\n\nBostrom is warning about the risks of superintelligent machines. In continental philosophy, Meillassoux and Harman are trying to think about a world without us, and Han writes about burnout and the tiredness of modern life.",
 "2020":"A pandemic has shut down much of the world, and philosophers are arguing about lockdowns, risk and what we owe each other. Within two years, AI systems that write and talk will turn old questions about minds, understanding and machines into urgent practical ones.\n\nHabermas, now ninety, has just published a huge history of philosophy. Manne and Srinivasan are writing feminist philosophy for a wide audience, and debates about race, climate and the long-term future fill the journals."};
 const lived=(()=>{const m=new Map();return i=>{if(!m.has(i)){const p=P[NM[i]],g=p&&el(i);m.set(i,g?.matches?.('.p')?life(p[1]):null)}return m.get(i)}})();
-const when=t=>{const y=t||1,A=[],R=[];NM.forEach((_,i)=>{const L=lived(i);if(L&&L[0]<=y&&y<=L[1])(L[2]?R:A).push(i)});const I=[...A,...R];
+const when=t=>{when_(t);trail('w:'+t,()=>when(t))};
+const when_=t=>{const y=t||1,A=[],R=[];NM.forEach((_,i)=>{const L=lived(i);if(L&&L[0]<=y&&y<=L[1])(L[2]?R:A).push(i)});const I=[...A,...R];
  if(!all&&I.some(DET))small_();clear();AGE.on=t;const M=A.filter(vis),N=R.filter(vis),hid=I.filter(i=>!vis(i)),[p1,...more]=(SCENE[y]||'').split('\n\n'),by=(a,b)=>lived(a)[0]-lived(b)[0]||full(a).localeCompare(full(b));
  say('Alive in '+AGE.yr(t),p1||'',0);who=NM.length;document.body.classList.add('side');if(PH())size();$('info').classList.add('ppl');$('info').scrollTop=0;light([...M,...N]);
  const c=$('con');for(const x of more){const p=document.createElement('p');p.className='cat txt';p.textContent=x;c.append(p)}
@@ -5111,7 +5145,8 @@ const things=k=>{if(k==='S')return az([...new Map([...svg.querySelectorAll('.nam
  const L=GS.filter(g=>g[1]===k).map(g=>[g[0],()=>gather(g),g[3].filter(i=>!SINCE(i)||late).length]);return'FR'.includes(k)?L:az(L)};
 // a button to the category, at the top of a sheet that was opened from it
 const backTo=k=>{const c=$('con'),p=cat(c,'',''),[,n]=CATS.find(x=>x[0]===k);chips(p,[['All '+n.toLowerCase(),()=>browse(k)]]);c.prepend(p)};
-const browse=k=>{clear();const K=CATS.find(x=>x[0]===k);say(K?K[1]:'Browse by category',K?K[2]:'Pick a category to see everything in it.',0);who=NM.length;document.body.classList.add('side');if(PH())size();$('info').classList.add('ppl');$('info').scrollTop=0;
+const browse=k=>{browse_(k);trail('c:'+k,()=>browse(k))};
+const browse_=k=>{clear();const K=CATS.find(x=>x[0]===k);say(K?K[1]:'Browse by category',K?K[2]:'Pick a category to see everything in it.',0);who=NM.length;document.body.classList.add('side');if(PH())size();$('info').classList.add('ppl');$('info').scrollTop=0;
  const L=K?things(k):CATS.map(([c,n])=>[n,()=>browse(c),things(c).length]),u=document.createElement('ul'),long=L.length>30&&k!=='W';u.className=long?'fl wrap':'fl';
  for(const[t,go,n]of L){const li=document.createElement('li'),b=document.createElement('button');b.textContent=t;if(n!=null&&!long){const c=document.createElement('span');c.textContent=n;b.append(c)}b.onclick=()=>{go();if(K&&!'FR'.includes(k))backTo(k)};li.append(b);u.append(li)}
  if(K&&k!=='W'&&long){const p=document.createElement('p');p.className='cat';p.textContent=L.length+' in all, A to Z.';$('con').append(p)}
@@ -5214,7 +5249,9 @@ const held=(f,me)=>{SUB.hold=true;try{clear();pins(true);usher(me);f()}finally{S
 const back_=c=>chips(cat(c,'','Part of'),[[S.label,()=>home()]]);
 const list=()=>{const c=$('con'),p=cat(c,'txt','Schools');c.prepend(p);chips(p,bands.filter(b=>b.sch).sort((a,b)=>a.i0-b.i0).map(b=>[b.name,()=>band(b.k)]))};
 const home=()=>{held(()=>{const g=[...svg.querySelectorAll('.name')].find(g=>L[g.dataset.l][0]===id);last=g;label(g);list()});look('');if(!all)svg.classList.remove('x')};
-const band=i=>{const b=bands[i],g=GS.find(g=>g[0]===b.sch),l=L[b.sch];held(()=>{last=b.lab;if(TXT[b.name])say(b.name,TXT[b.name]);else if(l)say(b.sch,l[1],l.slice(2));else say(b.sch,g[2]);const M=b.sch&&(l?GR[b.sch]:g&&!TXT[b.name]&&g[3])||b.M.map(n=>NM.indexOf(n)),c=$('con');back_(c);folk(M,c);c.querySelector('details').open=true;veil()});look('band',i);glide(b.lab)};
+const band=i=>{const k=id;band_(i);trail('k:'+k+':'+i,()=>{if(SUB.on!==k)again_(k);if(SUB.on===k)band(i)})};
+const band_=i=>{const b=bands[i],g=GS.find(g=>g[0]===b.sch),l=L[b.sch];held(()=>{last=b.lab;if(TXT[b.name])say(b.name,TXT[b.name]);else if(l)say(b.sch,l[1],l.slice(2));else say(b.sch,g[2]);const M=b.sch&&(l?GR[b.sch]:g&&!TXT[b.name]&&g[3])||b.M.map(n=>NM.indexOf(n)),c=$('con');back_(c);folk(M,c);c.querySelector('details').open=true;veil()});look('band',i);glide(b.lab)};
+SUB.home=home;
 const who_1=n=>{const p=people.get(n);if(DET(p.i)&&!all){layers(true,late);SUB.det=true}pins(true);held(()=>{last=el(p.i);person(last);el(p.i).classList.add('on')},p.i);look('who');sync();$('info').scrollTop=0;if(PH()){glide(p.g);return}
  // room for whoever is standing outside, too
  const sc=$('scroll'),vw=sc.clientWidth,z_=bands.length-1;let lo=p.x-p.w/2,hi=p.x+p.w/2;for(let i=0;i<S.nl.length;i++)if(S.RE[z_][i]-S.LE[0][i]>2){const y=i*S.st;if(Math.abs(y-p.y)*K<innerHeight*.55){lo=Math.min(lo,S.LE[0][i]);hi=Math.max(hi,S.RE[z_][i])}}for(const g of guests){const b=BX.get(g.o);lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width)}
@@ -5268,7 +5305,8 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.t
 const picture=k=>{const s=document.createElementNS(NS,'svg');s.setAttribute('aria-hidden','true');const g=svg.querySelector(`.ic[data-t="${k}"]`);if(!g)return s;s.setAttribute('viewBox',['x','y','width','height'].map(a=>g.firstElementChild.getAttribute(a)).join(' '));const c=g.cloneNode(true);if(k==='mary')c.querySelectorAll('path[fill="#fff"]').forEach(p=>p.setAttribute('data-mary',''));for(const a of['class','data-t','data-s','data-m','data-was','tabindex','role','aria-label'])c.removeAttribute(a);s.append(c);return s};
 const badge=(got,name,icon,go)=>{const url=typeof go==='string',b=el(url?'a':go?'button':'div','badge '+(got?'got':'dark')),d=el('span','disc');if(typeof icon==='string')d.innerHTML=icon;else d.append(icon);b.append(d,el('span','',name));if(url){b.href=go;b.target='_blank';b.rel='noopener'}else if(go){b.type='button';b.onclick=go}else b.setAttribute('role','img');b.setAttribute('aria-label',name+(got?', earned':', not earned yet'));return b};
 const part=(c,title,n,of,list,note)=>{const h=el('p','bh',title);h.append(el('small','',n+' of '+of));c.append(h);if(note)c.append(el('p','bn',note));const g=el('div',title==='Mystery'?'badges mystery':'badges');g.append(...list);c.append(g)};
-const open=()=>{const have=read(),has=id=>have.includes(id);
+const open=()=>{open_();trail('a',open)};
+const open_=()=>{const have=read(),has=id=>have.includes(id);
  clear();say('','');$('say').textContent='';const c=$('con');c.textContent='';$('info').hidden=false;$('info').scrollTop=0;
  part(c,'Thought experiments',TE.filter(x=>has(x[0])).length,TE.length,TE.map(([k,name])=>badge(has(k),name,picture(k),()=>visit(svg.querySelector(`.ic[data-t="${k}"]`)))));
  part(c,'Quiz',QZ.filter(x=>has(x[0])).length,QZ.length,QZ.map(([k,name,icon])=>badge(has(k),name,icon,QUIZ&&QUIZ+(k==='quiz20'?'#who':'#pp'))));
@@ -5276,8 +5314,8 @@ const open=()=>{const have=read(),has=id=>have.includes(id);
  part(c,'Mystery',MY.filter(x=>has(x[0])).length,MY.length,MY.map(([k,name,how,icon])=>{if(has(k)){const b=badge(true,name,icon);b.title=how;b.append(el('small','',how));return b}const b=el('div','badge secret');b.setAttribute('role','img');b.setAttribute('aria-label','Mystery badge, not found yet');b.append(el('span','disc','?'));return b}))};
 $('ach').onclick=()=>{quiz();open()};quiz();
 // said once, where it happened: under the last answer, or at the top of the sidebar once that has been filled
-const note=id=>{const q=QZ.find(x=>x[0]===id),m=MY.find(x=>x[0]===id),t=TE.find(x=>x[0]===id),x=q||m||t;if(!x)return null;const n=el('button','unlocked'),d=el('span','disc'),w=el('span');n.type='button';n.dataset.id=id;n.setAttribute('role','status');if(t)d.append(picture(t[0]));else d.innerHTML=q?q[2]:m[3];w.append(el('small','','Badge unlocked'),el('b','',x[1]));n.append(d,w);n.onclick=open;return n};
-let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(note).filter(Boolean);due=[];if(!list.length)return;if(I.hidden){say('','');$('say').textContent='';c.textContent='';I.hidden=false}$('say').prepend(...list);noteUp();I.scrollTop=0};
+const note=id=>{const q=QZ.find(x=>x[0]===id),m=MY.find(x=>x[0]===id),t=TE.find(x=>x[0]===id),x=q||m||t;if(!x)return null;const n=el('div','unlocked'),b=el('button','ub'),d=el('span','disc'),w=el('span');b.type='button';n.dataset.id=id;n.setAttribute('role','status');if(t)d.append(picture(t[0]));else d.innerHTML=q?q[2]:m[3];w.append(el('small','','Badge unlocked'),el('b','',x[1]));b.append(d,w);b.onclick=open;n.append(b);return cross(n,'Dismiss this badge')};
+let due=[],wait=0;const tellDue=()=>{const I=$('info'),c=$('con'),list=due.map(note).filter(Boolean);due=[];if(!list.length)return;if(I.hidden){say('','');$('say').textContent='';c.textContent='';I.hidden=false;alone()}notes.push(...list);$('say').prepend(...list);noteUp();I.scrollTop=0};
 // one of the moments beside the map, opened
 document.addEventListener('click',e=>{if(e.target.closest?.('#notes li button'))document.dispatchEvent(new CustomEvent('ach',{detail:'moment'}))},true);
 document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='object'?e.detail:{};if(!add(id))return;if(box){const n=note(id);if(n){box.prepend(n);requestAnimationFrame(()=>n.scrollIntoView({block:'nearest'}))}}else{due.push(id);clearTimeout(wait);wait=setTimeout(tellDue,120)}
@@ -5328,12 +5366,19 @@ P(want());addEventListener('hashchange',()=>P(want()));addEventListener('beforep
 #con .badges+.bh,#con .bh:first-child{margin-top:18px}#con .bh:first-child{margin-top:12px}
 #con .bh+.badges{clear:both}
 #info #con .badge small{font-size:11.5px;line-height:1.3;opacity:.7;margin:0}
-#info button.unlocked{display:flex!important;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:12px;width:100%;margin:10px 0!important;padding:8px 10px!important;border:1px solid #ffd36b!important;border-radius:10px;background:#ffd36b14!important;opacity:1!important;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#info .unlocked{display:flex;align-items:center;box-sizing:border-box;width:100%;margin:10px 0;border:1px solid #ffd36b;border-radius:10px;background:#ffd36b14}
+#info#info .unlocked .ub{display:flex;flex:1;min-width:0;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;margin:0;padding:8px 0 8px 10px;border:0;background:none;box-shadow:none;opacity:1;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+/* each note's own cross, and room between the notes and the button that closes the whole box */
+#info#info .nx{display:grid;flex:none;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:0 4px 0 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:inherit;opacity:.8;cursor:pointer}
+#info#info .nx:hover{opacity:1;background:#ffffff1f}
+.nx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#info #say .tell.new{display:flow-root;position:relative;padding-right:50px}#info#info .tell .nx{position:absolute;right:2px;top:2px;margin:0}
+#info#info:has(#say>:is(.unlocked,.tell.new):first-child) #close{margin-bottom:18px}
 #info .unlocked .disc{flex:none;width:64px;height:64px;background:#ffd36b1f;border-color:#ffd36b;animation:won 1.6s ease-in-out infinite}
 #info .unlocked .disc svg{width:46px;height:42px}
 #info .unlocked small{display:block;margin:0;font-size:13px;color:#ffd36b;font-weight:700}
 #info .unlocked b{display:block;font-size:16px}
-#info .unlocked>span:last-child{font-weight:400;line-height:1.3}
+#info .ub>span:last-child{font-weight:400;line-height:1.3}
 @keyframes won{0%,100%{box-shadow:0 0 6px #ffd36b55}50%{box-shadow:0 0 20px 4px #ffd36bcc}}
 @media(prefers-reduced-motion:reduce){#info .unlocked .disc{animation:none;box-shadow:0 0 14px #ffd36b99}}
 html.poster #ach{display:none}

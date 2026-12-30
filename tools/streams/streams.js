@@ -63,7 +63,9 @@ const held=(f,me)=>{SUB.hold=true;try{clear();pins(true);usher(me);f()}finally{S
 const back_=c=>chips(cat(c,'','Part of'),[[S.label,()=>home()]]);
 const list=()=>{const c=$('con'),p=cat(c,'txt','Schools');c.prepend(p);chips(p,bands.filter(b=>b.sch).sort((a,b)=>a.i0-b.i0).map(b=>[b.name,()=>band(b.k)]))};
 const home=()=>{held(()=>{const g=[...svg.querySelectorAll('.name')].find(g=>L[g.dataset.l][0]===id);last=g;label(g);list()});look('');if(!all)svg.classList.remove('x')};
-const band=i=>{const b=bands[i],g=GS.find(g=>g[0]===b.sch),l=L[b.sch];held(()=>{last=b.lab;if(TXT[b.name])say(b.name,TXT[b.name]);else if(l)say(b.sch,l[1],l.slice(2));else say(b.sch,g[2]);const M=b.sch&&(l?GR[b.sch]:g&&!TXT[b.name]&&g[3])||b.M.map(n=>NM.indexOf(n)),c=$('con');back_(c);folk(M,c);c.querySelector('details').open=true;veil()});look('band',i);glide(b.lab)};
+const band=i=>{const k=id;band_(i);trail('k:'+k+':'+i,()=>{if(SUB.on!==k)again_(k);if(SUB.on===k)band(i)})};
+const band_=i=>{const b=bands[i],g=GS.find(g=>g[0]===b.sch),l=L[b.sch];held(()=>{last=b.lab;if(TXT[b.name])say(b.name,TXT[b.name]);else if(l)say(b.sch,l[1],l.slice(2));else say(b.sch,g[2]);const M=b.sch&&(l?GR[b.sch]:g&&!TXT[b.name]&&g[3])||b.M.map(n=>NM.indexOf(n)),c=$('con');back_(c);folk(M,c);c.querySelector('details').open=true;veil()});look('band',i);glide(b.lab)};
+SUB.home=home;
 const who_1=n=>{const p=people.get(n);if(DET(p.i)&&!all){layers(true,late);SUB.det=true}pins(true);held(()=>{last=el(p.i);person(last);el(p.i).classList.add('on')},p.i);look('who');sync();$('info').scrollTop=0;if(PH()){glide(p.g);return}
  // room for whoever is standing outside, too
  const sc=$('scroll'),vw=sc.clientWidth,z_=bands.length-1;let lo=p.x-p.w/2,hi=p.x+p.w/2;for(let i=0;i<S.nl.length;i++)if(S.RE[z_][i]-S.LE[0][i]>2){const y=i*S.st;if(Math.abs(y-p.y)*K<innerHeight*.55){lo=Math.min(lo,S.LE[0][i]);hi=Math.max(hi,S.RE[z_][i])}}for(const g of guests){const b=BX.get(g.o);lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width)}
