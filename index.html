@@ -2589,7 +2589,7 @@ const ORD=C.map((c,i)=>i).sort((a,b)=>C[a][4]-C[b][4]);
 const sideways=()=>PH()&&innerHeight<=500&&innerWidth>innerHeight,cover_=()=>!PH()||$('info').hidden||sideways()?0:$('info').classList.contains('full')?Math.min(innerHeight,$('info').offsetHeight):Math.round(innerHeight/2),coverR_=()=>sideways()&&!$('info').hidden?$('info').offsetWidth+8:0,upDown=()=>PH()?window:box,mapW=()=>$('scroll').clientWidth-(PH()?34:0),top_=()=>Math.max(PH()?52:0,box.getBoundingClientRect().top),mid_=()=>(top_()+innerHeight)/2,over_=()=>PH()&&!box.classList.contains('bare')?Math.max(0,$('scroll').getBoundingClientRect().right-$('gut').getBoundingClientRect().left):0,aim=()=>!PH()?mid_():(52+innerHeight-(sideways()?0:innerHeight/2))/2;
 const FADE=24,lineEnds=w=>['ln','lo'].map(k=>`<linearGradient id="${k}${w}" class="${k}" gradientUnits="userSpaceOnUse" x1="${-FADE}" x2="${w}" y1="0" y2="0"><stop/><stop offset="${FADE/(FADE+w)}"/><stop offset="1"/></linearGradient>`).join('');let cutAt='',GM=null;
 const mapR=()=>svg.getBoundingClientRect().right,scale_=()=>svg.getBoundingClientRect().width/W;
-const cut=()=>{if(low)return;const k_=scale_(),bare=box.classList.contains('bare'),full=bare||!PH()&&document.body.classList.contains('side'),open=PH()&&!bare,sr=$('scroll').getBoundingClientRect(),L=svg.getBoundingClientRect().left,edge=open?Math.min(sr.right,$('gut').getBoundingClientRect().left,mapR()):Math.min(sr.left+$('scroll').clientWidth,mapR()),from=$(bare?'dots':'gut').getBoundingClientRect().left,gap=PH()?Math.max(0,from-edge):0,k=edge+' '+L+' '+k_+bare+full+gap;if(k===cutAt)return;cutAt=k;
+const cut=()=>{if(low||box.classList.contains('sliding'))return;const k_=scale_(),bare=box.classList.contains('bare'),full=bare||!PH()&&document.body.classList.contains('side'),open=PH()&&!bare,sr=$('scroll').getBoundingClientRect(),L=svg.getBoundingClientRect().left,edge=open?Math.min(sr.right,$('gut').getBoundingClientRect().left,mapR()):Math.min(sr.left+$('scroll').clientWidth,mapR()),from=$(bare?'dots':'gut').getBoundingClientRect().left,gap=PH()?Math.max(0,from-edge):0,k=edge+' '+L+' '+k_+bare+full+gap;if(k===cutAt)return;cutAt=k;
  // with no notes beside the map (moments put away, or the sidebar over them) the lines run to the edge of the map and stop there
  for(const g of['lm','lr']){const x=full?W:(edge-FADE-L)/k_;$(g).setAttribute('x1',x.toFixed(2));$(g).setAttribute('x2',(x+.02).toFixed(2))}
  if(bare)return;
@@ -2699,12 +2699,13 @@ const detail=()=>{if(!all){small_();return}const g=last,k=who_()&&!low&&!was;if(
 const need=(...I)=>{if(I.some(DET)&&!all)small_();if(I.some(SINCE)&&!late){layers(all,true)}};
 for(const b of SW)b.onclick=()=>{used('detail');detail()};
 for(const[k,v]of[['mom','aria-pressed'],['rm','aria-expanded']])$(k).setAttribute(v,moments);if(!moments)$('rm').setAttribute('aria-label','Show the moments');$('rm').onclick=$('mom').onclick=()=>{if(hold){({fit,zoom}=hold);hold=null}moments=!moments;$('mom').setAttribute('aria-pressed',moments);$('rm').setAttribute('aria-expanded',moments);$('rm').setAttribute('aria-label',moments?'Hide the moments':'Show the moments');box.classList.toggle('still',!moments);if(!moments&&cur>=0&&!PH())clear();size()};
-{let p=null,coast=0;const slip=x=>{const z=$('scroll'),m=z.scrollWidth-z.clientWidth;p.s=Math.max(0,Math.min(m,x));z.scrollLeft=p.s;gone();return x>0&&x<m};
- box.addEventListener('touchstart',e=>{const ran=!!coast;cancelAnimationFrame(coast);coast=0;p=null;if(!PH()||e.touches.length>1||!e.target.closest?.('#scroll,#gut,#notes,#dots,#rail,#qm'))return;const t=e.touches[0];p={x:t.clientX,y:t.clientY,s:$('scroll').scrollLeft,v:0,px:t.clientX,at:e.timeStamp,ran}},{passive:true});
- box.addEventListener('touchmove',e=>{if(!p)return;if(e.touches.length>1){p=null;return}const t=e.touches[0],dx=t.clientX-p.x,dy=t.clientY-p.y;if(!p.go){if(Math.hypot(dx,dy)<4)return;if(!e.cancelable||Math.abs(dx)<Math.abs(dy)){p=null;return}p.go=true;p.x=t.clientX;p.s0=p.s}
+// a sideways drag with the moments out: the connecting lines step aside until it stops, since redrawing them every frame repaints the whole map
+{let p=null,coast=0;const rest=()=>{if(box.classList.contains('sliding')){box.classList.remove('sliding');gone()}},slip=x=>{const z=$('scroll'),m=z.scrollWidth-z.clientWidth;p.s=Math.max(0,Math.min(m,x));z.scrollLeft=p.s;gone();return x>0&&x<m};
+ box.addEventListener('touchstart',e=>{const ran=!!coast;cancelAnimationFrame(coast);coast=0;rest();p=null;if(!PH()||e.touches.length>1||!e.target.closest?.('#scroll,#gut,#notes,#dots,#rail,#qm'))return;const t=e.touches[0];p={x:t.clientX,y:t.clientY,s:$('scroll').scrollLeft,v:0,px:t.clientX,at:e.timeStamp,ran}},{passive:true});
+ box.addEventListener('touchmove',e=>{if(!p)return;if(e.touches.length>1){p=null;rest();return}const t=e.touches[0],dx=t.clientX-p.x,dy=t.clientY-p.y;if(!p.go){if(Math.hypot(dx,dy)<4)return;if(!e.cancelable||Math.abs(dx)<Math.abs(dy)){p=null;return}p.go=true;p.x=t.clientX;p.s0=p.s;if(!box.classList.contains('bare'))box.classList.add('sliding')}
   e.preventDefault();const dt=e.timeStamp-p.at;if(dt>0){p.v=p.v*.3+(t.clientX-p.px)/dt*.7;p.px=t.clientX;p.at=e.timeStamp}slip(p.s0-(t.clientX-p.x))},{passive:false});
- box.addEventListener('touchend',e=>{if(!p)return;if(p.ran&&!p.go&&e.cancelable)e.preventDefault();if(!p.go||e.timeStamp-p.at>90||Math.abs(p.v)<.05){p=null;return}let v=p.v,t0=0;const step=t=>{const d=t0?Math.min(40,t-t0):16;t0=t;const on=slip(p.s-v*d);v*=Math.exp(-d/325);if(on&&Math.abs(v)>.02)coast=requestAnimationFrame(step);else{coast=0;p=null}};coast=requestAnimationFrame(step)});
- box.addEventListener('touchcancel',()=>{p=null})}
+ box.addEventListener('touchend',e=>{if(!p)return;if(p.ran&&!p.go&&e.cancelable)e.preventDefault();if(!p.go||e.timeStamp-p.at>90||Math.abs(p.v)<.05){p=null;rest();return}let v=p.v,t0=0;const step=t=>{const d=t0?Math.min(40,t-t0):16;t0=t;const on=slip(p.s-v*d);v*=Math.exp(-d/325);if(on&&Math.abs(v)>.02)coast=requestAnimationFrame(step);else{coast=0;p=null;rest()}};coast=requestAnimationFrame(step)});
+ box.addEventListener('touchcancel',()=>{p=null;rest()})}
 // on a phone the panel slides, and takes the ends of the lines with it
 {const flip=$('rm').onclick,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;let on=0;
  // put(0) is all the way out, put(1) is all the way away
@@ -4916,5 +4917,7 @@ html:not(.poster) .map footer>*{grid-column:2;min-width:0}html:not(.poster) .map
 }}}
 
 #con .folk{margin:10px 0 2px}#con .folk summary{cursor:pointer;font-weight:800;padding:8px 0}#con .folk ol{list-style:none;margin:0;padding:0}#con .folk li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:12px;align-items:baseline;min-height:30px}#con .folk .y{text-align:right;opacity:.7;font-size:14px;font-variant-numeric:tabular-nums}#info #con .folk .go{justify-self:start;text-align:left}
+
+.map.sliding #map .ld,.map.sliding #gut path:not(.lh){opacity:0}
 </style>
 </body></html>
