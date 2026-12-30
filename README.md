@@ -1,26 +1,35 @@
 # The Philosomap
 
-A tall, interactive timeline map of world philosophy, from about 600 BCE to today. Eighteen traditions run down the page as coloured streams, with 500 philosophers at their dates, about 1,800 connections between them, famous thought experiments, and turning points. Tap a philosopher, tradition or picture to read about it.
+A tall, interactive timeline map of world philosophy, from about 600 BCE to today. Eighteen traditions run down the page as coloured streams, with 1,500 names at their dates: 500 on the main map, 500 more in small print, and 500 since 1990. There are also about 3,600 connections, each with a sentence, 211 pictures of thought experiments and famous ideas, and 42 turning points. Tap a philosopher, tradition or picture to read about it.
 
 **Open the map:** https://matterdump.github.io/philosomap/
 
-The whole map is one self-contained file, `index.html`. It needs nothing but a web browser (it loads one Google font and, on request, YouTube videos).
+**Its companion quiz:** [Which philosopher are you?](https://matterdump.github.io/philquiz/), in the [philquiz](https://github.com/matterdump/philquiz) repository. The two pages link to each other.
+
+**Want to help?** Read [CONTRIBUTING.md](CONTRIBUTING.md). It has the rules for names, looks and writing, and says where everything is.
+
+The whole map is one self-contained file, `index.html`. It needs nothing but a web browser (it loads one Google font, and links out to videos and articles).
+
+This repository is the only up-to-date copy of the map. Copies anywhere else are old.
 
 ## What's in this repository
 
 | Folder | What it holds |
 |---|---|
-| `index.html` | The live map. This is the only file the website serves. |
+| `index.html` | The live map, and the only place to change it. |
+| `CONTRIBUTING.md` | How to help, the rules, and where things are in `index.html`. |
 | `tools/newer/` | The newer philosophers (since about 1990): one line per person in `entries_*.txt`, and `patch.py` to put them on a copy of the map. See its README. |
 | `tools/fields/` | The 14 fields and 5 religious traditions, and `patch.js` that adds them to the map. |
 | `tools/own-words/` | Lecture and talk videos for each person ("in their own words"): `spec.txt` → `build.py` → `videos.json` → `patch.js`. |
-| `tools/steps/` | Step-by-step scenes for thought experiments (not on the map yet). |
+| `tools/steps/`, `tools/four-sequences/`, `tools/chineseroom/` | Step-by-step thought experiments. |
+| `tools/four-animations/` | Movement for four of the pictures. |
+| `tools/achievements/` | The badges. |
 | `tools/survey-pictures/` | Pictures and explainers for questions from the PhilPapers survey. |
 | `tools/trolley/` | The trolley-problem scenes. |
-| `notes/` | Sources for the links between traditions (`links-added.md`) and draft name lists. |
-| `checks/` | `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.js`, `flip.js`, which need Playwright and take the map's path as an argument). |
+| `notes/` | Sources for the links between traditions (`links-added.md`), fact-checks of the newer names (`factcheck-newer.md`) and draft name lists. |
+| `checks/` | `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.sh`, `overlap.js`, `flip.js`, which need Node and Playwright). |
 
-The patch scripts each take an input map and write a new one, e.g. `python3 tools/newer/patch.py index.html out.html`. They stop rather than guess if an edit doesn't match.
+**The scripts in `tools/` have already done their work.** Each one added something to an earlier copy of the map, and stops if you run it on today's. They're kept as a record and as examples. Their own notes date from when they were written, so some mention files that aren't here. To change the map now, edit `index.html`.
 
 ## Before every commit
 
@@ -35,13 +44,17 @@ To make git run the scan by itself: `ln -s ../../checks/scan-sensitive.sh .git/h
 
 ## How to publish an update
 
-1. Build the new map with the scripts above, then copy it over `index.html`.
-2. Open it in a browser and check it, including at phone width.
+1. Pull the latest version, then edit `index.html`.
+2. Open it in a browser and check it, including at phone width and in dark mode.
 3. Run `checks/scan-sensitive.sh`.
-4. Commit with a message that says what changed, and push to `main`.
+4. Commit with a message that says what changed, and push to `main` or open a pull request.
 
 GitHub Pages republishes from `main` by itself, usually within a minute or two.
 
 ## Who made it
 
 Brendan Lin, with Claude, an AI. Questions or corrections: [matterdump.substack.com](https://matterdump.substack.com).
+
+Inspired by John B. Sparks's 1931 [Histomap](https://davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~200375~3001080). Icons are adapted from [game-icons.net](https://game-icons.net) (Lorc, Delapouite, Caro Asercion, Skoll and Zajkonur, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)) and Material Design Icons.
+
+No licence has been chosen for the map itself yet, so please ask before reusing it somewhere else.

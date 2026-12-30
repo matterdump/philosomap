@@ -1,0 +1,90 @@
+# Helping with the Philosomap
+
+This repository is the only up-to-date copy of the map. Make every change here. You don't need any particular account or AI tool, only GitHub.
+
+## Three ways to help
+
+- **Report a mistake.** Open an [issue](https://github.com/matterdump/philosomap/issues) and say who or what it's about, what's wrong, and where the right answer comes from.
+- **Suggest a change.** Fork the repository, edit `index.html`, and open a pull request. Say what changed and why, and add a picture if it changes how the map looks.
+- **Work on it directly.** If you've been added as a collaborator, pull first, then push to a branch and open a pull request. Anything on `main` is public within a minute or two.
+
+The map is one large file (3.3 MB), so two people editing it at once will often clash. Keep each change small, pull often, and say in an issue what you're working on.
+
+If you use an AI tool, point it at this file first. Check what it writes, because it can be confidently wrong about philosophers.
+
+## Before you send a change
+
+1. Open `index.html` in a browser. Try a phone width, dark mode, and the years since 1990 (the question mark at the bottom).
+2. Run `checks/scan-sensitive.sh`. It must say `clean`. It looks for private details that shouldn't be public.
+3. If you moved a name or a picture, run `checks/overlap.sh`. It takes a few minutes and needs Node, Playwright and an internet connection, because without the right font everything seems to touch. Some pictures already touch their neighbours, so compare with a run from before your change.
+
+## Where things are in `index.html`
+
+Search the file for the text in the second column. Some of these lines are very long, so a proper code editor works better than GitHub's own page.
+
+| To change | Search for |
+|---|---|
+| A person: full name, dates, text, encyclopedia page | `const P={` |
+| Their major works, and where to start | `const WK={` |
+| The link for "where to start" | `const TIP={` |
+| Their page in the Internet Encyclopedia | `const IE={` |
+| Their videos | `const VID={` |
+| Where a name sits on the map | `data-n="Hume"`, with their name |
+| Connections between people | `const E=[[` |
+| A stream | `const D={` |
+| A school or an age | `const L={` |
+| Countries, institutions and movements | `const GS=[[` |
+| Fields and religious traditions | `const FT=[[` |
+| Lines between two streams | `const NOTE={` |
+| Moments beside the map | `const C=[[` |
+| A picture's title and story | `const Q={` |
+| Where a picture comes from | `const SRC={` |
+| "Learn more" links under a picture | `const STE={` |
+| Survey questions | `const[SV,ASK]=` |
+
+**Connections** look like this: `[24, "r", 1139, "Hobbes thought that…"]`. That's the earlier person, the kind of link, the later person, and a sentence. The kinds are `t` (taught), `f` (followed or drew on), `r` (argued against) and `e` (engaged with each other). A `1` at the end means two Stanford Encyclopedia articles link the pair.
+
+**People are numbered by their place in the list `NM=[`,** counting from 0. Never add to the middle of that list or reorder it, or every connection after that point will join the wrong people. To swap someone, put the new person in the old one's place and change everything else about them: text, works, links, videos, connections, groups, fields and the search box.
+
+## Rules for names
+
+- Exactly 500 on the main map, which ends at 1990, and exactly 500 in small print. Adding someone means taking someone off.
+- Suggest swaps in an issue first, with your reasons. The map's owner decides.
+- People with their own Stanford Encyclopedia entry come first, then people from the Internet Encyclopedia of Philosophy, if the entry is a good one. There are a few exceptions.
+- Iris Marion Young, Patricia Hill Collins and Anna Julia Cooper get their full names. "M. L. King" stays short.
+- Leave the introduction to the years since 1990 as it is, including the line about Frege and Nietzsche.
+
+## Rules for the look
+
+- Compact and staggered. Never line everyone up.
+- Hard white lines between streams. No bubble for German idealism. Buddhism starts as a triangle at the top.
+- The Continental Divide belongs to no stream, and the map doesn't explain the gap in its mountains.
+- When a stream or an age is lit, everything inside it stays dark, pictures included. Related pictures outside it don't light up.
+- In dark mode the streams keep their full colours with dark lettering. Never put white text on a dark colour there.
+- Red is what you're pointing at. Gold is what you've picked.
+- Everything opens in the sidebar (a sheet on phones). No pop-ups at the bottom.
+- The poster shows only the simple map.
+
+## Rules for pictures
+
+- Buildings look like the Frankfurt schoolhouse, animals are cut-out silhouettes, and people look like Sisyphus.
+- Show new pictures in the pull request, and wait for a yes before they go live.
+- They move when they're pointed at or tapped. The trolley moves only when tapped, and runs over the five unless the side track or the lever is tapped.
+- A step-by-step ends with plain text and a simple link. No gold box, and nothing that says "free".
+- Don't give away how to earn the mystery badges.
+- Keep the credits for game-icons.net and Material Design Icons, the copyright line and the link to matterdump.substack.com.
+
+## Rules for writing
+
+- Plain, short and easy to read aloud.
+- Honest, considered opinions are welcome. Present them as opinions.
+- Most of the text and connections came from general knowledge, so check a claim before you build on it, and give your source in the pull request. The newer names were checked in December 2026 (`notes/factcheck-newer.md`).
+
+## Links into the map
+
+The quiz uses these, so keep them working:
+
+- `#who=Hume` opens a profile.
+- `#matches=Hume|Kant` lights people up.
+- `#seq=trolley` opens a thought experiment.
+- `#badges` opens the badges.

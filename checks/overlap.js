@@ -1,6 +1,6 @@
 // Does any picture touch a name, a label or another picture? Still, and through its whole movement, with Detail off and on.
-// node s/overlap.js [page] [gap in map units, 0]   Distances are in map units (the map is 2840 wide).
-const {chromium}=require('/opt/node-tools/node_modules/playwright');const fs=require('fs');const F=process.argv[2]||'/root/w/new2.html',GAP=+(process.argv[3]||0),[PART,OF]=(process.argv[4]||'0/1').split('/').map(Number);
+// node checks/overlap.js [page, ../index.html] [gap in map units, 0]   Needs Playwright (npm install playwright, then npx playwright install chromium).   Distances are in map units (the map is 2840 wide).
+const {chromium}=(()=>{try{return require('playwright')}catch{return require('/opt/node-tools/node_modules/playwright')}})();const fs=require('fs');const F=process.argv[2]||require('path').join(__dirname,'../index.html'),GAP=+(process.argv[3]||0),[PART,OF]=(process.argv[4]||'0/1').split('/').map(Number);
 (async()=>{let h=fs.readFileSync(F,'utf8');const a='const go=p=>{if(!on.has(p))';if(h.split(a).length!==2)throw 'hook';h=h.replace(a,'globalThis.__get=get;'+a);fs.writeFileSync('/tmp/_ov'+PART+'.html',h);
 const b=await chromium.launch({args:['--no-sandbox']});const p=await b.newPage({viewport:{width:1300,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///tmp/_ov'+PART+'.html');await p.waitForTimeout(700);if(process.argv[5])await p.evaluate(o=>{globalThis.__only=o},process.argv[5].split(','));
 const out=await p.evaluate(async([GAP,PART,OF])=>{await document.fonts.ready;document.head.append(Object.assign(document.createElement('style'),{textContent:'*{transition:none!important}'}));const m=document.getElementById('map'),R=[];
