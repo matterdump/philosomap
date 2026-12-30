@@ -6,3 +6,5 @@ README.md:Brendan
 # The copyright holder's name in the licences:
 LICENSE.md:Brendan
 LICENSES/MIT.txt:Brendan
+# The owner's name in the contributor terms:
+CONTRIBUTING.md:Brendan

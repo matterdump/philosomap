@@ -10,9 +10,13 @@ This repository is the only up-to-date copy of the map. Make every change here. 
 
 The map is one large file (3.3 MB), so two people editing it at once will often clash. Keep each change small, pull often, and say in an issue what you're working on.
 
-Whatever you send is shared under the same licences as the rest: MIT for code, and CC BY-NC-SA 4.0 for words, drawings and data (see [LICENSE.md](LICENSE.md)). Only send work that's yours to share.
-
 If you use an AI tool, point it at this file first. Check what it writes, because it can be confidently wrong about philosophers.
+
+## Your rights and ours
+
+- Whatever you send is shared under the same licences as the rest: MIT for code, and CC BY-NC-SA 4.0 for words, drawings and data (see [LICENSE.md](LICENSE.md)).
+- **You keep the rights to your work.** By sending it, you also give the owner, Brendan Lin, permanent permission to use it commercially, for example on a poster for sale, and to release it under a different licence later, without asking you again.
+- Only send work that's yours to share.
 
 ## Before you send a change
 
