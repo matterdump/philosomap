@@ -1,0 +1,4 @@
+__pycache__/
+node_modules/
+# built by tools/streams/layout.py
+tools/streams/solve

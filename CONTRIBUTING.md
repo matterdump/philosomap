@@ -23,6 +23,8 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 1. Open `index.html` in a browser. Try a phone width, dark mode, and the years since 1990 (the question mark at the bottom).
 2. Run `checks/scan-sensitive.sh`. It must say `clean`. It looks for private details that shouldn't be public.
 3. If you moved a name or a picture, run `checks/overlap.sh`. It takes a few minutes and needs Node, Playwright and an internet connection, because without the right font everything seems to touch. Some pictures already touch their neighbours, so compare with a run from before your change.
+4. If you moved, swapped or renamed someone in China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, redo that stream (`tools/streams/README.md`), or they'll be missing when it's opened.
+5. If an AI tool wrote the change, search `index.html` for `REDACTED`. Some tools take long runs of numbers in a drawing for a card number and blank them out.
 
 ## Where things are in `index.html`
 
@@ -47,6 +49,7 @@ Search the file for the text in the second column. Some of these lines are very 
 | Where a picture comes from | `const SRC={` |
 | "Learn more" links under a picture | `const STE={` |
 | Survey questions | `const[SV,ASK]=` |
+| The schools inside an opened stream | Not here. Change `tools/streams/` and build it again (see its README) |
 
 **Connections** look like this: `[24, "r", 1139, "Hobbes thought that…"]`. That's the earlier person, the kind of link, the later person, and a sentence. The kinds are `t` (taught), `f` (followed or drew on), `r` (argued against) and `e` (engaged with each other). A `1` at the end means two Stanford Encyclopedia articles link the pair.
 
