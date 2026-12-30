@@ -4936,12 +4936,12 @@ nt.forEach((e,i)=>{e.onmouseenter=()=>mark(i);e.onmouseleave=()=>mark(cur);
  e.onclick=()=>{if(PH()){turn(i);return}const z=$('scroll');z.scrollTo({left:C[i][3]*K-(z.clientWidth-over_())*.6+(PH()?34:0),behavior:'smooth'});clear();moment(i);if(PH())upDown().scrollBy({top:svg.getBoundingClientRect().top+C[i][4]*K-aim(),behavior:'smooth'})}});
 const spot=(x,y)=>{const r=svg.getBoundingClientRect();return[(x-r.left)/K,(y-r.top)/K]},wide=()=>low||was&&K<.7,rise=(x,y)=>{back();const r=svg.getBoundingClientRect();sc.scrollLeft+=r.left+x*K-(sc.getBoundingClientRect().left+sc.clientWidth/2);upDown().scrollBy(0,r.top+y*K-aim())};
 // once something's open, what the next tap does depends on what it was. From a stream or an age it goes to the age or the stream under the finger.
-// From a name, a label or a picture it only closes. A straight hit on another one opens that instead, if on a phone they're big enough to aim at
+// From a name, a label or a picture, a tap on another one goes straight to it, on a phone too. A tap on nothing only closes
 const NEAR=.33,REACH=14,axisAt=(x,y)=>{const P=new DOMPoint(x,y),n=y<402?'axial':['lumieres','dark'].find(k=>$('sh-'+k)?.isPointInFill(P));return n&&svg.querySelector(`.dv.axl[data-t="${n}"]`)},streamOf=g=>g?.matches?.('.s')?g.dataset.i:g?.matches?.('.name')?L[g.dataset.l]?.[0]||null:null;
 svg.addEventListener('click',e=>{if(e.defaultPrevented||!e.detail||!lit&&$('info').hidden||!(svg.classList.contains('dim')||cur>=0))return;if(lit){const g=litAt(e);if(g||$('info').hidden){e.stopImmediatePropagation();e.preventDefault();if(g)relight(g);else leave();return}}const t=e.target,on=t.closest('.on');if(on&&on===last&&on.matches('[data-t=trolley]'))return;
  const stop=()=>{e.stopImmediatePropagation();e.preventDefault();if(ov){motion.out(ov);ov=null}},small=PH(),sid=streamOf(last),area=sid||last?.matches?.('.dv.axl');
  if(!small&&t.closest('#lk g'))return;
- if(!small||K>=NEAR){const T=t.closest('.p')||t.closest('[data-w],[data-t]')||t.closest('.name')||near(e);if(T){const same=T===last||T.dataset.w&&T.dataset.w===last?.dataset?.t||sid&&streamOf(T)===sid;if(!same)return;stop();leave();return}}
+ {const T=t.closest('.p')||t.closest('[data-w],[data-t]')||t.closest('.name')||near(e);if(T){const same=T===last||T.dataset.w&&T.dataset.w===last?.dataset?.t||sid&&streamOf(T)===sid;if(!same)return;stop();leave();return}}
  stop();{const b=!t.closest('.unk')&&BD.hit(e);if(b){if(b===last){leave();return}const c=wide()&&spot(e.clientX,e.clientY),at_=spot(e.clientX,e.clientY);clear();last=b;BD.open(b);if(c)rise(...c);if(small)glide(under(at_),true);return}}if(!area||t.closest('.unk')||!late&&spot(e.clientX,e.clientY)[1]>=HM){leave();return}
  const c=wide()&&spot(e.clientX,e.clientY),A=t.closest('.dv.axl')||axisAt(...spot(e.clientX,e.clientY)),S=A?null:document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.matches('#map .s'));
  if(!A&&!S||A===last||S&&S.dataset.i===sid){leave();return}
