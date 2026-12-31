@@ -9,13 +9,13 @@ const MIR=(()=>{const AT=/*LAYOUT*/;
  // how far a picture or a sign stands from its usual place
  const shift=g=>{if(!on)return[0,0];const m=/^translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.getAttribute('transform')||'');return m?[+m[1],+m[2]]:[0,0]};
  // everything that changes: [what, which attribute, as it is on the usual map, as it is here]
- const make=()=>{const L=[],set=(e,a,v)=>L.push([e,a,e.getAttribute(a),v===null?v:String(v)]),n=(e,a)=>+e.getAttribute(a),
+ const make=()=>{const near=(k,x,y)=>{const[a,b]=AT.nudge[k]||[0,0];return[X(x)+a,y+b]},L=[],set=(e,a,v)=>L.push([e,a,e.getAttribute(a),v===null?v:String(v)]),n=(e,a)=>+e.getAttribute(a),
   move=(g,x,y)=>{const t=g.getAttribute('transform');set(g,'transform',`translate(${R2(x)} ${R2(y)})${t?' '+t:''}`)};
   for(const e of svg.children){const c=e.classList,d=e.dataset;
    if(e.matches('path.s,path.bd,path.nt'))set(e,'d',flip(e.getAttribute('d')));
-   else if(c.contains('p')||c.contains('name')){const T=[...e.querySelectorAll('text')],at=(c.contains('p')?AT.names[d.n]:AT.labels[d.l]),x=n(T[0],'x'),y=n(T[0],'y'),[x1,y1]=at||[X(x),y];
+   else if(c.contains('p')||c.contains('name')){const T=[...e.querySelectorAll('text')],at=(c.contains('p')?AT.names[d.n]:AT.labels[d.l]),x=n(T[0],'x'),y=n(T[0],'y'),[x1,y1]=at||near(d.n,x,y);
     for(const t of T){set(t,'x',R2(n(t,'x')+x1-x));set(t,'y',R2(n(t,'y')+y1-y))}}
-   else if(c.contains('ic')){const r=e.firstElementChild,x=n(r,'x')+n(r,'width')/2,y=n(r,'y')+n(r,'height')/2,at=AT.pictures[d.t]||[X(x),y];move(e,at[0]-x,at[1]-y)}
+   else if(c.contains('ic')){const r=e.firstElementChild,x=n(r,'x')+n(r,'width')/2,y=n(r,'y')+n(r,'height')/2,at=AT.pictures[d.t]||near(d.t,x,y);move(e,at[0]-x,at[1]-y)}
    else if(c.contains('way')){const[,x,y]=/translate\(([-\d.]+) ([-\d.]+)/.exec(e.getAttribute('transform'));move(e,AT.way[0]-x,AT.way[1]-y)}
    else if(c.contains('vc')){const q=e.querySelector('circle'),[x,y]=AT.vienna,p=e.querySelector('path'),dx=x-n(q,'cx'),dy=y-n(q,'cy');set(q,'cx',x);set(q,'cy',y);set(p,'d',p.getAttribute('d').replace(/^M([-\d.]+) ([-\d.]+)/,(m,a,b)=>`M${R2(+a+dx)} ${R2(+b+dy)}`))}
    else if(c.contains('ld')){const[x,y]=AT.moments[d.m],q=e.querySelector('circle');for(const p of e.querySelectorAll('path'))set(p,'d',`M${x} ${y}H${W}`);set(q,'cx',x);set(q,'cy',y)}
