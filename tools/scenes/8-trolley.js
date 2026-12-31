@@ -1,14 +1,14 @@
 //   s.answer(0)  switch / push      s.answer(1)  don't switch / don't push      s.answer(2) or s.reset()  back to waiting
 //   s.answer(0, true)  goes straight to how it ends (also what happens under reduced motion)
 // It only draws while it is on screen, and stops for good once its element leaves the page.
-// Drawn in the style of the map's pictures, with the colours and the outline in SCENE. GORE is the colour of the blood.
+// Drawn in the style of the map's pictures, with the colours and the outline in SKIT. GORE is the colour of the blood.
 const trolleyScene = (() => {
   const W = 640, H = 264, PI = Math.PI;
   const { sin, cos, abs, min, max, hypot, atan2, exp } = Math;
   const clamp = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => (t = clamp(t), t * t * (3 - 2 * t));
   const BODY = 'M34 84C36 64 58 52 92 52H498C532 52 550 64 555 90C561 120 562 140 562 160C562 196 557 226 548 240C544 246 540 248 532 248H58C48 248 42 242 42 232V92H34Z';
   const WIN = [66, 134, 202, 270, 338, 406].map(x => `M${x} 104H${x + 52}V172H${x}Z`).join('') + 'M478 104H524C532 120 536 146 536 172H478Z';
-  const HALO = 2 * SCENE.OL, GORE = 'r';
+  const HALO = 2 * SKIT.OL, GORE = 'r';
   let paths; const P = () => paths ||= {
     shell: new Path2D(BODY), win: new Path2D(WIN), stripe: new Path2D('M42 190H557V212H42Z'),
     roof: new Path2D('M118 30H470C480 30 486 36 488 46H100C102 36 108 30 118 30Z'),
@@ -32,7 +32,7 @@ const trolleyScene = (() => {
       loop: ['A trolley idles in front of a fork. Five people panic on the track ahead. The side track loops all the way round and joins the track again behind them, and a very large man stands on the loop. You stand at the lever.', 'You pull the lever. The trolley hits the large man, who bursts. The trolley breaks and stops there on the loop, short of the five.', 'You leave the lever. The trolley runs over all five. The large man on the loop looks on in horror.'],
       trapdoor: ['A trolley idles while five people panic on the track. On a bridge above, a very large man stands on a trapdoor, and you stand at its lever.', 'You pull the lever. The trapdoor opens, he drops onto the track, and the trolley stops on top of him. The five look on in horror.', 'You leave the lever. The trolley runs over all five. You and the large man look on in horror.']
     }[kind] || SAY0;
-    const Q = SCENE.P, pen = q => { c.fillStyle = c.strokeStyle = Q[q] || q }; let halo = false, seed = 1, S, raf = 0, last = 0, seen = false, lastDraw = 0;
+    const Q = SKIT.P, pen = q => { c.fillStyle = c.strokeStyle = Q[q] || q }; let halo = false, seed = 1, S, raf = 0, last = 0, seen = false, lastDraw = 0;
     const R = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const r = seed / 2147483647; return b === undefined ? r * a : a + r * (b - a) };
 
     // ---- drawing. solid(f, colour) draws f twice: once wider in ink, for the outline, and once in its colour. Everything else is ink
@@ -337,7 +337,7 @@ const transplantScene=()=>{const W=640,H=264,PI=Math.PI,{sin,cos,abs,min,max}=Ma
  const SAY=['Five patients will die without new organs. A healthy visitor walks in for a check-up and climbs onto the table. He is a match for all five. You are the surgeon.','You operate. His organs come out, and you take them to the five, who sit up one by one. He is left on the table, dripping blood and guts.','You send the visitor home. He climbs down and walks out, and the five die horribly one by one.'];
  const IN=3; // seconds to walk in and get onto the table
  let go=-1,born=0,t0=0,raf=0,seen=false,halo=0;
- const Q=SCENE.P,E=2*SCENE.OL,GORE='r',pen=q=>{c.fillStyle=c.strokeStyle=Q[q]||q};
+ const Q=SKIT.P,E=2*SKIT.OL,GORE='r',pen=q=>{c.fillStyle=c.strokeStyle=Q[q]||q};
  const cl=(v,a=0,b=1)=>max(a,min(b,v)),ss=(a,b,v)=>{const k=cl((v-a)/(b-a));return k*k*(3-2*k)},mix=(a,b,k)=>a+(b-a)*k,rnd=i=>{const x=sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
  const line=(w,...p)=>{c.lineWidth=w+halo;c.beginPath();c.moveTo(...p[0]);for(const q of p.slice(1))c.lineTo(...q);c.stroke()},oval=(x,y,rx,ry=rx,a=0)=>{const h=halo/2;c.beginPath();c.ellipse(x,y,max(.1,rx+h),max(.1,ry+h),a,0,2*PI);c.fill()},box=(x,y,w,h,r=2)=>{const e=halo/2;c.beginPath();c.roundRect(x-e,y-e,w+2*e,h+2*e,r+(halo?2:0));c.fill()},shape=f=>{c.beginPath();f();c.closePath();c.fill();if(halo){c.lineWidth=halo;c.stroke()}};
  // solid(f, colour) draws f twice: once wider in ink, for the outline, and once in its colour. Everything else is ink

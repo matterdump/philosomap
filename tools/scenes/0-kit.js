@@ -1,17 +1,17 @@
 // The moving scenes of the step-by-step thought experiments, in the style of the map's pictures (tools/icons/README.md):
-// a thick plum outline, filled with a few soft flat colours. The colours and the outline are in SCENE.
+// a thick plum outline, filled with a few soft flat colours. The colours and the outline are in SKIT.
 //   const s = stepScene('pond'); parent.append(s.el); s.answer(i, instant); s.reset(); s.stop();
 // Every scene is a function of time alone, (k, t, a, u): t seconds since it began, a the answer or -1, u seconds since the answer.
 // So reduced motion just draws the ending, u = 99. It draws only while on screen and stops when its element leaves the page.
 const stepScene = (() => {
-  const W = 640, H = 264, G = 226, PI = Math.PI, { sin, cos, abs, min, max, hypot, atan2 } = Math, OL = SCENE.OL, FONT = SCENE.FONT;
+  const W = 640, H = 264, G = 226, PI = Math.PI, { sin, cos, abs, min, max, hypot, atan2 } = Math, OL = SKIT.OL, FONT = SKIT.FONT;
   const cl = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v) };
   const rnd = i => { const x = sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x) };
   // the drawing kit. solid(f, colour) draws f twice: once wider in ink, for the outline, and once in its colour. Without a colour it's plain ink.
   // on(colour, f) draws f in a colour with no outline. Everything else is ink. A colour is one of the letters above, or any CSS colour
   const kit = c0 => {
     let halo = 0, z = 1, deep = 0; const k = { c: c0 }, pen = q => { k.c.fillStyle = k.c.strokeStyle = k.pal[q] || q };
-    k.pal = SCENE.P; k.pen = pen;
+    k.pal = SKIT.P; k.pen = pen;
     k.line = (w, ...p) => { const c = k.c; c.lineWidth = w + halo; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke() };
     k.curve = (w, a, m, b) => { const c = k.c; c.lineWidth = w + halo; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(...m, ...b); c.stroke() };
     k.oval = (x, y, rx, ry = rx, r = 0) => { const c = k.c; c.beginPath(); c.ellipse(x, y, max(.1, rx + halo / 2), max(.1, ry + halo / 2), r, 0, PI * 2); c.fill() };
@@ -25,7 +25,7 @@ const stepScene = (() => {
     k.on = (col, f) => { pen(col); f(); pen('k') };
     k.at = (x, y, r, sx, sy, f) => { const c = k.c, was = z; c.save(); c.translate(x, y); if (r) c.rotate(r); c.scale(sx, sy); z *= abs(sx) || 1; f(); z = was; c.restore() };
     // see-through as a whole, so that outlines don't show through what they go round. soft: the same for a single line or dot, and lighter
-    k.fade = (o, f) => { o = cl(o); if (o <= .01) return; if (o >= .99) return f(); const c = k.c, q = c.canvas; let L = SCENE.spare[deep]; if (!L) L = SCENE.spare[deep] = document.createElement('canvas').getContext('2d');
+    k.fade = (o, f) => { o = cl(o); if (o <= .01) return; if (o >= .99) return f(); const c = k.c, q = c.canvas; let L = SKIT.spare[deep]; if (!L) L = SKIT.spare[deep] = document.createElement('canvas').getContext('2d');
       if (L.canvas.width !== q.width || L.canvas.height !== q.height) { L.canvas.width = q.width; L.canvas.height = q.height } L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, q.width, q.height); L.setTransform(c.getTransform()); L.lineCap = L.lineJoin = 'round'; L.fillStyle = c.fillStyle; L.strokeStyle = c.strokeStyle;
       deep++; k.c = L; f(); k.c = c; deep--; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= o; c.drawImage(L.canvas, 0, 0); c.restore(); pen('k') };
     k.soft = (o, f) => { if (o <= .01) return; const c = k.c, was = c.globalAlpha; c.globalAlpha = was * cl(o); f(); c.globalAlpha = was };
