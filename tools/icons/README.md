@@ -1,9 +1,9 @@
 # The pictures' style
 
-A thick dark outline, filled with a few flat, bright colours: the quiz's look, small enough to read between the names.
+A thick dark outline, filled with a few soft, flat colours (the owner asked for softer ones on December 31, 2026). The streams behind are the bright part. Small enough to read between the names.
 
 - **Outline:** one dark plum (`--ik`), about 4.5 map units wide on the main map and 2.6 on the small ones in Detail. `build.py` works the width out from the picture's scale. Lines inside a picture are thinner, about two thirds of that. Ends and corners are round.
-- **Colours:** only these, as variables at the top of `index.html`, so one line changes them everywhere: `--iw` cream, `--iy` gold, `--io` orange, `--ir` red, `--ip` pink, `--iv` violet, `--is` sky, `--ig` green, `--ib` brown, `--ia` grey. Two to four in one picture. The biggest part shouldn't be the colour of the stream it stands in.
+- **Colours:** only these, as variables at the top of `index.html`, so one line changes them everywhere: `--iw` cream `#fdf6e6`, `--iy` gold `#f4d484`, `--io` orange `#eba877`, `--ir` red `#df8080`, `--ip` pink `#f2bccb`, `--iv` violet `#b8a6e3`, `--is` sky `#a9d2ec`, `--ig` green `#9bd0a8`, `--ib` brown `#c29c7a`, `--ia` grey `#d5cfda`. Two to four in one picture. The biggest part shouldn't be the colour of the stream it stands in.
 - **Few parts.** It's 25 to 60 pixels wide on the map. If a detail can't be seen there, leave it out. Fine texture and gradients never. One soft shade at most (`--ik` at 20%).
 - **People** are still Sisyphus: a round gold head, a coloured body over a dark one, dark arms and legs. No faces, unless the story is about a face.
 - **Animals** are whole shapes with one eye. **Buildings** are the Frankfurt schoolhouse: gold front, cream side, red roof, sky windows.

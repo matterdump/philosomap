@@ -23,8 +23,8 @@ header{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content
 #scroll{overflow-x:auto;overflow-y:hidden}#map{display:block}
 #map :focus{outline:none}#map .s{cursor:pointer;stroke:#fff;stroke-width:1.7;stroke-opacity:.9;transition:opacity .2s,fill .15s}
 @media(hover:hover){#map .s:hover{fill:color-mix(in srgb,var(--c) 80%,#fff)}#map .ld .lh:hover~circle{r:9}#con .w:hover{text-decoration:underline;text-underline-offset:3px}#zoom button:hover,.tools button:hover{filter:brightness(1.25)}#notes button:hover b{color:var(--red)}}
-/* the pictures: an outline in one dark colour, filled from eleven flat ones. tools/icons/README.md */
-:root{--ik:#2b1040;--iw:#fffaf0;--iy:#ffd24d;--io:#ff9440;--ir:#ff5468;--ip:#ff9ec4;--iv:#a98bff;--is:#7ccbff;--ig:#5fd68f;--ib:#c98552;--ia:#cfc8dc}
+/* the pictures: an outline in one dark colour, filled from ten soft, flat ones. tools/icons/README.md */
+:root{--ik:#2b1040;--iw:#fdf6e6;--iy:#f4d484;--io:#eba877;--ir:#df8080;--ip:#f2bccb;--iv:#b8a6e3;--is:#a9d2ec;--ig:#9bd0a8;--ib:#c29c7a;--ia:#d5cfda}
 .ib{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ib text{stroke:none}
 /* with the lights down, the one that's picked keeps its colours and gets a rim of light */
 #map.dim .ic:is(.on,.to):not(.in)>.ib,#sub:is(.one,.dimmed) .qi .ib{color:var(--ik)}#map.dim .ic:is(.on,.to):not(.in)>.ib{filter:drop-shadow(0 0 5px #fff6)drop-shadow(0 0 2px var(--rim,#fff))}#map.dim .ic.on{--rim:#ffd36b}
