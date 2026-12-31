@@ -21,7 +21,7 @@ The Mirror button, next to Dark, turns the map round: Latin America on the left,
 2. `./place.sh`. It measures the map and tries four layouts. Copy the best one over `big.json`, then `node small.js && node export.js`.
 3. Build, and look at the mirrored map.
 
-**Since 1990:** nothing to do. The few pictures and names from those years in `layout.json` are there because their drawing sits off the middle of its frame. `export.js` has the three that were nudged by hand.
+**Since 1990:** nothing to do, even if the whole part is laid out again. `nudge` in `layout.json` moves a few names and pictures a little from their plain mirror image, mostly because a drawing sits off the middle of its frame. If one of those looks wrong after a change, take its line out.
 
 **An opened stream:** nothing to do. Build it in `tools/streams/` as usual.
 
