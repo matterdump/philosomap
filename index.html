@@ -4922,7 +4922,7 @@ const stepScene = (() => {
     S.putnam = (k, t, a, u) => { floor(k); rack(k, 340, t); wire(k, 210, 306, t); vat(k, 170, t, 1.15); think(k, 270, 48, t, () => words(k, '“vat”', 270, 49, 27));
       // a real vat, outside the world the brain has ever met
       k.dash([5, 9], 0, () => k.line(3.4, [440, 34], [440, G - 4]));
-      k.solid(() => k.poly([500, G - 78], [508, G - 1], [572, G - 1], [580, G - 78]), 'a'); k.solid(() => k.oval(540, G - 78, 40, 8), 's'); k.line(3, [505, G - 38], [575, G - 38]); under(k, 'A real vat', 540, 21);
+      k.solid(() => k.poly([500, G - 78], [508, G - 1], [572, G - 1], [580, G - 78]), 'a'); k.solid(() => k.oval(540, G - 78, 40, 8), 's'); k.line(3, [505, G - 38], [575, G - 38]); under(k, 'a real vat', 540, 21);
       if (a >= 0) { const p = ss(.2, 1.4, u); k.dash([4, 9], 0, () => k.line(4, [322, 48], [mix(322, 520, p), mix(48, 130, p)])); if (p >= 1 && a === 1) k.solid(() => { k.line(7, [408, 72], [432, 102]); k.line(7, [432, 72], [408, 102]) }, 'r');
         k.tag(['It reaches it?', 'Can’t reach it', 'Does it reach?'][a], 540, 44, t) } };
   }
@@ -4977,7 +4977,7 @@ const stepScene = (() => {
       const x = mix(mix(250, 178, d), 330, f); ox(k, x, G, t, a !== 0); if (a !== 0) led(k, x, t, a === 1 && u < 2.6); else ewe(k, mix(700, 390, ss(.8, 2.8, u)), G); if (a < 0) k.tag('It’s trembling', 270, 84, t); if (a === 0) k.tag('Use a sheep', 90, 86, t) };
     S.f5sheep = (k, t, a) => { floor(k); bell(k, 576, t); king(k, 70, t, { face: a === 0 ? 'shock' : 'calm', R: [24, -52] }); ox(k, 210, G, t); ewe(k, 410, G); if (a < 0) k.tag('Just as innocent', 420, 124, t); if (a === 0) { words(k, '1', 220, 80, 42); words(k, '=', 320, 80, 42); words(k, '1', 420, 80, 42) } if (a === 1) k.tag('Why, though?', 90, 86, t) };
     S.f5seen = (k, t, a) => { floor(k); king(k, 130, t, { face: 'calm' }); ox(k, 310, G, t); k.solid(() => k.box(449, 84, 15, G - 83, 2), 'o'); k.fade(a === 1 ? .9 : .28, () => ewe(k, 550, G)); k.dash([5, 9], 0, () => k.line(3, [150, G - 74], [338, G - 74]));
-      if (a === 0) heart(k, 170 + (t * 40 % 120), G - 98, 1.4); if (a === 1) k.dash([5, 9], 0, () => k.curve(3, [146, G - 88], [350, 6], [548, G - 66])); under(k, 'Seen', 310, 21); under(k, 'Not seen', 560, 21) };
+      if (a === 0) heart(k, 170 + (t * 40 % 120), G - 98, 1.4); if (a === 1) k.dash([5, 9], 0, () => k.curve(3, [146, G - 88], [350, 6], [548, G - 66])); under(k, 'seen', 310, 21); under(k, 'not seen', 560, 21) };
     S.f5people = (k, t, a, u) => { floor(k); king(k, 70, t, { face: a === 1 ? 'sad' : 'calm', R: a === 0 ? [30, -56] : [13, -34] }); ox(k, 205, G, t); heart(k, 142, 98 + sin(t * 2) * 4, 1.6);
       const warm = a === 0 ? ss(.3, 2.4, u) : 0; for (const [i, x] of [380, 440, 505, 570].entries()) { k.man(x + (warm < 1 ? sin(t * 17 + i) * 1.2 : 0), G, { s: .86, col: ['g', 's', 'o', 'p'][i], hair: ['bun', 'cap', 'pony', 'tuft'][i], skirt: i % 2, cap: 'a', face: warm > .7 ? 'happy' : 'sad', look: -1, L: warm > .7 ? [-18, -62] : [8, -48], R: warm > .7 ? [18, -62] : [-8, -46] }); if (warm) k.fade(ss(i * .2, i * .2 + .4, warm), () => heart(k, x, 124 + sin(t * 2 + i) * 4, 1.2)) }
       if (a < 0) k.tag('Cold and hungry', 475, 112, t); if (a === 1) k.tag('Too hard?', 58, 86, t) };

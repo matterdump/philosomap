@@ -31,12 +31,13 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 | `tools/icons/` | The pictures on the map: their style, their drawings and how they move. |
 | `tools/survey-pictures/` | Pictures and explainers for questions from the PhilPapers survey. |
 | `tools/trolley/` | The trolley-problem scenes. |
+| `tools/scenes/` | The moving scenes of the step-by-step thought experiments, the trolley's too. Change them there and run `build.py`, not in `index.html`. See its README. |
 | `tools/bigger-names/`, `tools/dark-mode/` | How the names got bigger and the dark look was made. Already run, kept as a record. |
 | `tools/connections/` | `find.py` prints connections that look wrong. |
 | `notes/` | What's been checked about the connections (`connections-check.md`), sources for the links between traditions (`links-added.md`), fact-checks of the newer names (`factcheck-newer.md`) and draft name lists. |
 | `checks/` | `proposed.sh` (lists the changes visitors have proposed), `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.sh`, `overlap.js`, `flip.js`, which need Node and Playwright). |
 
-**Apart from `tools/streams/`, `tools/mirror/` and `tools/poster/`, the scripts in `tools/` have already done their work.** Each one added something to an earlier copy of the map, and stops if you run it on today's. They're kept as a record and as examples. Their own notes date from when they were written, so some mention files that aren't here. To change the map now, edit `index.html`.
+**Apart from `tools/streams/`, `tools/mirror/`, `tools/scenes/` and `tools/poster/`, the scripts in `tools/` have already done their work.** Each one added something to an earlier copy of the map, and stops if you run it on today's. They're kept as a record and as examples. Their own notes date from when they were written, so some mention files that aren't here. To change the map now, edit `index.html`.
 
 ## Before every commit
 
