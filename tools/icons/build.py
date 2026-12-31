@@ -28,7 +28,7 @@ def entry(s,i):
         elif c==',' and not st:return n
         n+=1
 def size(b):
-    m=re.search(r'<rect[^>]*/><g[^>]*transform="translate\([^)]*\) scale\(([\d.]+)\)',b);return float(m.group(1))
+    m=re.search(r'<rect[^>]*/><g[^>]*transform="translate\([^)]*\) scale\(-?([\d.]+)',b);return float(m.group(1))
 CSS="""/* the pictures: an outline in one dark colour, filled from ten soft, flat ones. tools/icons/README.md */
 :root{--ik:#2b1040;--iw:#fdf6e6;--iy:#f4d484;--io:#eba877;--ir:#df8080;--ip:#f2bccb;--iv:#b8a6e3;--is:#a9d2ec;--ig:#9bd0a8;--ib:#c29c7a;--ia:#d5cfda}
 .ib{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ib text{stroke:none}
@@ -59,8 +59,17 @@ def prep(s):
     s=s[:j]+f'<g class="ib" stroke-width="19">{n}</g>'+s[e:]
     a="way:p=>{const w=p.g('3-5')";assert a in s;s=s.replace(a,"way:p=>{const w=p.g('1.2-4')").replace('p.w1=p.g(8,9)',"p.w1=p.g('1.7','1.8')")
     return s
+def prep2(s):
+    "the same for the small ones in Detail: the person who walks about in some of them, and the hazelnut that drops to the squirrel"
+    for a,b in[('<circle cy="-119" r="18" fill="currentColor" stroke="none"/><path stroke-width="28" d="M0 -86V-58"/><path stroke-width="13" d="M0 -48L8 -24L6 0M0 -48L-8 -24L-14 0"/><path stroke-width="11" d="M0 -90L-13 -68L-5 -50M0 -90L13 -70L24 -58"/></g>','<circle cy="-121" r="17" fill="var(--iy)" stroke-width="11"/><g><path stroke-width="33" d="M0 -86V-58"/><path stroke="var(--ir)" stroke-width="15" d="M0 -88V-56"/></g><path stroke-width="14" d="M0 -48L8 -24L6 0M0 -48L-8 -24L-14 0"/><path stroke-width="12" d="M0 -90L-13 -68L-5 -50M0 -90L13 -70L24 -58"/></g>'),
+     ('<g><g mask="url(#nutm)">\'+root.innerHTML+','<g><g class="ib" stroke-width="\'+root.getAttribute(\'stroke-width\')+\'" mask="url(#nutm)">\'+root.innerHTML+'),
+     ("f.style.color=dim?'#ffd36b':'#17191f';f.style.setProperty('--h',dim?'#17191f':t<L-.3?'#e9e4f7':'#a6d57a');","f.style.color='var(--ik)';"),
+     ("e.setAttribute('r',.75);e.setAttribute('fill','currentColor')","e.setAttribute('r',.75);e.setAttribute('fill','var(--ib)')")]:
+        if b in s:continue
+        assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+    return s
 def put(s):
-    s=prep(s)
+    s=prep2(prep(s))
     for n,(d,sw,mo,at) in kit.A.items():
         i=re.search(r'<g class="(?:ic|dv)[^"]*"[^>]* data-t="%s"[^>]*>'%n,s)
         e=group(s,i.start());b=s[i.start():e];j=b.index('/>',b.index('<rect'))+2
