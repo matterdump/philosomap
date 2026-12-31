@@ -16,7 +16,7 @@
   const E = 150, M = 494;
   S.tele = (k, t, a, u) => { ground(k, t); NAMES(k); const sc = u < 1, q = ss(1, 2.7, u), out = ss(3, 3.8, u);
     booth(k, E, () => { if (a < 0) k.man(E, G, { R: [30, -60 + sin(t * 3) * 2], look: 1, face: 'calm' }); else if (sc) { k.man(E, G, { R: [30, -60], face: 'shock' }); scan(k, E, u) } }, a >= 0 && u < 2.7); booth(k, M, () => { if (a >= 0 && q >= 1 && out <= 0) k.man(M, G, {}) }, a >= 0 && u > 1.6);
-    if (a < 0) { k.solid(() => k.oval(E + 42, G - 60, 7), 'r'); k.soft(.5 + .5 * sin(t * 5), () => k.ring(3, E + 42, G - 60, 15)) }
+    if (a < 0) { k.solid(() => k.oval(E + 42, G - 60, 7), 'g'); k.soft(.5 + .5 * sin(t * 5), () => k.ring(3, E + 42, G - 60, 15)) }
     if (a >= 0 && u >= 1 && q < 1) beam(k, q, E, M);
     if (a >= 0 && out > 0) k.man(M + 72 * out, G + 8, { walk: out < 1 ? t * 9 : undefined, look: -1, face: 'happy', R: out >= 1 ? WAVE(t) : undefined });
     if (a === 0 && out >= 1) k.tag('You', M + 72, G - 118, t);

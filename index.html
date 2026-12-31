@@ -4210,7 +4210,7 @@ const stepScene = (() => {
   // the drawing kit. solid(f, colour) draws f twice: once wider in ink, for the outline, and once in its colour. Without a colour it's plain ink.
   // on(colour, f) draws f in a colour with no outline. Everything else is ink. A colour is one of the letters above, or any CSS colour
   const kit = c0 => {
-    let halo = 0, z = 1, deep = 0; const k = { c: c0 }, pen = q => { k.c.fillStyle = k.c.strokeStyle = k.pal[q] || q };
+    let halo = 0, z = 1, deep = 0, moved = 0; const k = { c: c0 }, pen = q => { k.c.fillStyle = k.c.strokeStyle = k.pal[q] || q };
     k.pal = SKIT.P; k.pen = pen;
     k.line = (w, ...p) => { const c = k.c; c.lineWidth = w + halo; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke() };
     k.curve = (w, a, m, b) => { const c = k.c; c.lineWidth = w + halo; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(...m, ...b); c.stroke() };
@@ -4223,7 +4223,8 @@ const stepScene = (() => {
     k.box = (x, y, w, h, r = 0) => { const c = k.c, e = halo / 2; c.beginPath(); c.roundRect(x - e, y - e, w + halo, h + halo, r + (r ? e : 1)); c.fill() };
     k.solid = (f, col, ol = OL) => { if (!col) { pen('k'); return f() } const was = halo; halo = 2 * ol / z ** .5; pen('k'); f(); halo = was; pen(col); f(); pen('k') };
     k.on = (col, f) => { pen(col); f(); pen('k') };
-    k.at = (x, y, r, sx, sy, f) => { const c = k.c, was = z; c.save(); c.translate(x, y); if (r) c.rotate(r); c.scale(sx, sy); z *= abs(sx) || 1; f(); z = was; c.restore() };
+    k.at = (x, y, r, sx, sy, f) => { const c = k.c, was = z; c.save(); c.translate(x, y); if (r) c.rotate(r); c.scale(sx, sy); z *= abs(sx) || 1; moved++; f(); moved--; z = was; c.restore() };
+    k.inside = (x, w, e) => moved ? x : cl(x, w / 2 + e, W - w / 2 - e); // where to put something w wide, so that it isn't cut off
     // see-through as a whole, so that outlines don't show through what they go round. soft: the same for a single line or dot, and lighter
     k.fade = (o, f) => { o = cl(o); if (o <= .01) return; if (o >= .99) return f(); const c = k.c, q = c.canvas; let L = SKIT.spare[deep]; if (!L) L = SKIT.spare[deep] = document.createElement('canvas').getContext('2d');
       if (L.canvas.width !== q.width || L.canvas.height !== q.height) { L.canvas.width = q.width; L.canvas.height = q.height } L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, q.width, q.height); L.setTransform(c.getTransform()); L.lineCap = L.lineJoin = 'round'; L.fillStyle = c.fillStyle; L.strokeStyle = c.strokeStyle;
@@ -4236,7 +4237,7 @@ const stepScene = (() => {
     k.wide = (s, n, w = 800) => { k.font(n, w); return k.c.measureText(s).width };
     k.text = (s, x, y, n = 20, w = 800) => { const c = k.c; k.font(n, w); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y) };
     // a label with a pointer, over somebody's head. It keeps inside the picture, and the pointer stays where it was
-    k.tag = (s, x, y, t = 0, col = 'w') => { const n = 21, w = k.wide(s, n) + 22, X = cl(x, w / 2 + 7, W - w / 2 - 7), px = cl(x, X - w / 2 + 16, X + w / 2 - 16); y += sin(t * 4) * 2 - 3; k.solid(() => { k.box(X - w / 2, y - 15, w, 29, 9); k.poly([px - 7, y + 12], [px + 7, y + 12], [px, y + 20]) }, col); k.text(s, X, y, n) };
+    k.tag = (s, x, y, t = 0, col = 'w') => { const n = 21, w = k.wide(s, n) + 22, X = k.inside(x, w, 7), px = cl(x, X - w / 2 + 16, X + w / 2 - 16); y += sin(t * 4) * 2 - 3; k.solid(() => { k.box(X - w / 2, y - 15, w, 29, 9); k.poly([px - 7, y + 12], [px + 7, y + 12], [px, y + 20]) }, col); k.text(s, X, y, n) };
     // a person, feet at x, y and 84 high: a round gold head, a coloured body, dark arms and legs. col: the body. walk: stride phase. L, R: hands. hair, face, lying (0 to 1), s: size
     k.man = (x, y, o = {}) => {
       const { s = 1, walk, L = [-13, -34], R = [13, -34], hair, face = 'calm', look = 0, bob = 0, lying = 0, lean = 0, skirt, clip, col = 'r', cap = 's', skin = 'y' } = o, d = o.dir || 1;
@@ -4272,7 +4273,7 @@ const stepScene = (() => {
   const under = (k, s, x, n = 19) => words(k, s, x, 247, n);
   const glint = (k, x, y, t, r = 7, q = 3) => k.soft(.5 + .5 * sin(t * q), () => { for (const z of [0, PI / 2]) k.line(2.6, [x - cos(z) * r, y - sin(z) * r], [x + cos(z) * r, y + sin(z) * r]) });
   // a label in a box, with no pointer; an arrow drawn as far as p (0 to 1); a thought
-  const card = (k, s, x, y, n = 19, col = 'w') => { const w = k.wide(s, n) + 18, X = cl(x, w / 2 + 6, W - w / 2 - 6); k.solid(() => k.box(X - w / 2, y - n * .72, w, n * 1.4, 6), col); k.text(s, X, y, n) };
+  const card = (k, s, x, y, n = 19, col = 'w') => { const w = k.wide(s, n) + 18, X = k.inside(x, w, 6); k.solid(() => k.box(X - w / 2, y - n * .72, w, n * 1.4, 6), col); k.text(s, X, y, n) };
   const arrow = (k, x1, y1, x2, y2, p = 1, w = 5, col = 'y') => { if (p <= .01) return; const x = mix(x1, x2, p), y = mix(y1, y2, p), r = atan2(y - y1, x - x1); k.solid(() => { k.line(w, [x1, y1], [x - cos(r) * 12, y - sin(r) * 12]); k.poly([x, y], [x - cos(r - .55) * 17, y - sin(r - .55) * 17], [x - cos(r + .55) * 17, y - sin(r + .55) * 17]) }, col) };
   const think = (k, x, y, t, f, d = 1) => { k.solid(() => { k.oval(x, y, 47, 28); k.oval(x - 38 * d, y + 35, 6.5); k.oval(x - 52 * d, y + 50, 4) }, 'w'); f?.() };
   const PANIC = t => ({ L: [-17, -66 + sin(t * 9) * 3], R: [19, -88 + cos(t * 9) * 4], face: 'shock' });
@@ -4311,7 +4312,7 @@ const stepScene = (() => {
   const E = 150, M = 494;
   S.tele = (k, t, a, u) => { ground(k, t); NAMES(k); const sc = u < 1, q = ss(1, 2.7, u), out = ss(3, 3.8, u);
     booth(k, E, () => { if (a < 0) k.man(E, G, { R: [30, -60 + sin(t * 3) * 2], look: 1, face: 'calm' }); else if (sc) { k.man(E, G, { R: [30, -60], face: 'shock' }); scan(k, E, u) } }, a >= 0 && u < 2.7); booth(k, M, () => { if (a >= 0 && q >= 1 && out <= 0) k.man(M, G, {}) }, a >= 0 && u > 1.6);
-    if (a < 0) { k.solid(() => k.oval(E + 42, G - 60, 7), 'r'); k.soft(.5 + .5 * sin(t * 5), () => k.ring(3, E + 42, G - 60, 15)) }
+    if (a < 0) { k.solid(() => k.oval(E + 42, G - 60, 7), 'g'); k.soft(.5 + .5 * sin(t * 5), () => k.ring(3, E + 42, G - 60, 15)) }
     if (a >= 0 && u >= 1 && q < 1) beam(k, q, E, M);
     if (a >= 0 && out > 0) k.man(M + 72 * out, G + 8, { walk: out < 1 ? t * 9 : undefined, look: -1, face: 'happy', R: out >= 1 ? WAVE(t) : undefined });
     if (a === 0 && out >= 1) k.tag('You', M + 72, G - 118, t);
@@ -4352,6 +4353,670 @@ const stepScene = (() => {
     if (m < 1) for (const [s, X] of [[-1, A - 46], [1, B - 46]]) halfBrain(k, mix(C - 40, X, m) + s * (2 + (a < 0 ? 3 + 3 * sin(t * 2.4) : 4)), 132 - sin(m * PI) * 62, s, 1.35);
     if (a < 0) k.fade(.4 + .4 * sin(t * 3), () => { for (const s of [-1, 1]) arrow(k, C - 40 + s * 52, 120, C - 40 + s * 106, 120) });
     if (wake) { const flip = sin(t * 2.2) > 0; for (const [X, d] of [[A, 1], [B, -1]]) k.man(X, G - 24, { col: d > 0 ? 'g' : 'v', look: d, face: a === 0 ? 'happy' : 'shock', L: d < 0 ? [-24, -56] : [-13, -34], R: d > 0 ? [24, -56] : [13, -34], air: 1 }); if (a === 0) { k.tag('You', A, G - 138, t); k.tag('You', B, G - 138, t + 1) } if (a === 1) k.tag('You?', flip ? A : B, G - 138, t); if (a === 2) k.fade(ss(2.6, 3.6, u), () => ghost(k, C, max(88, 150 - (u - 2.6) * 24), t)) } };
+  // ---- the pond. You wear red, and the child orange
+  const water = (k, x, w, t) => { const y = G + 4; k.solid(() => k.oval(x, y, w, 17), 's'); k.on('w', () => { for (const [i, [dx, dy, l]] of [[-.62, 4, 26], [.5, 8, 34], [-.12, 13, 30], [.7, -2, 18], [-.7, -4, 14]].entries()) { const q = sin(t * 1.6 + i) * 4; k.curve(3, [x + dx * w - l / 2 + q, y + dy - 2], [x + dx * w + q, y + dy - 7], [x + dx * w + l / 2 + q, y + dy - 2]) } }) };
+  // a child in the water: d from 0, struggling, to 1, gone under
+  const inWater = (k, x, t, d = 0, s = .62) => { const y = G + 8, b = sin(t * 5) * 3, f = 26 + b + d * 62; if (d < 1) k.man(x, y + f * s, { s, col: 'o', clip: -f, face: 'shock', hair: 'tuft', L: [-19 + sin(t * 9) * 5, -92 + cos(t * 9) * 5], R: [19 + cos(t * 8) * 5, -92 + sin(t * 8) * 5] });
+    if (d < .98) for (const r of [0, .5]) { const q = (t * .7 + r) % 1; k.soft((1 - q) * (1 - d * .5), () => k.ring(2.6, x, y - 1, 12 + q * 24, 3 + q * 5)) }
+    if (d > .4) for (let i = 0; i < 4; i++) { const q = (t * .9 + i / 4) % 1; k.soft(sin(q * PI) * ss(.4, .8, d) * .9, () => k.ring(2.2, x + sin(i * 7) * 9, y - 2 - q * 22, 2.4 + i % 3)) } };
+  const saved = (k, x, t, s = .62) => k.man(x, G, { s, col: 'o', hair: 'tuft', face: 'happy', L: [-12, -34], R: WAVE(t) });
+  // you wade in, pick the child up and carry them back. x0: where you stand, X: where the child is
+  const rescue = (k, t, u, x0, X, o = {}) => { const go = ss(.1, 1.7, u), back = ss(2.3, 3.9, u), x = mix(x0, X - 26, go - back), deep = 24 * ss(.55, 1, (x - x0) / (X - 26 - x0)), carry = u > 2.1 && u < 4, moving = u > .1 && u < 1.7 || u > 2.3 && u < 3.9;
+    if (u < 2.1) inWater(k, X, t);
+    if (u >= 4) saved(k, x0 + 44, t);
+    k.man(x, G + deep, { ...o, clip: deep > 3 ? -deep : undefined, walk: moving ? t * 10 : undefined, dir: back > 0 && back < 1 ? -1 : 1, look: 1, lean: moving ? .4 : 0, face: u > 2.1 ? 'happy' : 'shock', L: carry ? [24, -46] : u > 1.5 && u < 2.3 ? [24, -26] : [-13, -34], R: carry ? [28, -40] : u > 1.5 && u < 2.3 ? [30, -30] : [13, -34] });
+    if (carry) k.man(x + 23, G + deep - 26, { s: .62, col: 'o', hair: 'tuft', face: 'calm', L: [-14, -52], R: [12, -40], air: 1 });
+    if (u > 4) for (let i = 0; i < 4; i++) { const q = (t * 1.1 + i / 4) % 1; k.soft(1 - q, () => k.solid(() => k.oval(x + (i % 2 ? 11 : -11) + sin(i * 5) * 3, G - 6 + q * 8, 1.6, 2.4), 's', 1.6)) } };
+  const tuftOf = (k, x) => { k.line(3, [x - 5, G + 1], [x - 8, G - 8]); k.line(3, [x, G + 1], [x, G - 11]); k.line(3, [x + 5, G + 1], [x + 8, G - 8]) };
+  S.pond = (k, t, a, u) => { floor(k); for (const x of [40, 262, 604]) tuftOf(k, x); water(k, 430, 120, t);
+    if (a === 0) return rescue(k, t, u, 150, 430);
+    if (a === 1) { inWater(k, 430, t, ss(1.6, 3.4, u)); const x = 150 - 260 * ss(0, 3.6, u); if (x > -40) k.man(x, G, { walk: t * 9, dir: -1, look: -1 }); return }
+    inWater(k, 430, t); k.man(150, G, { ...PANIC(t), look: 1 });
+    // the new shoes, still shiny
+    k.solid(() => { k.line(4, [143, G - 3], [136, G - 3]); k.line(4, [157, G - 3], [165, G - 3]) }, 'w', 2.4); glint(k, 182, G - 14, t, 7, 4) };
+  S.crowd = (k, t, a, u) => { floor(k); const P = [[262, 'hat', 'g'], [318, 'bun', 'p'], [544, 'cap', 'v'], [586, 'pony', 's'], [622, '', 'b']];
+    P.forEach(([x, hair, col], i) => { const turn = sin(t * .9 + i * 2) > .5 ? -1 : 1, d = x > 400 ? -1 : 1; k.man(x, G - 8, { s: .86, hair, col, look: a === 1 && u > 3 ? 0 : turn * d, skirt: i % 2, L: i === 2 ? [8, -48] : [-10, -44], R: i === 2 ? [-8, -46] : i === 3 ? [-14, -58] : [10, -44] }) }); water(k, 430, 86, t);
+    if (a === 0) return rescue(k, t, u, 120, 430); inWater(k, 430, t, a === 1 ? ss(1.6, 3.4, u) : 0);
+    if (a === 1) { const x = mix(120, 206, ss(0, 1.2, u)); return k.man(x, G, { walk: u < 1.2 ? t * 9 : undefined, look: 1, L: [-10, -44], R: [10, -44], face: u > 3 ? 'sad' : 'calm' }) }
+    k.man(120, G, { ...PANIC(t), look: sin(t * 2) > 0 ? 1 : -1 }) };
+  // ---- the car
+  const train = (k, x, y, r = 0) => k.at(x, y, r, 1, 1, () => { k.solid(() => k.poly([0, -38], [18, -8], [0, -8]), 'a'); k.solid(() => k.box(-34, -84, 13, 26, 2), 'a'); k.solid(() => k.box(-150, -62, 150, 52, 7), 'g'); k.solid(() => k.box(-146, -78, 58, 17, 5), 'o'); k.solid(() => { for (const q of [-137, -113]) k.box(q, -55, 16, 18, 3) }, 's', 2.4); k.line(3.4, [-80, -34], [-4, -34]); k.solid(() => k.oval(-8, -48, 4), 'y', 2.4); for (const q of [-126, -92, -56, -22]) { k.solid(() => k.oval(q, -8, 8.5), 'a'); k.oval(q, -8, 2.6) } });
+  const bugatti = (k, x, y, crush) => k.at(x, y, 0, 1 - crush * .42, 1 + crush * .1, () => { if (crush) k.solid(() => k.poly([-20, -30], [-6, -62], [8, -30], [20, -58], [34, -24]), 'a'); k.solid(() => k.shape(c => { c.moveTo(-62, -12); c.bezierCurveTo(-62, -34, -40, -36, -24, -38); c.bezierCurveTo(-12, -56, 16, -56, 22, -38); c.lineTo(58, -32); c.lineTo(62, -12) }), 'v');
+    if (!crush) { k.solid(() => k.poly([-14, -39], [-6, -47], [10, -47], [14, -39]), 's', 2.2); k.curve(3, [-50, -22], [-8, -34], [34, -22]) } else k.line(3.4, [-40, -30], [-12, -14], [2, -30], [26, -12]); for (const q of [-40, 40]) { k.solid(() => k.oval(q, -8, 10.5), 'w'); k.oval(q, -8, 4) } });
+  const track = (k, P, Q) => { k.solid(() => { for (const [x, y] of P) k.line(3, [x, y + 3], [x, y + 11]) }, 'b', 2.2); k.line(4.4, ...Q) };
+  S.car = (k, t, a, u) => { const Y = 118, side = x => mix(Y, G, ss(230, 400, x)), sw = a === 0 ? 1 : 0; land(k, Y - 30);
+    { const P = [], Q = []; for (let x = 200; x <= 660; x += 10) Q.push([x, side(x)]); for (let x = 260; x < 650; x += 18) P.push([x, side(x)]); track(k, P, Q); const M = []; for (let x = 5; x < W; x += 18) M.push([x, Y]); track(k, M, [[-10, Y], [660, Y]]) }
+    const x = a < 0 ? 58 + sin(t * 30) * .8 : a === 0 ? min(58 + 330 * u * (1 + u * .2), 462) : 58 + 300 * u * (1 + u * .2), y = sw ? side(x - 40) : Y, hit = a === 0 ? ss(0, .12, (x - 420) / 42) : 0, X = 530, T = a === 1 ? cl((x - X + 20) / 30) : 0;
+    if (T < 1) k.man(X, Y - 2, { s: .62, col: 'o', hair: 'tuft', ...(a === 0 && u > 1.6 ? { face: 'happy', R: WAVE(t) } : PANIC(t)), look: -1 }); else { const q = u - 1.12; k.at(X + 40 + q * 20, min(Y - 6, Y - 60 - 70 * q + 90 * q * q), min(q * 4, 5), .8, .8, () => { k.solid(() => k.half(0, 0, 12), 's'); k.line(4.4, [-13, 0], [20, 0]) }) }
+    if (hit) for (let i = 0; i < 9; i++) { const q = u - 1.05, px = 500 + (rnd(i) * 200 - 70) * q, py = min(G, G - 30 - (90 + rnd(i + 9) * 130) * q + 190 * q * q); if (q > 0) k.at(px, py, q > 1.6 ? i : i + q * 8, 1, 1, () => i % 3 ? k.solid(() => k.line(3, [-6, 0], [6, 2]), 'v', 2.4) : k.solid(() => k.ring(2.6, 0, 0, 7), 'w', 2.2)) }
+    bugatti(k, 548, G - 2, hit); if (a !== 1 && !hit) glint(k, 610, G - 58, t, 8);
+    if (x < 850) train(k, x + 18, y, sw && x > 270 && x < 450 ? .32 * sin((x - 270) / 180 * PI) : 0);
+    if (a < 0) for (let i = 0; i < 3; i++) k.soft(.5 + .5 * sin(t * 9 + i), () => k.line(3.6, [2 + i * 4, 60 + i * 20], [-24, 60 + i * 20]));
+    const l = mix(-.5, .5, a === 0 ? ss(0, .25, u) : 0), lx = 192 + sin(l) * 40, ly = G - 6 - cos(l) * 40; k.line(6, [192, G - 4], [lx, ly]); k.solid(() => k.oval(lx, ly, 5.6), 'r'); k.solid(() => k.half(192, G, 11, 9), 'a'); k.line(5, [176, G + 1], [208, G + 1]);
+    if (a === 1 && u > 2.4) k.man(mix(150, 462, ss(2.4, 4, u)), G, { hair: 'hat', walk: u < 4 ? t * 9 : undefined, look: 1, face: 'sad', R: u > 4 ? [22 + sin(t * 6) * 5, -40] : undefined }); else k.man(150, G, { hair: 'hat', face: hit ? 'sad' : 'shock', look: 1, L: hit ? [-9, -72] : [-13, -34], R: a === 0 ? (hit ? [9, -72] : [lx - 150, ly - G]) : [22, -50 + sin(t * 8) * 4] }) };
+  // ---- far away, over the curve of the world
+  const world = k => { const f = x => G - 18 + (x - 320) ** 2 * .00016; for (const [x, h, c] of [[262, 26, 'v'], [318, 30, 'v'], [288, 40, 'v'], [346, 36, 'v']]) { k.solid(() => k.poly([x - h * .75, f(x) + 6], [x, f(x) - h], [x + h * .75, f(x) + 6]), c); if (h > 30) k.on('w', () => k.poly([x - 6, f(x) - h + 11], [x, f(x) - h + 3], [x + 6, f(x) - h + 11], [x, f(x) - h + 14])) }
+    k.solid(() => k.shape(c => { c.moveTo(-9, 280); for (let x = -9; x <= 650; x += 10) c.lineTo(x, f(x)); c.lineTo(650, 280) }), 'g') };
+  const buoy = (k, x, y, r, r2, turn = 0) => { k.solid(() => k.ring(6.5, x, y, r, r2), 'r'); k.on('w', () => { for (let i = 0; i < 4; i++) { const z = i * PI / 2 + turn; k.ring(6.5, x, y, r, r2, z, z + .55) } }) };
+  S.far = (k, t, a, u) => { world(k); water(k, 536, 66, t); const q = ss(.5, 2.3, u), up = ss(2.8, 3.8, u);
+    if (a === 0 && u > 2.3) { const y = -44 * sin(up * PI), x = mix(536, 616, up); if (up < 1) { k.man(x, G + 14 + y - 10 * up, { s: .56, col: 'o', hair: 'tuft', face: 'happy', L: [-14, -88], R: [14, -88], clip: up ? undefined : -24, air: 1 }); buoy(k, x, G - 4 + y - 6 * up, 20, 8) } else saved(k, 612, t, .56) } else inWater(k, 536, t, a === 1 ? ss(2, 3.8, u) : 0, .56);
+    if (a === 0 && u > .4 && u < 2.4) { const x = mix(120, 536, q), y = G - 60 - sin(q * PI) * 128 + 46 * q; buoy(k, x, y, 14, 14, t * 4); for (let i = 1; i < 4; i++) k.soft(.8 - i * .2, () => k.line(3.4, [x - 21 - i * 11, y + i * 4], [x - 26 - i * 11, y + i * 5])) }
+    if (a === 1) k.man(84, G + 2, { look: -1, L: [-10, -46], R: [-14, -58], face: 'calm' }); else k.man(84, G + 2, { look: 1, face: a === 0 && u > 3.8 ? 'happy' : 'sad', L: [-13, -34], R: a === 0 && u < .8 ? [22, -70] : [12, -52] });
+    // the money, or the new shoes
+    if (a < 0) { k.solid(() => k.box(88, G - 62, 30, 17, 2), 'w'); k.solid(() => k.oval(103, G - 53.5, 3.6), 'g', 2) } if (a === 1 && u > .6) { k.solid(() => k.box(118, G - 20, 40, 21, 3), 'y'); k.solid(() => k.box(114, G - 27, 48, 8, 2), 'o'); glint(k, 180, G - 34, t, 7, 4) } };
+  S.arm = (k, t, a, u) => { world(k); water(k, 536, 66, t); const out = a === 0 ? ss(.1, 1.7, u) : .12 + .03 * sin(t * 2), lift = a === 0 ? ss(2, 3, u) : 0, home = a === 0 ? ss(3.5, 5, u) : 0;
+    const top = [310, 26], from = [92, G - 54], X = mix(536, 612, ss(2.3, 3, u)), Y = G - 26 - 50 * sin(lift * PI), to = [X, Y], n = out * (1 - home), pt = q => { const e = 1 - q; return [e * e * from[0] + 2 * e * q * top[0] + q * q * to[0], e * e * from[1] + 2 * e * q * (top[1] - 60) + q * q * to[1]] };
+    if (a === 0 && u > 1.7) lift < 1 ? k.man(X, Y + 60, { s: .56, col: 'o', hair: 'tuft', face: 'happy', L: [-10, -92], R: [10, -92], clip: lift ? undefined : -60, air: 1 }) : saved(k, 612, t, .56); else inWater(k, 536, t, a === 1 ? ss(1.6, 3.4, u) : 0, .56);
+    // the other arm, in coils beside you
+    for (let i = 0; i < 4; i++) k.solid(() => k.ring(4.6, 38, G - 4 - i * 8, 22 - i * 2, 7), 'y', 2.6);
+    k.man(84, G + 2, { look: 1, face: a === 0 && lift >= 1 ? 'happy' : a === 1 ? 'sad' : 'shock', L: [-22, -20], R: home >= 1 ? [16, -40] : [9, -56] });
+    const p = []; for (let i = 0; i <= 40; i++) p.push(pt(n * i / 40)); const [hx, hy] = p[40], [gx, gy] = p[38], r = atan2(hy - gy, hx - gx);
+    k.solid(() => { k.line(5, ...p); if (n > .03) { k.oval(hx, hy, 5.5); for (const e of [-.7, 0, .7]) k.line(3, [hx, hy], [hx + cos(r + e) * 14, hy + sin(r + e) * 14]) } }, 'y', 2.6) };
+  // ---- a pond every day
+  S.daily = (k, t, a, u) => { floor(k); const T = a < 0 ? 0 : u, sp = 1.7, stopAt = 4.95, roll = a === 1 ? min(T / sp, stopAt) : T / sp, day = Math.floor(roll + .5) + 1, x0 = 250, span = 330;
+    for (let i = Math.floor(roll) - 1; i <= roll + 2; i++) { if (i < 0) continue; const X = x0 + 150 + (i - roll) * span, done = a >= 0 && i < roll - .35; water(k, X, 74, t + i); if (done) { if (X > -40) saved(k, X - 4 + 90, t + i, .56) } else inWater(k, X, t + i, a === 1 && T > stopAt * sp ? ss(1.5, 4, T - stopAt * sp) * (i < stopAt + 1 ? 1 : 0) : 0, .56) }
+    const sat = a === 1 && roll >= stopAt, near = abs(((roll + .5) % 1) - .85) < .2;
+    if (sat) { k.solid(() => { k.line(4, [x0 - 34, G - 28], [x0 - 34, G - 1]); k.line(4, [x0 + 20, G - 28], [x0 + 20, G - 1]) }, 'b'); k.solid(() => k.line(5, [x0 - 40, G - 28], [x0 + 26, G - 28]), 'b'); k.man(x0 - 8, G - 2, { face: 'calm', look: -1, L: [-13, -36], R: [17, -62] }); k.solid(() => k.oval(x0 + 10, G - 73, 7), 'p', 2.6); k.solid(() => k.poly([x0 + 4, G - 67], [x0 + 16, G - 67], [x0 + 10, G - 50]), 'o', 2.6) }
+    else k.man(x0, G + (a >= 0 && near ? 8 : 0), { walk: a >= 0 ? t * 12 : undefined, lean: a >= 0 ? .6 : 0, look: 1, face: a >= 0 ? (day > 6 ? 'dead' : 'shock') : 'calm', L: a >= 0 ? [-16, -46] : undefined, R: a >= 0 ? (near ? [30, -24] : [20, -50]) : undefined });
+    k.solid(() => k.box(24, 20, 128, 64, 8), 'w'); k.clip(c => c.roundRect(24, 20, 128, 64, 8), () => k.on('r', () => k.box(24, 20, 128, 15))); k.line(3, [24, 36], [152, 36]); for (const q of [54, 122]) k.line(5, [q, 13], [q, 27]); words(k, 'Day ' + (a === 0 ? Math.floor(1 + roll + roll ** 3 * .6).toLocaleString('en') : day), 88, 61, day > 99 || a === 0 && roll > 5 ? 24 : 28) };
+
+  // ---- the violinist: you on the left, the violinist on the right, back to back, with a tube between you
+  const pair = (k, t, a, u, label, o = {}) => { floor(k); const A = 236, B = 404, leave = a === 1, go = leave ? ss(.5, 2.8, u) : 0, up = a === 0 && o.up ? ss(2.4, 3.4, u) : 0;
+    bed(k, A); if (up < 1) k.at(2 * B, 0, 0, -1, 1, () => bed(k, B, () => patient(k, B, leave && u > 3.4 ? 'dead' : 'calm', 'v'))); else k.at(2 * B, 0, 0, -1, 1, () => bed(k, B));
+    if (go > 0 || up >= 1) { if (go < 1 || up) k.man(up ? A - 86 : mix(A - 50, -70, go), G, { walk: go > 0 && go < 1 ? t * 9 : undefined, dir: up ? 1 : -1, look: up ? 1 : -1, face: up ? 'happy' : 'calm', R: up ? WAVE(t) : undefined }); if (up) k.man(B + 86, G, { col: 'v', look: -1, face: 'happy', L: [-26, -60 + sin(t * 3) * 4], R: [6, -46] }) } else patient(k, A, 'calm');
+    if (go < .08 && up < 1) k.solid(() => k.curve(2.6, [A - 24, G - 52], [(A + B) / 2, G - 128 + sin(t * 2) * 3], [B + 24, G - 52]), 'r', 2.4);
+    if (go > 0) k.fade(1 - go, () => k.solid(() => k.curve(2.6, [B + 24, G - 52], [B - 10, G - 88], [B - 40, G - 74]), 'r', 2.4));
+    if (a < 0) k.tag('Violinist', B + 60, G - 82, t);
+    card(k, label, 320, 40, 25); if (a === 0 && !o.up) { const n = min(o.n, Math.floor(u * 2) + 1); words(k, o.unit + ' ' + n + ' of ' + o.n, 320, 84, 20) } };
+  S.violin = (k, t, a, u) => pair(k, t, a, u, 'Nine months', { n: 9, unit: 'Month' });
+  S.years = (k, t, a, u) => pair(k, t, a, u, 'Nine years', { n: 9, unit: 'Year' });
+  S.hour = (k, t, a, u) => pair(k, t, a, u, 'One hour', { up: 1 });
+  // a tiny house, with a child who keeps growing
+  S.house = (k, t, a, u) => { floor(k); const out = a === 0 ? ss(.4, 2.4, u) : 0, g = a === 1 ? 1.25 + .45 * ss(0, 2.5, u) : 1.25 + .08 * sin(t * 1.5) + .06 * out, x0 = 160, x1 = 470, top = 76;
+    k.soft(.75, () => k.on('w', () => k.box(x0, top, x1 - x0, G - top + 1))); k.line(6, [x0, G], [x0, top], [x1, top], [x1, out > 0 ? G - 76 : G]); k.solid(() => k.poly([x0 - 14, top + 2], [(x0 + x1) / 2, top - 54], [x1 + 14, top + 2]), 'r');
+    k.man(300, G, { s: g, col: 'o', hair: 'tuft', face: 'calm', L: [-18, -60], R: [26, -66] });
+    const x = a === 0 ? mix(430, 560, out) : 436; k.man(x, G, { walk: out > 0 && out < 1 ? t * 9 : undefined, look: a === 0 && out > 0 ? 1 : -1, face: a === 0 && out >= 1 ? 'happy' : 'shock', L: out > 0 ? [-13, -34] : [-24, -60], R: out > 0 ? [13, -34] : [-20, -40], s: a === 1 ? 1 - .2 * ss(0, 2.5, u) : 1, lean: a === 1 ? .5 : 0 }) };
+  S.fonda = (k, t, a, u) => { floor(k); bed(k, 170, () => patient(k, 170, 'calm')); const w = a === 1 ? ss(.4, 3.2, u) : 0, X = mix(560, 236, w);
+    k.man(X, G, { col: 'g', hair: 'hat', walk: w > 0 && w < 1 ? t * 8 : undefined, look: -1, dir: -1, face: a === 1 && w >= 1 ? 'happy' : 'calm', L: w >= 1 ? [-66, -48] : a === 0 ? [-22, -62] : [-13, -34], R: a === 0 ? [22, -62] : [13, -34] });
+    if (a < 0 || a === 0 && u < 1.2) k.tag('Henry Fonda', X, G - 112, t); if (a < 0) { k.dash([9, 9], 0, () => k.line(3.6, [280, 150], [500, 150])); words(k, 'far away', 390, 130, 20) }
+    if (a === 0 && u > .6) k.tag('Mine by right!', 140, G - 94, t); if (a === 1 && w >= 1) k.tag('How kind', 126, G - 94, t) };
+  // the open window, in the wall of your house
+  S.window = (k, t, a, u) => { floor(k); const wx = 470, run = a === 1 ? ss(.8, 2.6, u) : 0;
+    k.solid(() => k.box(wx - 56, 24, 112, G - 22, 3), 'o'); k.shade(() => { for (let i = 0; i < 8; i++) k.box(wx - 52 + (i % 2) * 58, 34 + i * 24, 40, 9, 2) }); k.solid(() => k.box(wx - 38, 64, 76, 84, 2), 's'); k.solid(() => k.poly([wx + 38, 64], [wx + 68, 82], [wx + 68, 152], [wx + 38, 148]), 'b');
+    if (a < 0) { k.clip(c => c.rect(0, 0, W, 150), () => k.man(wx + 6, 150, { col: 'a', cap: 'k', hair: 'cap', dir: -1, lean: -.6, look: -1, L: [-30, -30], R: [-36, -50], face: 'calm', air: 1 })) } k.solid(() => k.line(5, [wx - 46, 151], [wx + 46, 151]), 'w');
+    if (a < 0) k.tag('Burglar', wx, 24, t);
+    else if (a === 0) { k.solid(() => { k.line(4, [218, G - 40], [218, G - 2]); k.line(4, [272, G - 40], [272, G - 2]) }, 'b'); k.solid(() => k.line(10, [214, G - 50], [208, G - 102]), 'v'); k.man(246, G - 40, { col: 'a', cap: 'k', hair: 'cap', face: 'happy', L: [-18, -40], R: [24, -34], air: 1 }); k.solid(() => k.box(210, G - 54, 70, 15, 5), 'v'); k.man(110, G, { face: 'sad', look: 1, L: [-22, -58], R: [22, -58] }) }
+    else { const x = mix(300, wx, run); if (run < 1) k.man(x, G - 76 * ss(.6, 1, run), { col: 'a', cap: 'k', hair: 'cap', walk: t * 12, look: 1, face: 'shock', air: 1 }); k.man(150, G, { look: 1, face: 'calm', R: [40, -62], L: [-13, -34] }) } };
+  // people-seeds, drifting in through a hole in the mesh
+  S.seeds = (k, t, a, u) => { floor(k); const wx = 470; k.soft(.7, () => k.on('s', () => k.box(wx - 50, 60, 100, 110))); for (let i = 1; i < 6; i++) { k.line(2, [wx - 50 + i * 16.6, 60], [wx - 50 + i * 16.6, 170]); k.line(2, [wx - 50, 60 + i * 18.3], [wx + 50, 60 + i * 18.3]) } k.solid(() => k.oval(wx - 8, 116, 11, 10), 'w', 2); k.solid(() => k.line(5, [wx - 50, 60], [wx + 50, 60], [wx + 50, 170], [wx - 50, 170], [wx - 50, 60]), 'b');
+    for (let i = 0; i < 6; i++) { const q = (t * .12 + i / 6) % 1, x = 640 - q * 150, y = 60 + i * 20 + sin(t * 2 + i) * 8; if (x > wx + 60) { k.line(2.2, [x, y], [x + 8, y - 9]); k.line(2.2, [x, y], [x + 11, y - 3]); k.solid(() => k.oval(x, y, 3.6), 'o', 2.4) } }
+    const g = a < 0 ? .2 + .1 * sin(t) : a === 0 ? .2 + .8 * ss(0, 3, u) : .2 * (1 - ss(.5, 1.6, u)), X = 300;
+    k.solid(() => k.box(80, G - 5, 330, 7, 3), 'v');
+    if (a !== 0) { k.line(4, [X, G - 6], [X, G - 40 * g - 10]); k.solid(() => { k.oval(X - 8, G - 40 * g - 12, 7, 3.5, .3); k.oval(X + 8, G - 40 * g - 8, 7, 3.5, -.3) }, 'g', 2.6) } else k.man(X, G - 5, { s: .3 + .4 * g, col: 'g', hair: 'tuft', face: 'happy', R: WAVE(t) });
+    k.man(140, G - 5, { look: 1, face: a === 0 ? 'sad' : 'calm', L: [-13, -34], R: a === 1 && u < 1.6 ? [40, -30] : [13, -34] }) };
+
+  // ---- the non-identity problem: this child, and the different child who would have been born instead (pale, like the picture on the map)
+  const kid = (k, x, o = {}) => k.man(x, G, { s: .55, col: 's', face: o.face || 'calm', look: o.look || 0, R: o.wave ? WAVE(o.t) : undefined, ...(o.pale ? { col: 'w', skin: 'w' } : {}) });
+  const pale = { col: 'w', skin: 'w' };
+  const frame = (k, x, w, label) => { k.soft(.5, () => k.on('w', () => k.oval(x + w / 2, 150, w / 2, 76))); k.dash([6, 8], 0, () => k.ring(3, x + w / 2, 150, w / 2, 76)); words(k, label, x + w / 2, 56, 19) };
+  S.ni1 = (k, t, a, u) => { floor(k); const later = a < 0 ? ss(2, 3, t) : 1; k.man(150, G, { s: .82, hair: 'bun', skirt: 1, look: 1, face: 'calm', R: [16, -40] }); kid(k, 200, { look: -1 }); card(k, 'Now', 175, 40, 21);
+    if (later > 0) k.fade(later, () => { frame(k, 330, 260, 'If she had waited'); k.man(420, G - 10, { s: .78, hair: 'bun', skirt: 1, look: 1, face: 'happy' }); kid(k, 480, { pale: 1, face: 'happy', look: -1 }) });
+    if (a >= 0) k.tag(a ? 'Not wrong' : 'Wrong', 175, 108, t) };
+  S.ni2 = (k, t, a, u) => { floor(k); kid(k, 200, { face: a === 1 ? 'happy' : 'calm', wave: a === 1, t, look: 1 }); k.tag('This child', 200, G - 72, t);
+    frame(k, 360, 200, 'Born instead, if she’d waited'); words(k, '≠', 320, G - 34, 46); kid(k, 460, { pale: 1, face: 'happy', look: -1 });
+    if (a === 0) k.tag('Worse off than what?', 180, 66, t); if (a === 1) k.tag('Glad to be here', 200, 66, t + 1) };
+  S.ni3 = (k, t, a, u) => { const x0 = 70, x1 = 610, yb = 200, q = a < 0 ? ss(.4, 4, t) : 1, xe = mix(x0, x1, q); k.soft(.5, () => k.on('w', () => k.box(x0, 40, x1 - x0, yb - 40)));
+    k.line(4, [x0, 40], [x0, yb], [x1, yb]); words(k, 'How good life is', x0 + 62, 24, 19); words(k, 'Centuries', 340, 224, 19);
+    const C = () => 120, D = x => x < 210 ? 100 : x < 250 ? mix(100, 165, (x - 210) / 40) : 165;
+    const path = (f, x) => { const P = []; for (let z = x0 + 3; z <= x; z += 6) P.push([z, f(z)]); return P.length ? P : [[x0 + 3, f(x0)]] };
+    k.solid(() => k.line(4, ...path(C, xe)), 'g'); k.solid(() => k.line(4, ...path(D, xe)), 'r'); if (q > .9) { words(k, 'Conservation', 556, 104, 18); words(k, 'Depletion', 560, 184, 18) }
+    if (q > .6) for (let i = 0; i < 4; i++) { k.man(310 + i * 34, 112, { s: .3, col: 's', face: 'calm' }); k.man(310 + i * 34, 157, { s: .3, ...pale, face: 'sad' }) }
+    if (a >= 0) k.tag(a ? 'Nobody worse off' : 'Wrong', 232, 66, t) };
+  S.ni4 = (k, t, a, u) => { floor(k); for (let i = 0; i < 4; i++) k.man(70 + i * 50, G, { s: .7, ...pale, face: 'happy', R: i === 1 ? WAVE(t + i) : undefined }); under(k, 'Who would have lived', 145);
+    for (let i = 0; i < 4; i++) k.man(410 + i * 50, G, { s: .7, col: ['s', 'g', 'v', 'o'][i], face: 'calm' }); under(k, 'Who will live', 485); words(k, 'same number, different people', 320, 84, 20);
+    if (a >= 0) k.tag(['Harmed', 'Worse, but no one harmed', 'Not wrong'][a], a === 0 ? 485 : 320, a === 0 ? 126 : 40, t) };
+
+  // ---- the Repugnant Conclusion: each world is a box, as wide as the number of people, as tall as how good their lives are
+  const block = (k, x, w, h, col = 'v') => { if (w < 1 || h < .5) return; k.solid(() => k.box(x, G - h, w, h, min(4, h / 2)), col, w < 90 ? 2.2 : OL); if (h > 20) k.shade(() => k.box(x, G - min(12, h * .15), w, min(12, h * .15))) };
+  const NEW = 'y';
+  // A on its own, then A slides aside and the yellow group arrives: A+. Loops until answered
+  S.add1 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t % 6.5 : 99, m = ss(1.4, 2.2, tt), q = ss(2.4, 3.4, tt), ax = mix(220, 70, m);
+    block(k, ax, 200, 160); under(k, 'Ten billion, very good lives', ax + 100, 18); if (q > 0) { block(k, mix(660, 330, q), 200, 92, NEW); k.fade(q, () => under(k, 'Ten billion more, good lives', 434, 18)) }
+    card(k, q < .5 ? 'A' : 'A+', q < .5 ? ax + 100 : 320, 34, 25); if (a >= 0) k.tag(a ? 'Worse' : 'No worse', 470, 92, t) };
+  // A+ slides to the left and closes up into one tall bar with a small bar beside it; then B rises beside it to compare
+  S.add2 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, m = ss(.8, 2.4, tt), b = ss(2.6, 3.8, tt), w = mix(200, 110, m);
+    const ax = mix(70, 40, m), ex = mix(330, ax + w, m); block(k, ax, w, 160); block(k, ex, w, 92, NEW);
+    if (m < .5) { k.soft(1 - m * 2, () => { under(k, 'Very good', ax + w / 2); under(k, 'Good', ex + w / 2) }); card(k, 'A+', 320, 34, 25) }
+    else { card(k, 'A+', ax + w, 34, 25); k.soft(m * 2 - 1, () => under(k, 'A+', ax + w)) }
+    if (b > 0) { k.dash([5, 8], 0, () => k.line(3, [20, G - 160], [620, G - 160])); const bx = 380, h = 120 * b; block(k, bx, 110, h); block(k, bx + 110, 110, h, NEW); card(k, 'B', bx + 110, 34, 25); k.soft(b, () => under(k, 'B: equal, more in all', bx + 110)) }
+    if (a >= 0) k.tag(a ? 'Not better' : 'B is better', 490, 92, t) };
+  // Parfit's chain: A, A+, B, B+, C ... Z. Each new world arrives on the right; the ones before shrink into a row on the left
+  const CHAIN = (() => { const L = [], N = ['A', 'B', 'C', 'D']; let P = 1, h = 160; N.forEach(n => { L.push({ n, g: [[P, h, 0]] }); L.push({ n: n + '+', g: [[P, h, 0], [P, h * .58, 1]] }); P *= 2; h *= .75 }); L.push({ n: '…', g: [] }); L.push({ n: 'Z', g: [[0, 7, 1]] }); return L })();
+  const gw = P => 50 * Math.sqrt(P), cw = w => w.n === 'Z' ? 290 : w.g.reduce((s, [P]) => s + gw(P), 0);
+  const worldAt = (k, w, x, sx, sy = sx) => { if (w.n === '…') { words(k, '…', x + 20 * sy, G - 20 * sy, 40 * sy); return } if (w.n === 'Z') return block(k, x, 290 * min(1, sx), 7 * sy + 2, NEW); let z = x; for (const [P, h, c] of w.g) { block(k, z, gw(P) * sx, h * sy, c ? NEW : undefined); z += gw(P) * sx } };
+  const bigX = w => w.n === 'Z' || w.n === '…' ? 1 : min(2.4, 290 / cw(w));
+  S.add3 = (k, t, a, u) => { floor(k); const D = 1.7, N = CHAIN.length, tt = a < 0 ? t % (N * D + 4) : 99, s = min(N - 1, Math.floor(tt / D)), f = a < 0 ? cl((tt - s * D) / .7) : 1, ss1 = ss(0, 1, f);
+    const SW = 76, X0 = 12, slots = 3, cx = 330, sc0 = w => min(.34, 64 / max(1, cw(w)));
+    // the row of earlier worlds: the last few, with the newest of them sliding in from the big area
+    const first = max(0, s - slots); for (let i = first; i < s; i++) { const j = i - first - (s > slots ? 1 - ss1 : 0), w = CHAIN[i], last = i === s - 1;
+      const x = last ? mix(cx, X0 + (s - 1 - first) * SW, ss1) : X0 + j * SW, sc = last ? mix(1, sc0(w), ss1) : sc0(w), sx = last ? mix(bigX(w), sc0(w), ss1) : sc0(w); if (x < -40) continue; worldAt(k, w, x, sx, sc); if (sc < .5) words(k, w.n, x + min(32, cw(w) * sx / 2), 247, 19) }
+    const cur = CHAIN[s]; k.fade(ss(.3, 1, f), () => worldAt(k, cur, cx, bigX(cur), 1)); card(k, cur.n === '…' ? 'and so on' : cur.n, cx + min(145, cw(cur) * bigX(cur) / 2), 34, 25);
+    if (s > 0 && f > .6) { const lbl = cur.n === 'Z' ? 'better, so Z is better than A?' : cur.n.endsWith('+') ? 'no worse than ' + CHAIN[s - 1].n + '?' : cur.n === '…' ? 'better, better…' : 'better than ' + CHAIN[s - 1].n + '?'; arrow(k, 250, 140, 318, 140, ss(.6, 1, f), 4.4); words(k, lbl, cur.n === 'Z' ? 470 : 150, cur.n === 'Z' ? 88 : 102, 20) }
+    if (cur.n === 'Z') under(k, 'Z: a vast number of lives, barely worth living', 462, 17.5);
+    if (a >= 0) k.tag(a ? 'Worse' : 'Better', 520, 150, t) };
+  S.add4 = (k, t, a, u) => { const X = [50, 176, 302, 428, 580], N = ['A', 'A+', 'B', '…', 'Z'], Y = 130;
+    for (let i = 0; i < 4; i++) { arrow(k, X[i] + 32, Y, X[i + 1] - 32, Y, 1, 4.4); words(k, i ? 'better' : 'no worse', (X[i] + X[i + 1]) / 2, Y - 34, 19) }
+    k.curve(4, [X[0], Y + 26], [315, Y + 142], [X[4], Y + 26]); X.forEach((x, i) => card(k, N[i], x, Y, 26, i % 4 ? 'w' : 'v')); words(k, 'so Z is better than A?', 315, Y + 58, 21);
+    const sp = (t * .5) % 1; if (a < 0) k.solid(() => k.oval(mix(X[0], X[4], sp), Y - 56, 6), NEW);
+    const cross = (x, y) => k.solid(() => { k.line(6, [x - 14, y - 14], [x + 14, y + 14]); k.line(6, [x + 14, y - 14], [x - 14, y + 14]) }, 'r');
+    if (a === 0) cross(113, Y); if (a === 1) cross(239, Y); if (a === 2) cross(315, Y + 86); if (a === 3) k.tag('Better', X[4], Y - 62, t) };
+  // ---- Newcomb's boxes
+  const bill = (k, s, x, y) => { card(k, s, x, y, 18, 'g') };
+  const carton = (k, x, col, f, w = 46) => { k.solid(() => k.box(x - w, G - 72, 2 * w, 72, 4), col); k.solid(() => k.box(x - w + 8, G - 65, 2 * w - 16, 57, 3), 'w', 2.2); f?.() };
+  const openBox = (k, x, s) => { k.solid(() => { k.poly([x - 46, G - 72], [x - 62, G - 86], [x - 58, G - 90], [x - 40, G - 74]); k.poly([x + 46, G - 72], [x + 62, G - 86], [x + 58, G - 90], [x + 40, G - 74]) }, 'y'); carton(k, x, 'y', () => s && bill(k, s, x, G - 36)) };
+  const shut = (k, x, lid, inside, glass) => {
+    if (glass) { k.soft(.7, () => k.on('s', () => k.box(x - 62, G - 74, 124, 74))); if (inside) bill(k, inside, x, G - 36); k.line(5, [x - 62, G - 74], [x - 62, G], [x + 62, G], [x + 62, G - 74], [x - 62, G - 74]); k.on('w', () => { k.line(3.4, [x - 50, G - 60], [x - 34, G - 66]); k.line(3.4, [x + 36, G - 10], [x + 50, G - 16]) }); return }
+    if (lid > 0) carton(k, x, 'v', () => inside && bill(k, inside, x, G - 36), 62); else k.solid(() => k.box(x - 62, G - 74, 124, 74, 4), 'v'); k.at(x - 64, G - 76, -lid * 1.9, 1, 1, () => k.solid(() => k.box(0, -8, 128, 10, 3), 'v')) };
+  S.boxes = (k, t, a, u) => { floor(k); const lid = a < 0 ? 0 : ss(1.4, 2.2, u);
+    k.man(100, G, { col: 'g', hair: 'hat', look: 1, face: 'calm', R: [30, -70], L: [-13, -34] }); k.tag('Predictor', 100, G - 112, t); openBox(k, 290, '$1,000'); shut(k, 500, lid, a === 0 ? '$1,000,000' : '', false);
+    if (a < 0) k.soft(.5 + .5 * sin(t * 3), () => words(k, '?', 500, G - 38, 40)); else k.man(386, G, { look: 1, face: lid > .9 ? (a === 0 ? 'happy' : 'sad') : 'calm', L: a === 1 ? [-46, -44] : [-13, -34], R: [44, -50] });
+    if (a === 1 && lid > .9) words(k, 'empty', 500, G - 38, 20) };
+  S.rules = (k, t, a, u) => { floor(k); openBox(k, 230, '$1,000'); shut(k, 410, 0); const p = a < 0 ? 0 : ss(0, 1, u);
+    words(k, a === 1 ? 'Already full, or already empty.' : a === 0 ? 'One box: about $990,000 on average' : 'Which rule?', 320, 40, 23);
+    if (a === 0) k.soft(p, () => words(k, 'Both: about $11,000', 320, 72, 21)); if (a === 1) { k.soft(p, () => words(k, 'Either way, +$1,000', 320, 72, 21)); arrow(k, 230, 92, 230, G - 88, p) } };
+  S.glass = (k, t, a, u) => { floor(k); const w = a < 0 ? 0 : ss(.6, 2.6, u), x = mix(380, 560, w), held = f => k.at(x + 4, G - 34 - G * .5, 0, .5, .5, f);
+    if (a !== 1) openBox(k, 230, '$1,000'); if (a < 0) { shut(k, 410, 0, '$1,000,000', true); k.man(560, G, { look: -1, face: 'shock' }); return }
+    k.man(x, G, { walk: w > 0 && w < 1 ? t * 8 : undefined, look: 1, R: [28, -50], L: [-20, -50], face: w >= 1 ? 'happy' : 'calm' }); held(() => { if (a === 1) k.at(0, -80, 0, 1, 1, () => openBox(k, 0, '$1,000')); shut(k, 0, 0, '$1,000,000', true) }) };
+  S.twin = (k, t, a, u) => { floor(k); k.solid(() => k.box(312, 20, 16, G - 19, 2), 'a'); const p = a < 0 ? 0 : ss(.3, 1.2, u);
+    for (const [x, d] of [[200, 1], [440, -1]]) { k.man(x, G, { col: 'o', look: d, face: a === 1 ? 'shock' : 'calm', R: a === 0 ? [d > 0 ? 6 : -6, -66] : [13, -34], L: a === 1 ? [-24 * d, -60] : [-13, -34] }); if (a === 1) k.soft(p, () => { for (let i = 0; i < 3; i++) k.line(3.4, [x + d * (20 + i * 6), G - 80 - i * 8], [x + d * (32 + i * 8), G - 88 - i * 12]) }); if (a >= 0) k.fade(p, () => card(k, a === 0 ? '1 year' : '5 years', x, 44, 22)) } };
+  const helix = (k, x, t) => { for (let y = 36; y < 210; y += 16) k.line(3, [x + 22 * sin(y / 22 + t), y], [x + 22 * sin(y / 22 + t + PI), y]); for (const [s, col] of [[0, 'p'], [PI, 's']]) { const P = []; for (let y = 30; y <= 210; y += 4) P.push([x + 22 * sin(y / 22 + t + s), y]); k.solid(() => k.line(4.4, ...P), col, 2.6) } };
+  S.gene = (k, t, a, u) => { floor(k); helix(k, 470, t * .6); k.tag('A gene', 470, 26, t); const smoke = a !== 0;
+    k.man(230, G, { look: 1, face: a === 0 ? 'sad' : a === 1 ? 'happy' : 'calm', R: smoke ? [16, -78] : [13, -34], L: [-13, -34] });
+    if (smoke) { k.solid(() => k.line(3, [246, G - 78], [262, G - 82]), 'w', 2.2); k.on('r', () => k.oval(263, G - 82, 2.6)); for (let i = 0; i < 3; i++) { const q = (t * .5 + i / 3) % 1; k.soft(1 - q, () => k.ring(2.8, 268 + q * 20, G - 94 - q * 60, 4 + q * 8)) } } else k.solid(() => k.line(3, [280, G - 3], [296, G - 3]), 'w', 2.2) };
+  S.toxin = (k, t, a, u) => { floor(k); k.solid(() => { k.line(4, [396, G - 56], [396, G - 2]); k.line(4, [524, G - 56], [524, G - 2]) }, 'b'); k.solid(() => k.line(6, [380, G - 58], [540, G - 58]), 'b'); k.solid(() => k.box(458, G - 125, 14, 15, 2), 'b'); k.solid(() => k.box(449, G - 112, 32, 50, 7), 'g'); k.on('w', () => { k.oval(465, G - 91, 9); k.box(460, G - 86, 10, 9, 2) }); k.oval(461.5, G - 91, 2.3); k.oval(468.5, G - 91, 2.3);
+    card(k, '11:59 PM', 320, 36, 22); k.man(250, G, { look: 1, face: a === 1 ? 'sad' : 'calm', L: a === 1 ? [-26, -64] : [-13, -34], R: a === 1 ? [26, -64] : [10, -66] });
+    if (a === 0) think(k, 330, 98, t, () => words(k, u < 2 ? 'I will…' : 'Will I?', 330, 98, 21)); if (a === 1 && u > .8) k.tag('No million', 250, G - 112, t) };
+  // ---- Sleeping Beauty
+  const coin = (k, x, y, t, s = 'H') => { const r = 24 * abs(cos(t * 3)) + 2; k.solid(() => k.oval(x, y, r, 24), 'y'); if (r > 14) { k.at(x, y, 0, r / 26, 1, () => k.ring(1.8, 0, 0, 19, 19)); words(k, s, x, y + 1, 25) } };
+  S.sleep = (k, t, a, u) => { floor(k); bed(k, 170, () => patient(k, 170, 'calm', 'p')); k.soft(.6 + .4 * sin(t * 2), () => words(k, 'z', 118 + sin(t) * 4, G - 76, 24));
+    if (a < 0) { coin(k, 170, 70, t, sin(t * 3) > 0 ? 'H' : 'T'); return }
+    const C = a === 0 ? ['Heads, Monday', 'Tails, Monday', 'Tails, Tuesday'] : ['Heads', 'Tails'];
+    C.forEach((s, i) => k.fade(ss(i * .3, i * .3 + .6, u), () => { const y = 58 + i * 52; card(k, s, 410, y, 22, s[0] === 'H' ? 'y' : 's'); words(k, a === 0 ? '1 in 3' : '1 in 2', 560, y, 22) })) };
+  S.thousand = (k, t, a, u) => { floor(k); bed(k, 150, () => patient(k, 150, 'calm', 'p')); const n = a < 0 ? Math.floor(t * 40) % 1001 : 1000;
+    words(k, 'Tails: waking ' + n.toLocaleString('en'), 440, 54, 24); words(k, 'Heads: one waking', 440, 92, 22);
+    if (a >= 0) k.fade(ss(.2, 1, u), () => card(k, a === 0 ? 'Heads: about 1 in 1,000' : 'Heads: still 1 in 2', 440, 148, 22, 'y')) };
+  S.monday = (k, t, a, u) => { floor(k); bed(k, 170); k.man(150, G - 24, { s: .9, col: 'p', face: 'calm', look: 1, L: [-13, -34], R: [13, -34], air: 1 }); k.man(420, G, { col: 'g', hair: 'bun', skirt: 1, look: -1, face: 'happy', L: [-30, -84], R: [-4, -84] }); k.solid(() => k.box(324, 86, 130, 44, 5), 'w'); words(k, 'Monday', 389, 108, 25);
+    if (a >= 0) k.fade(ss(.3, 1.2, u), () => card(k, 'Heads: ' + (a === 0 ? '1 in 2' : '2 in 3'), 552, 150, 22, 'y')); else coin(k, 560, 150, t * .2, 'H') };
+  S.bets = (k, t, a, u) => { floor(k); bed(k, 150); k.man(130, G - 24, { s: .9, col: 'p', face: a === 1 ? 'calm' : 'happy', look: 1, R: a === 1 ? [22, -50 + sin(t * 8) * 3] : [24, -46], L: [-13, -34], air: 1 });
+    card(k, 'Heads: win $15', 440, 44, 22, 'y'); card(k, 'Tails: lose $10', 440, 90, 22, 's');
+    if (a === 0) k.soft(ss(.5, 1.5, u), () => { words(k, 'Monday −$10, Tuesday −$10', 440, 142, 20); words(k, 'So tails costs you $20', 440, 172, 21) }); if (a === 1) k.soft(ss(.5, 1.5, u), () => words(k, 'No bet, nothing lost', 440, 150, 22)) };
+  // ---- the arrow in the wood, and what comes after
+  const tree = (k, x, h) => { k.solid(() => k.box(x - 5, G - 32, 10, 33, 2), 'b'); k.solid(() => k.poly([x - h * .36, G - 28], [x, G - h], [x + h * .36, G - 28]), 'g') };
+  const wood = k => { for (const [x, h] of [[430, 170], [560, 186], [500, 140], [618, 150]]) tree(k, x, h) };
+  S.arrow = (k, t, a, u) => { floor(k); wood(k); const q = a < 0 ? (t * .5) % 1 : 1, x = mix(130, 470, q), y = G - 70 - sin(q * PI) * 50;
+    k.man(90, G, { look: 1, face: a === 0 ? 'sad' : 'calm', L: [40, -60], R: [10, -56] }); k.line(1.8, [126, G - 104], [q < .1 ? 118 : 126, G - 64], [126, G - 24]); k.solid(() => k.curve(3, [126, G - 104], [152, G - 64], [126, G - 24]), 'b', 2.4);
+    if (a >= 0) k.man(528, G, { s: .8, col: 's', look: -1, face: 'shock', L: [-20, -60], R: [-6, -44] });
+    { const r = q < 1 ? atan2(-cos(q * PI), 3) * .5 : 0; k.at(x, y, r, 1, 1, () => { k.line(4, [-34, 0], [0, 0]); k.solid(() => k.poly([8, 0], [-5, -5], [-5, 5]), 'a', 2.4); k.solid(() => k.poly([-40, -5], [-30, 0], [-40, 5]), 'r', 2.2) }) }
+    if (a >= 0) k.tag('Ow!', 528, G - 100, t) };
+  S.bottle = (k, t, a, u) => { floor(k); wood(k); const later = a >= 0 ? ss(.4, 1.4, u) : 0;
+    if (later < .5) { const w = a < 0 ? (t * .25) % 1 : 1, x = mix(40, 360, w); k.fade(1 - later * 2, () => k.at(220, G - 6, .3, 1, 1, () => { k.solid(() => k.box(-2.5, -24, 5, 10, 1), 'g', 2.4); k.solid(() => k.box(-6, -14, 12, 20, 3), 'g', 2.4) })); k.man(x, G, { walk: t * 9, look: 1 }) }
+    if (later > 0) { k.fade(later, () => { card(k, 'A hundred years later', 200, 44, 22); for (const [x, r] of [[206, 0], [224, 1.4], [240, 2.2]]) k.at(x, G - 4, r, 1, 1, () => k.solid(() => k.poly([0, -7], [6, 2], [-6, 3]), 'g', 2)) }); const c = ss(1.4, 3, u); k.man(mix(-40, 200, c), G, { s: .62, col: 'o', hair: 'tuft', walk: c < 1 ? t * 10 : undefined, look: 1, face: c >= 1 ? 'sad' : 'calm' }); if (c >= 1) k.tag('Ow!', 200, G - 76, t) } };
+  S.others = (k, t, a, u) => { floor(k); k.solid(() => k.box(315, 30, 10, G - 29, 2), 'a'); card(k, 'If we save', 160, 40, 22); card(k, 'If we use it up', 480, 40, 22);
+    [['', 70, 'r'], ['bun', 130, 's'], ['hat', 190, 'g'], ['pony', 250, 'v']].forEach(([h, x, col], i) => k.man(x, G, { s: .82, col, hair: h, skirt: i % 2, face: 'happy', look: sin(t + i) > 0 ? 1 : -1 }));
+    [['cap', 390, 'o'], ['tuft', 450, 'p'], ['', 510, 'b'], ['bun', 570, 'y']].forEach(([h, x, col], i) => k.man(x, G, { s: .82, col, hair: h, skirt: (i + 1) % 2, face: a === 0 ? 'sad' : 'calm', look: sin(t + i) > 0 ? 1 : -1 }));
+    if (a >= 0) k.soft(ss(.3, 1.2, u), () => words(k, a === 0 ? 'Wronged?' : a === 1 ? 'Glad to be here' : 'Not wronged, but worse off', 482, 88, 21)) };
+  S.wars = (k, t, a, u) => { floor(k); for (const x of [213, 426]) k.solid(() => k.box(x - 4, 130, 8, G - 129, 2), 'a'); card(k, 'Peace', 106, 34, 21); card(k, '99% die', 320, 34, 21); card(k, 'Everyone dies', 534, 34, 21);
+    for (let i = 0; i < 5; i++) k.man(36 + i * 34, G, { s: .62, col: ['r', 's', 'g', 'v', 'o'][i], hair: ['', 'bun', 'hat', 'pony', 'tuft'][i], face: 'happy', look: sin(t * .8 + i) > 0 ? 1 : -1 }); k.man(320, G, { s: .62, col: 's', face: 'sad' });
+    if (a >= 0) { const p = ss(.2, 1.2, u), x1 = a === 0 ? 150 : 364, x2 = a === 0 ? 276 : 490; arrow(k, x1, 98, x2, 98, p, 6); k.soft(p, () => words(k, 'the bigger step', (x1 + x2) / 2, 72, 20)) } };
+  // ---- talking with God
+  const cloud = (k, x, y, t) => { for (let i = 0; i < 5; i++) { const r = PI * (.15 + i * .175); k.fade(.5 + .5 * sin(t * 2 + i), () => k.solid(() => k.line(3, [x + cos(r) * 80, y + 38 + sin(r) * 30], [x + cos(r) * 104, y + 44 + sin(r) * 44]), 'y', 2.4)) } k.solid(() => { k.oval(x - 46, y + 8, 30, 22); k.oval(x, y - 6, 40, 30); k.oval(x + 46, y + 8, 30, 22); k.box(x - 70, y + 8, 140, 22, 11) }, 'w') };
+  S.which = (k, t, a, u) => { floor(k); cloud(k, 470, 56, t); k.man(110, G, { look: 1, face: 'calm', L: [-13, -34], R: [14, -60] }); card(k, 'Good', 290, 166, 26, 'y'); const p = a < 0 ? 0 : ss(.2, 1.6, u);
+    if (a === 0) { arrow(k, 424, 112, 328, 150, p); k.soft(p, () => words(k, 'commanded, so good', 474, 192, 21)) } if (a === 1) { arrow(k, 330, 150, 426, 112, p); k.soft(p, () => words(k, 'good, so commanded', 474, 192, 21)) } };
+  S.cruel = (k, t, a, u) => { floor(k); cloud(k, 470, 56, t); k.man(130, G, { look: 1, face: a === 1 ? 'shock' : a === 2 ? 'happy' : 'calm', bob: a === 0 ? abs(sin(t * 4)) * -3 : 0, L: a === 1 ? [-30, -60] : [-13, -34], R: a === 1 ? [30, -60] : [13, -34] }); k.man(300, G, { s: .9, col: 's', hair: 'bun', skirt: 1, look: -1, face: 'shock' });
+    if (a < 0) k.tag('Be cruel?', 470, 146, t); if (a === 0) k.tag('If God says so', 130, G - 112, t); if (a === 1) k.tag('Still wrong', 130, G - 112, t); if (a === 2) k.fade(ss(.2, 1.2, u), () => heart(k, 470, 56, 2.6)) };
+
+  // ---- Gettier cases
+  const handsAt = (k, x, y, r, h, m, sec) => { k.line(6, [x, y], [x + cos(h) * r * .5, y + sin(h) * r * .5]); k.line(4.4, [x, y], [x + cos(m) * r * .78, y + sin(m) * r * .78]); if (sec !== undefined) k.on('r', () => k.line(2.6, [x, y], [x + cos(sec) * r * .85, y + sin(sec) * r * .85])); k.oval(x, y, 4.4) };
+  S.clock = (k, t, a, u) => { floor(k); const cx = 430, cy = 82, r = 48;
+    k.solid(() => k.line(8, [cx, cy + r], [cx, G - 4]), 'v'); k.solid(() => k.box(cx - 16, G - 7, 32, 9, 3), 'v'); k.solid(() => k.oval(cx, cy, r + 7), 'v'); k.solid(() => k.oval(cx, cy, r - 1), 'w', 2.4); for (let i = 0; i < 12; i++) { const z = i / 12 * PI * 2; k.line(i % 3 ? 2.4 : 4.4, [cx + cos(z) * r * .8, cy + sin(z) * r * .8], [cx + cos(z) * r * .88, cy + sin(z) * r * .88]) }
+    handsAt(k, cx, cy, r, -PI / 2 + PI / 3, -PI / 2, 1.9 + sin(t * 24) * .015);
+    const x = a < 0 ? mix(70, 270, ss(0, 2.2, t)) : 270; k.man(x, G, { walk: a < 0 && t < 2.2 ? t * 9 : undefined, look: 1, face: a === 1 ? 'sad' : 'calm', R: [10, -40] });
+    if (a >= 0 || t > 2.6) think(k, 210, 56, t, () => words(k, '2:00', 210, 56, 28), -1);
+    if (a >= 0) { k.soft(ss(0, .8, u), () => { k.line(2, [cx - r * .7, cy - r * .7], [cx - r * .2, cy - r * .4]); k.line(2, [cx - r * .7, cy - r * .7], [cx - r * .35, cy - r * .15]); k.ring(1.8, cx - r * .62, cy - r * .62, 10, 10, 0, PI / 2); k.ring(1.8, cx - r * .62, cy - r * .62, 18, 18, 0, PI / 2) }); card(k, 'Stopped yesterday', 560, 166, 19); k.tag(a ? 'Lucky' : 'I know', 310, 112, t) } };
+  const coin9 = (k, x, y, col = 'y') => { k.solid(() => k.oval(x, y, 6), col, 2.4); k.ring(1.6, x, y, 3) };
+  S.coins = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, S1 = 170, J = 330;
+    k.man(S1, G, { look: 1, face: tt > 4.4 ? 'happy' : 'calm', R: tt > 4.4 ? WAVE(t) : undefined }); k.man(J, G, { col: 's', look: -1, dir: -1, face: tt > 4.4 ? 'sad' : 'calm' });
+    k.tag('Smith', S1, G - 116, 0); k.tag('Jones', J, G - 116, 0);
+    const n = min(10, Math.floor(ss(.3, 2.3, tt) * 10.99)); for (let i = 0; i < n; i++) coin9(k, J - 34 + (i % 5) * 18, 40 + Math.floor(i / 5) * 18);
+    if (tt > 2.4) k.fade(ss(2.4, 3, tt), () => { const bx = S1 - 50, by = 42; k.solid(() => { k.oval(bx, by, 88, 31); k.oval(bx - 24, by + 38, 6); k.oval(bx - 16, by + 51, 4) }, 'w'); words(k, 'Jones gets the job,', bx, by - 9, 18); words(k, 'with ten coins', bx, by + 11, 18) });
+    // the job: a star that flies to Smith, and the coins in his own pocket
+    const q = ss(3.4, 4.4, tt); k.at(mix(540, S1 + 34, q), mix(120, G - 92, q) - sin(q * PI) * 40, t * (1 - q) * 2, 1, 1, () => { const P = []; for (let i = 0; i < 10; i++) { const z = i * PI / 5 - PI / 2, r = i % 2 ? 8 : 17; P.push([cos(z) * r, sin(z) * r]) } k.solid(() => k.poly(...P), 'y') });
+    if (q < .2) words(k, 'The job', 540, 156, 20);
+    if (tt > 4.6) for (let i = 0; i < 10; i++) k.fade(ss(4.6 + i * .08, 4.8 + i * .08, tt), () => coin9(k, S1 + 28 + (i % 5) * 16, G - 40 + Math.floor(i / 5) * 16, 'o'));
+    if (a >= 0) k.tag(a ? 'Lucky' : 'Knew', 470, 66, t) };
+  const fluff = (k, x, y) => { for (const d of [-18, -6, 8, 20]) k.line(5, [x + d, y + 14], [x + d, y + 32]); k.solid(() => { for (const [dx, dy, r] of [[-22, 0, 14], [-6, -8, 15], [12, -6, 15], [24, 2, 13], [0, 6, 15], [-14, 8, 12], [16, 9, 12]]) k.oval(x + dx, y + dy, r) }, 'w'); k.curve(2.2, [x - 12, y - 2], [x - 5, y + 5], [x + 2, y - 2]); k.curve(2.2, [x + 6, y + 6], [x + 13, y + 13], [x + 20, y + 6]) };
+  const sheepAt = (k, x, y) => { fluff(k, x, y); k.oval(x + 31, y - 13, 7, 4.4, -.5); k.oval(x + 40, y - 6, 10.5, 9.5); k.on('w', () => k.oval(x + 42, y - 8, 2.2)) };
+  const dogAt = (k, x, y, t) => { const w = sin(t * 14) * .5 * (sin(t * 1.3) > .3 ? 1 : 0); k.solid(() => k.line(4, [x - 34, y - 2], [x - 34 - cos(w - .9) * 18, y - 2 - sin(.9 + w) * 18]), 'w'); fluff(k, x, y); k.solid(() => { k.oval(x + 40, y - 6, 10, 8.5); k.oval(x + 52, y - 3, 7.5, 5) }, 'w'); k.solid(() => k.oval(x + 33, y - 3, 4.4, 8, .3), 'b', 2.6); k.oval(x + 43, y - 8, 1.9); k.oval(x + 58, y - 5, 2.8) };
+  S.sheep = (k, t, a, u) => { const hx = 520, hill = x => G - 92 * max(0, 1 - ((x - hx) / 130) ** 2);
+    const peek = a >= 0 ? ss(.4, 1.4, u) * 34 : 0; sheepAt(k, hx + 10, G - 56 - peek * 1.4);
+    land(k); k.solid(() => k.shape(c => { c.moveTo(hx - 134, G + 2); for (let x = hx - 130; x <= hx + 130; x += 8) c.lineTo(x, min(G + 2, hill(x))); c.lineTo(hx + 134, G + 2) }), 'g'); dogAt(k, 300, G - 34, t);
+    if (sin(t * 1.3) > .3 && (t * 1.3 / (PI * 2)) % 1 < .3) words(k, 'Woof', 376, G - 72, 21);
+    k.man(80, G, { look: 1, face: 'calm' }); think(k, 158, 60, t, () => words(k, 'A sheep!', 158, 60, 21));
+    if (a >= 0 && peek > 30) k.tag('The real sheep', hx + 20, G - 156, t); if (a >= 0) k.tag(a ? 'Lucky' : 'I know', 270, 124, t) };
+  const barn = (k, x, real, fall = 0) => k.at(x, G, 0, 1, 1 - fall * .92, () => { const col = real === 2 ? 'y' : 'r'; if (real) k.solid(() => k.poly([34, 0], [34, -46], [56, -54], [56, -8]), col); else k.solid(() => k.line(3.4, [-26, -4], [-52, 0], [-28, -40]), 'b', 2.4); k.solid(() => k.poly([-34, 0], [-34, -46], [0, -72], [34, -46], [34, 0]), col); k.solid(() => k.box(-12, -30, 24, 30, 2), 'w', 2.4); k.solid(() => k.oval(0, -50, 5.5), 'w', 2.4); k.line(2.4, [-12, -30], [12, 0]); k.line(2.4, [12, -30], [-12, 0]) });
+  S.barns = (k, t, a, u) => { land(k); const X = [90, 210, 340, 470, 590], R = 2, fall = a >= 0 ? ss(.4, 1.4, u) : 0;
+    X.forEach((x, i) => barn(k, x, i === R ? (a >= 0 ? 2 : 1) : 0, i === R ? 0 : fall));
+    const cx = ((t * 70) % 820) - 90, cy = 10; k.at(0, cy, 0, 1, 1, () => { k.solid(() => k.shape(c => { c.moveTo(cx - 22, G - 30); c.lineTo(cx - 14, G - 50); c.lineTo(cx + 16, G - 50); c.lineTo(cx + 26, G - 30) }), 's'); k.solid(() => k.box(cx - 38, G - 33, 76, 21, 7), 's'); k.solid(() => k.poly([cx - 12, G - 33], [cx - 8, G - 44], [cx + 1, G - 44], [cx + 1, G - 33]), 'w', 2.2); k.solid(() => k.poly([cx + 7, G - 33], [cx + 7, G - 44], [cx + 13, G - 44], [cx + 19, G - 33]), 'w', 2.2); for (const q of [-20, 20]) { k.solid(() => k.oval(cx + q, G - 9, 7), 'a'); k.oval(cx + q, G - 9, 2.4) } });
+    if (abs(cx - X[R]) < 60) think(k, cx + 60, 40, t, () => words(k, 'A barn!', cx + 60, 40, 21));
+    if (a >= 0) k.tag(a ? 'Lucky' : 'He knows', X[R], 128, t) };
+  const brick = (k, s, x, y, w = 150, col = 'y') => { k.solid(() => k.box(x - w / 2, y - 17, w, 34, 5), col); words(k, s, x, y, 21) };
+  S.know = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, x = 250;
+    ['Belief', 'True', 'Justified'].forEach((s, i) => { const q = ss(.3 + i * .5, .8 + i * .5, tt); if (q > 0) brick(k, s, x, G - 19 - i * 39 - (1 - q) * 120, 160, ['p', 's', 'g'][i]) });
+    if (a < 0) { if (tt > 2) brick(k, '?', x + sin(t * 2) * 8, G - 152 + sin(t * 3) * 6, 60); return }
+    if (a === 0) k.tag('Knowledge', x, G - 142, t);
+    if (a === 1) { brick(k, '+ something', x, G - 136 - 80 * (1 - ss(0, .8, u)), 160); k.tag('Knowledge', x, G - 182, t) }
+    if (a === 2) { k.fade(ss(.3, 1, u), () => brick(k, 'Knowledge', 470, G - 70, 170)); words(k, 'not built from parts', 470, G - 32, 19) } };
+
+  // ---- Frankfurt: Jones votes for Lee or Kim; Black hides with a remote control
+  const ballot = (k, x, s) => { k.solid(() => k.box(x - 34, G - 58, 68, 58, 5), s === 'Lee' ? 's' : 'o'); k.line(4.4, [x - 14, G - 49], [x + 14, G - 49]); words(k, s, x, G - 24, 24) };
+  const voter = (k, t, tt, o = {}) => { ballot(k, 450, 'Lee'); ballot(k, 550, 'Kim'); const x = mix(130, 390, ss(0, 1.6, tt)), q = ss(3.2, 4.2, tt);
+    k.man(x, G, { col: 'g', walk: tt < 1.6 ? t * 9 : undefined, look: 1, face: o.face || 'calm', R: tt > 3 && tt < 4.4 ? [30, -56] : [16, -40] });
+    if (tt > 1.6 && tt < 3.2 && !o.noThink) think(k, x - 40, 66, t, () => words(k, sin(t * 3) > 0 ? 'Lee?' : 'Kim?', x - 40, 66, 24), -1);
+    if (q < 1 && tt > 2.6) k.solid(() => k.box(mix(x + 24, 444, q) - 9, mix(G - 70, G - 60, q) + q * q * 14, 18, 12, 2), 'w', 2.4); return x };
+  const blackAt = (k, t, on) => { k.man(60, G, { col: 'k', hair: 'hat', look: 1, face: 'calm', R: [22, -52], L: [-12, -40] }); k.solid(() => k.box(104, G - 150, 22, 151, 3), 'b'); k.line(3.4, [92, G - 60], [99, G - 80]); k.solid(() => k.box(78, G - 63, 18, 14, 3), 'a', 2.4); k.on('r', () => k.oval(84, G - 56, 2.6));
+    if (on) for (let i = 1; i < 4; i++) k.solid(() => k.ring(2.6, 104, G - 84, i * 13, i * 13, -.7, .7), 'y', 2) };
+  const chip = (k, x, glow, t) => { const y = G - 82; k.solid(() => k.box(x - 6, y - 4, 12, 8, 1), glow ? 'y' : 'a', 2.2); if (glow) for (let i = 0; i < 4; i++) { const z = i * PI / 2 + t * 6; k.line(2.6, [x + cos(z) * 13, y + sin(z) * 13], [x + cos(z) * 19, y + sin(z) * 19]) } };
+  S.jones1 = (k, t, a, u) => { floor(k); voter(k, t, a < 0 ? t : 99, { face: a >= 0 ? 'happy' : 'calm' }); if (a >= 0) k.tag(a ? 'Not responsible' : 'Responsible', 390, 96, t) };
+  S.jones2 = (k, t, a, u) => { floor(k); blackAt(k, t, false); const x = voter(k, t, a < 0 ? t : 99); chip(k, x + 1.5, false, t); if (a < 0 && t < 2) k.tag('Black', 60, G - 122, t);
+    if (a < 0 && t > 4.4) k.tag('It did nothing', x, G - 124, t); if (a >= 0) k.tag(a ? 'No choice' : 'Responsible', x, G - 124, t) };
+  S.jones3 = (k, t, a, u) => { floor(k); ballot(k, 450, 'Lee'); ballot(k, 550, 'Kim'); const x = 360, ph = t % 4, lean = ss(.6, 1.8, ph) * (ph < 2.2 ? 1 : 0), zap = ph > 1.8 && ph < 2.4; blackAt(k, t, zap);
+    k.man(x, G, { col: 'g', look: 1, lean: lean * .4, face: zap ? 'shock' : 'calm' }); chip(k, x + 1.5 + lean * 5, zap, t);
+    think(k, x - 66, 62, t, () => words(k, lean > .5 && !zap ? 'Kim…' : 'Lee', x - 66, 62, 25), -1);
+    if (a >= 0) k.tag(a ? 'Too thin' : 'Free here', x + 92, 80, t) };
+  S.jones4 = (k, t, a, u) => { floor(k); k.man(80, G, { col: 'k', hair: 'hat', look: 1, face: 'calm', R: [24, -50] }); k.solid(() => k.line(7, [195, G - 30], [195, G - 3]), 'v'); k.solid(() => k.box(130, G - 120, 130, 90, 8), 'v'); k.solid(() => k.box(140, G - 110, 110, 70, 4), 'w', 2.4);
+    const P = []; for (let i = 0; i <= 40; i++) P.push([143 + i * 2.6, G - 68 + sin(i * .7 + t * 4) * 10 * rnd(i + Math.floor(t * 2))]); k.on('r', () => k.line(3.2, ...P)); words(k, '?', 236, G - 96, 24);
+    ballot(k, 450, 'Lee'); ballot(k, 550, 'Kim'); k.man(360, G, { col: 'g', look: 1, face: 'calm' }); think(k, 340, 74, t, () => words(k, rnd(Math.floor(t * 1.5)) > .5 ? 'Lee?' : 'Kim?', 340, 74, 24));
+    card(k, 'When to step in?', 180, 38, 20); if (a >= 0) k.tag(a ? 'Begs the question' : 'Still works', 500, 124, t) };
+  S.jones5 = (k, t, a, u) => { floor(k); const T = a < 0 ? (t % 6) : u + .2, n = 11, X = i => 40 + i * 30, gap = a === 1;
+    for (let i = 0; i < n; i++) { const r = gap && i > 7 ? 0 : ss(.3 + i * .22, .55 + i * .22, T) * .95; k.at(X(i), G, r, 1, 1, () => k.solid(() => k.box(-5, -44, 10, 44, 2), i % 2 ? 'v' : 'y')) }
+    const end = .55 + (n - 1) * .22, x = 420 + (a === 0 || a === 1 ? 140 * ss(end, end + 1.4, T) : 0), fall = a === 2 ? ss(end, end + .5, T) : 0;
+    k.man(x, G, { col: 'g', walk: (a === 0 || a === 1) && T > end && T < end + 1.4 ? t * 9 : undefined, look: 1, lying: fall * .9, face: a === 2 ? 'sad' : a >= 0 ? 'happy' : 'calm' });
+    words(k, 'causes', 190, 152, 21); if (a >= 0) k.tag(['Free and caused', 'Not fully caused', 'Not free'][a], 440, 80, t) };
+
+  // ---- the heap: a pile of dots; with n grains, it shrinks so that each dot stays the same size
+  const GR = Array.from({ length: 900 }, (_, i) => { const h = 1 - Math.sqrt(rnd(i + 7)), x = (rnd(i + 900) - .5) * 2 * (1 - h); return [x, h] }).sort((p, q) => q[1] - p[1]);
+  const pile = (k, cx, n, o = {}) => { const N = GR.length, show = min(N, n), sc = n >= N ? (n / 10000) ** (1 / 3) : (N / 10000) ** (1 / 3) * Math.sqrt(n / N), w = 200 * sc, h = 150 * sc, P = [];
+    for (let j = 0; j < show; j++) { const i = Math.floor(j * N / show), [x, y] = GR[i], jt = o.fuzz && y < .25 ? sin(o.t * 6 + i) * 3 : 0; P.push([cx + x * w + jt, G - 2 - y * h + jt * .5]) }
+    // all in one go, since there are so many: the outline, then the sand
+    const c = k.c, dots = r => { c.beginPath(); for (const [x, y] of P) { c.moveTo(x + r, y); c.arc(x, y, r, 0, PI * 2) } c.fill() }; const loose = show < 60; k.pen('k'); dots(loose ? 5 : 5.2); k.pen('y'); if (!loose) k.poly([cx - w * .9, G - 2], [cx, G - 2 - h * .9], [cx + w * .9, G - 2]); dots(loose ? 2.8 : 2.6); k.pen('k');
+    if (!loose) for (let j = 0; j < P.length; j += 9) k.oval(...P[j], 1.6); return h };
+  const grains = n => n.toLocaleString('en') + (n === 1 ? ' grain' : ' grains');
+  S.heap1 = (k, t, a, u) => { floor(k); pile(k, 320, 10000); card(k, grains(10000), 320, 34, 24); if (a >= 0) k.tag(a ? 'Not yet' : 'A heap', 470, 100, t) };
+  S.heap2 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, h = pile(k, 260, 10000), L = [470, 100], R = 62, pick = ss(1.2, 2, tt), lift = ss(2.2, 3.4, tt);
+    k.line(3.4, [260, G - h], [L[0] - R * .8, L[1] + R * .6]); k.solid(() => k.oval(L[0], L[1], R + 5), 'v'); k.solid(() => k.oval(L[0], L[1], R), 'w', 2.4);
+    k.clip(c => c.arc(L[0], L[1], R - 1, 0, PI * 2), () => { const g = (x, y) => k.solid(() => k.oval(x, y, 7, 6), 'y', 2.4); for (let i = 0; i < 26; i++) { const gx = L[0] - 60 + (i % 7) * 20 + (Math.floor(i / 7) % 2) * 10, gy = L[1] + 14 + Math.floor(i / 7) * 16; if (i === 3 && lift > 0) continue; g(gx, gy) }
+      const gx = L[0], gy = L[1] + 14 - lift * 60; if (lift > 0 || pick > 0) g(gx, gy); const dy = pick < 1 ? (1 - pick) * -40 : 0; k.solid(() => { k.line(3, [gx + 30, L[1] - 70], [gx + 5, gy - 6 + dy]); k.line(3, [gx + 42, L[1] - 62], [gx + 9, gy - 2 + dy]) }, 'a', 2.4) });
+    card(k, grains(lift > .5 ? 9999 : 10000), 130, 34, 24); if (a >= 0) k.tag(a ? 'Not a heap' : 'Still a heap', 108, 104, t) };
+  S.heap3 = (k, t, a, u) => { floor(k); const q = a < 0 ? ss(.5, 8, t) : 1, n = max(1, Math.round(9999 ** (1 - q ** .8))); pile(k, 320, n); card(k, grains(n), 320, 34, 24);
+    if (n === 1) { k.ring(3, 320, G - 2, 14); if (a < 0) k.tag('A heap?', 320, G - 42, t) } else if (a < 0 && (t * .9) % 2 < 1) k.tag('Still a heap?', 484, 96, t);
+    if (a >= 0) k.tag(a ? 'A heap!' : 'Not a heap', 320, G - 42, t) };
+  const blend = (k, p, A, B) => { const rgb = q => [1, 3, 5].map(i => parseInt(k.pal[q].slice(i, i + 2), 16)), a = rgb(A), b = rgb(B); return `rgb(${a.map((v, i) => Math.round(mix(v, b[i], p))).join(',')})` };
+  S.heap4 = (k, t, a, u) => { const n = 24, x0 = 56, w = 22, Y = 112; k.solid(() => k.box(x0, Y, n * w, 56, 5), 'r');
+    k.clip(c => c.roundRect(x0, Y, n * w, 56, 5), () => { for (let i = 0; i < n; i++) k.on(blend(k, i / (n - 1), 'r', 'y'), () => k.c.fillRect(x0 + i * w, Y, w + .5, 56)) });
+    const i = Math.floor((sin(t * .5) * .5 + .5) * (n - 1.01)); if (a < 0) { k.solid(() => k.poly([x0 + i * w + 11, Y + 64], [x0 + i * w + 2, Y + 80], [x0 + i * w + 20, Y + 80]), 'w'); for (const [j, x] of [[i, 250], [i + 1, 340]]) k.solid(() => k.box(x, 24, 50, 50, 6), blend(k, j / (n - 1), 'r', 'y')); words(k, '=', 320, 49, 36) }
+    if (a === 0) { const x = x0 + 11 * w; k.dash([4, 7], 0, () => k.line(4, [x, Y - 22], [x, Y + 76])); k.tag('Somewhere here?', x, Y - 42, t) }
+    if (a === 1) { k.line(4, [x0 + 6 * w, Y - 12], [x0 + 6 * w, Y - 20], [x0 + 17 * w, Y - 20], [x0 + 17 * w, Y - 12]); k.tag('A blurry stretch', x0 + 11.5 * w, Y - 46, t) }
+    words(k, 'Red', x0 + 13, Y + 98, 20); words(k, 'Yellow', x0 + (n - 1) * w + 4, Y + 98, 20) };
+  S.heap5 = (k, t, a, u) => { floor(k); pile(k, 200, 3000, { fuzz: a === 1, t }); const rx = 380;
+    k.line(4.4, [rx, 180], [600, 180]); for (let i = 0; i <= 10; i++) k.line(3, [rx + i * 22, 180], [rx + i * 22, i % 5 ? 170 : 163]); words(k, '1', rx, 202, 19); words(k, '10,000', 592, 202, 19); words(k, 'Grains', 486, 210, 19);
+    if (a < 0) k.tag('Where does it stop?', 490, 126, t);
+    if (a === 0) { k.solid(() => k.line(3, [rx + 70, 140], [rx + 70, 186]), 'r'); k.fade(.88, () => k.solid(() => { for (const [dx, dy, r] of [[-26, 0, 16], [0, -8, 20], [26, 0, 16], [0, 7, 14]]) k.oval(rx + 70 + dx + sin(t + dx) * 2, 156 + dy, r) }, 'w')); k.tag('A line we can’t see', rx + 80, 98, t) }
+    if (a === 1) k.tag('Fuzzy edges', 200, 74, t);
+    if (a === 2) { for (let j = 0; j < 5; j++) k.soft(.25, () => words(k, '“heap”', 490 + (j - 2) * 2.4, 120 + sin(j) * 2, 46)); k.tag('Not precise', 490, 62, t) } };
+  // ---- the Chinese room. Everyone here is plain, with no face (face: 'none'). You're the one inside, in red
+  const squig = (k, x, y, s, i) => { for (let j = 0; j < 3; j++) { const a = rnd(i * 7 + j), b = rnd(i * 7 + j + 3), yy = y + (j - 1) * 8 * s; k.curve(2.6 * s, [x - 8 * s, yy + (a - .5) * 4 * s], [x + (b - .5) * 10 * s, yy - 6 * s + a * 8 * s], [x + 8 * s, yy + (b - .5) * 4 * s]) } k.line(2.4 * s, [x + (rnd(i) - .5) * 8 * s, y - 13 * s], [x + (rnd(i + 1) - .5) * 8 * s, y + 13 * s]) };
+  const slip = (k, x, y, i, s = 1) => { k.solid(() => k.box(x - 13 * s, y - 16 * s, 26 * s, 32 * s, 2), 'w', 2.4); squig(k, x, y, s * .8, i) };
+  const walls = (k, a, b, top, slot = 150) => { k.soft(.5, () => k.on('w', () => k.box(a, top, b - a, G + 2 - top))); k.solid(() => { k.line(5, [a, slot - 17], [a, top], [b, top], [b, G - 1]); k.line(5, [a, slot + 17], [a, G - 1]) }, 'b') };
+  const desk = (k, x) => { k.solid(() => { k.line(4, [x - 42, G - 38], [x - 42, G - 2]); k.line(4, [x + 42, G - 38], [x + 42, G - 2]) }, 'b'); k.solid(() => k.line(5, [x - 50, G - 39], [x + 50, G - 39]), 'b') };
+  const book = (k, x, y, f = 0) => { k.solid(() => { k.poly([x - 30, y], [x - 1, y + 4], [x - 1, y - 14], [x - 30, y - 18]); k.poly([x + 30, y], [x + 1, y + 4], [x + 1, y - 14], [x + 30, y - 18]) }, 'w', 2.6); k.line(2.4, [x, y + 4], [x, y - 14]);
+    for (const d of [-1, 1]) for (let i = 0; i < 3; i++) k.line(1.8, [x + d * 8, y - 9 + i * 4], [x + d * 24, y - 12 + i * 4]);
+    if (f > .02 && f < .98) { const w = 28 * cos(f * PI); k.solid(() => k.poly([x, y + 4], [x + w, y], [x + w, y - 18 - 6 * sin(f * PI)], [x, y - 14]), 'w', 2.4) } };
+  // somebody at a desk, working through the book: f is how far through a page they are
+  const worker = (k, x, t, f, o = {}) => { k.man(x, G, { face: 'none', L: [-24, -44], R: f > .02 && f < .98 ? [mix(24, -8, f), -50 - 8 * sin(f * PI)] : [24, -44], ...o }); desk(k, x); book(k, x, G - 46, f) };
+  // a card's trip: from a to b, through the slot at sy when there is one
+  const trip = (q, a, b, sy) => sy === undefined ? [mix(a[0], b[0], q), mix(a[1], b[1], q) - sin(q * PI) * 30] : q < .5 ? [mix(a[0], b[0] - 70, q * 2), sy] : [mix(b[0] - 70, b[0], q * 2 - 1), mix(sy, b[1], ss(0, 1, q * 2 - 1))];
+  // one exchange every P seconds: a question goes from A to B, the book is read, an answer comes back
+  const swap = (k, t, A, B, sy, P = 6) => { const p = t % P, n = Math.floor(t / P), q1 = ss(0, 1.4, p), q2 = ss(3.2, 4.6, p), f = p > 1.5 && p < 3.1 ? ((p - 1.5) / .8) % 1 : 0;
+    if (p < 1.5) slip(k, ...trip(q1, A, B, sy), n * 2, .9); else if (p < 3.2) slip(k, B[0] - 44, B[1] + 4, n * 2, .7); else if (p < 4.6) slip(k, ...trip(1 - q2, A, B, sy), n * 2 + 1, .9); else slip(k, A[0], A[1], n * 2 + 1, .9); return { f, out: p > 3.2, held: p < .1 || p > 4.6 } };
+  const knob = (k, x, y, v, s) => { k.solid(() => k.oval(x, y, 19), 'y'); const r = mix(-PI * .75, PI * .75, v) - PI / 2; k.line(4.4, [x, y], [x + cos(r) * 14, y + sin(r) * 14]);
+    for (let i = 0; i <= 6; i++) { const q = mix(-PI * .75, PI * .75, i / 6) - PI / 2; k.line(2.8, [x + cos(q) * 28, y + sin(q) * 28], [x + cos(q) * 33, y + sin(q) * 33]) } words(k, s, x, y + 46, 21) };
+  // the knob turns back and forth until you answer, then goes to the end the answer picks
+  const dial = (t, a, u, to = 1) => a < 0 ? .5 - .5 * cos(t * .9) : mix(.5 - .5 * cos(t * .9), to, ss(0, 1.6, u));
+  const loop = (k, x, y, w, h, t, o = 1) => k.soft(o, () => k.dash([11, 10], -t * 24, () => { const c = k.c; c.lineWidth = 4; c.beginPath(); c.roundRect(x, y, w, h, 18); c.stroke() }));
+  const asker = (k, x, held) => k.man(x, G, { col: 's', face: 'none', look: 1, R: held ? [28, -74] : [13, -34] });
+  S.room = (k, t, a, u) => { floor(k); walls(k, 220, 520, 40); asker(k, 150, false); worker(k, 380, t, (t % 6) > 1.5 && (t % 6) < 3.1 ? (((t % 6) - 1.5) / .8) % 1 : 0); swap(k, t, [178, 150], [370, G - 48], 150);
+    if (a >= 0) k.fade(ss(.2, 1, u), () => { k.tag('Perfect Chinese', 110, G - 114, t); k.tag(a === 0 ? 'Just shapes' : 'Do I?', 380, G - 114, t + 1) }) };
+  const cabinet = (k, x) => { k.solid(() => k.box(x - 24, G - 96, 48, 97, 3), 'g'); for (let i = 0; i < 3; i++) { k.solid(() => k.box(x - 18, G - 90 + i * 31, 36, 24, 2), 'g', 2); k.line(3.4, [x - 6, G - 79 + i * 31], [x + 6, G - 79 + i * 31]) } };
+  const papers = (k, x, n) => { for (let i = 0; i < n; i++) k.solid(() => k.box(x - 22 + (rnd(i) - .5) * 6, G - 6 - i * 7, 44, 5, 1), 'w', 2) };
+  S.system = (k, t, a, u) => { floor(k); walls(k, 200, 540, 40); asker(k, 120, false); worker(k, 360, t, (t % 6) > 1.5 && (t % 6) < 3.1 ? (((t % 6) - 1.5) / .8) % 1 : 0); swap(k, t, [148, 150], [350, G - 48], 150); cabinet(k, 480); papers(k, 255, 6);
+    const v = a < 0 ? .5 - .5 * cos(t * 1.1) : a === 0 ? mix(.5 - .5 * cos(t * 1.1), 1, ss(0, 1.2, u)) : 0, R = [[300, 104, 120, G - 98], [184, 22, 372, G - 8]].reduce((p, q) => p.map((z, i) => mix(z, q[i], v)));
+    loop(k, ...R, t, a === 1 ? 1 - ss(0, 1, u) : 1);
+    if (a === 0) k.fade(ss(.8, 1.6, u), () => k.tag('The whole room', 370, 74, t)); if (a === 1) k.fade(ss(.6, 1.4, u), () => k.tag('Nobody', 360, G - 114, t)) };
+  S.head = (k, t, a, u) => { floor(k); for (const x of [40, 200, 470, 520, 616]) tuftOf(k, x); tree(k, 576, 150); asker(k, 110, false);
+    { const p = t % 6; k.man(300, G, { face: 'none', look: -1, L: p > 1.5 && p < 4.7 ? [-26, -72] : [-13, -34] }) } swap(k, t, [138, G - 74], [280, G - 74]);
+    think(k, 430, 66, t, () => { if (a === 1) { const p = ss(.2, 1, u); k.line(3, [430, 42], [430, 42 + 48 * p]); k.soft(p, () => words(k, 'ABC', 407, 66, 20)); for (const x of [448, 464]) squig(k, x, 66, .6, x + Math.floor(t * 2)) }
+      else for (const [i, x] of [404, 430, 456].entries()) squig(k, x, 66, .7, i * 3 + Math.floor(t * 1.5)) });
+    if (a === 0) k.fade(ss(.3, 1.1, u), () => k.tag('Still shapes', 290, G - 114, t)); if (a === 1) k.fade(ss(.6, 1.4, u), () => k.tag('Two minds?', 290, G - 114, t)) };
+  const apple = (k, x, y) => { k.solid(() => { k.oval(x - 5, y, 8, 9); k.oval(x + 5, y, 8, 9) }, 'r'); k.line(3, [x, y - 9], [x + 3, y - 16]); k.on('g', () => k.oval(x + 9, y - 14, 5, 2.6, -.4)) };
+  S.robot = (k, t, a, u) => { floor(k); const reach = .5 - .5 * cos(t * 1.1), X = 330, step = sin(t * 1.1) * 3;
+    k.solid(() => { k.line(4, [480, G - 54], [480, G - 2]); k.line(4, [550, G - 54], [550, G - 2]) }, 'b'); k.solid(() => k.line(5, [470, G - 56], [560, G - 56]), 'b'); apple(k, 515, G - 70);
+    k.solid(() => k.line(8, [X - 44, G - 128], [X - 60, G - 88 + step]), 'a'); k.solid(() => { k.line(9, [X - 18, G - 50], [X - 20, G - 4]); k.line(9, [X + 18, G - 50], [X + 20, G - 4]) }, 'a'); k.solid(() => k.line(7, [X, G - 144], [X, G - 154]), 'a'); k.solid(() => k.box(X - 30, G - 186, 60, 34, 8), 'a'); k.solid(() => k.box(X - 46, G - 144, 92, 98, 10), 'a'); k.solid(() => k.box(X - 35, G - 135, 70, 80, 6), 'w', 2.6);
+    k.solid(() => k.oval(X + 12, G - 169, 10), 's', 2.6); k.oval(X + 14, G - 169, 5);
+    k.clip(c => c.rect(X - 35, G - 135, 70, 80), () => k.man(X - 8, G - 58, { s: .62, face: 'none', look: 1, L: [-14, -52], R: [22, -60], air: 1 })); slip(k, X + 16, G - 106, Math.floor(t * 1.2), .55);
+    const hx = mix(X + 70, 500, reach), hy = mix(G - 100, G - 74, reach); k.solid(() => { k.line(3, [hx, hy], [hx + 11, hy - 7]); k.line(3, [hx, hy], [hx + 11, hy + 7]) }, 'a', 2.6); k.solid(() => k.line(8, [X + 46, G - 128], [mix(X + 64, 430, reach), mix(G - 116, G - 108, reach)], [hx, hy]), 'a');
+    for (let i = 0; i < 4; i++) { const q = (t * .6 + i / 4) % 1; k.soft(sin(q * PI), () => k.solid(() => { k.oval(mix(X + 12, X + 14, q), mix(G - 156, G - 124, q), 2.6); k.oval(mix(X + 30, hx - 20, q), mix(G - 108, hy - 6, q), 2.6) }, 'y', 2)) }
+    if (a === 0) k.fade(ss(.3, 1.1, u), () => k.tag('An apple!', 506, 60, t)); if (a === 1) k.fade(ss(.3, 1.1, u), () => k.tag('Just shapes', X, 24, t)) };
+  const valve = (k, x, y, r) => { k.solid(() => k.oval(x, y, 8), 'a'); k.solid(() => k.at(x, y - 11, r, 1, 1, () => k.box(-10, -2, 20, 4, 2)), 'r', 2.4); k.oval(x, y, 2.6) };
+  const wholeBrain = (k, x, y, s) => { halfBrain(k, x, y, 1, s); halfBrain(k, x, y, -1, s) };
+  S.pipes = (k, t, a, u) => { floor(k); const Y = [56, 104, 152], X = [90, 210, 330, 450, 570], wx = 330 + sin(t * .5) * 200, near = X.reduce((p, x) => abs(x - wx) < abs(p - wx) ? x : p);
+    if (a === 0) k.fade(.9 * ss(.3, 1.6, u), () => k.at(330, 104, 0, .94, .94, () => { const half = d => k.shape(c => { c.moveTo(d * 4, -86); c.bezierCurveTo(d * 70, -108, d * 150, -72, d * 142, -12); c.bezierCurveTo(d * 160, 46, d * 84, 88, d * 4, 68) }); for (const d of [-1, 1]) { k.solid(() => half(d), 'p'); k.curve(4, [d * 30, -52], [d * 82, -72], [d * 104, -28]); k.curve(4, [d * 30, 0], [d * 76, -26], [d * 116, 14]); k.curve(4, [d * 30, 44], [d * 62, 22], [d * 90, 50]) } }));
+    k.solid(() => { X.forEach((x, i) => k.line(6, [x, Y[i % 2]], [x, Y[i % 2 + 1]])); for (const y of Y) k.line(6, [40, y], [620, y]) }, 's', 2.8);
+    Y.forEach((y, j) => { for (let i = 0; i < 9; i++) { const x = 40 + ((t * (40 + j * 14) + i * 64 + j * 20) % 580); k.on('w', () => k.oval(x, y, 2.6)) } });
+    X.forEach((x, i) => Y.forEach((y, j) => { if ((i + j) % 2) valve(k, x, y, x === near && j === 2 ? t * 3 : (i + j) * .7) }));
+    k.man(wx, G, { face: 'none', look: sin(t * .5 + PI / 2) > 0 ? 1 : -1, walk: abs(near - wx) > 14 ? t * 7 : undefined, R: abs(near - wx) < 30 ? [near - wx, -64] : [13, -34] });
+    if (a === 1) k.fade(ss(.3, 1.1, u), () => k.tag('Just plumbing', wx, G - 114, t)); if (a === 0) k.fade(ss(1, 1.8, u), () => k.tag('Like a brain', 560, 24, t)) };
+  S.minds = (k, t, a, u) => { floor(k); const p1 = (t + 3) % 6, held = p1 < .1 || p1 > 4.6; k.man(70, G, { col: 's', face: 'none', look: 1, R: held ? [22, -74] : [13, -34] }); k.man(180, G, { col: 'g', face: 'none', look: -1, L: !held ? [-22, -74] : [-13, -34] }); swap(k, t + 3, [92, G - 74], [158, G - 74], undefined, 6);
+    walls(k, 390, 600, 50, 150); asker(k, 320, false); worker(k, 510, t, (t % 6) > 1.5 && (t % 6) < 3.1 ? (((t % 6) - 1.5) / .8) % 1 : 0); swap(k, t, [348, 150], [500, G - 48], 150);
+    k.soft(a < 0 ? .5 + .5 * sin(t * 3) : ss(.2, 1, u), () => words(k, a < 0 ? '?' : a === 0 ? '=' : '≠', 250, 110, 56)) };
+  const shelf = (k, x, top) => { const C = ['r', 's', 'g', 'v', 'o', 'y']; k.on('b', () => k.box(x - 20, top, 40, G - top)); for (let y = top; y < G - 10; y += 26) for (let i = 0; i < 5; i++) { const d = rnd(x + y + i) * 6, h = min(20, G - y - 5) - d; k.on(C[Math.floor(rnd(x * 3 + y + i * 5) * 6)], () => k.box(x - 17 + i * 7, y + 4 + d, 6, h, 1)) } for (let y = top; y < G; y += 26) k.line(3, [x - 20, y], [x + 20, y]); k.line(3.4, [x - 20, top], [x - 20, G]); k.line(3.4, [x + 20, top], [x + 20, G]) };
+  S.stack = (k, t, a, u) => { floor(k); const v = dial(t, a, u), b = mix(340, 630, v), top = mix(110, 24, v), s = mix(1, .62, v); walls(k, 120, b, top, 186); knob(k, 50, 50, v, 'Size');
+    for (let i = 0; i < 8; i++) { const x = 270 + i * 46; k.fade(ss(x + 30, x + 50, b) * ss(0, .2, v), () => shelf(k, x, max(top + 46, mix(G - 40, top + 46, v)))) }
+    k.man(180, G, { s, face: 'none', L: [-24, -44], R: [24, -44] }); k.at(180, G, 0, s, s, () => { k.solid(() => { k.line(4, [-42, -38], [-42, -2]); k.line(4, [42, -38], [42, -2]) }, 'b'); k.solid(() => k.line(5, [-50, -39], [50, -39]), 'b'); slip(k, -20, -56, Math.floor(t * 1.5), .6); for (let i = 0; i < Math.round(mix(2, 6, v)); i++) k.solid(() => k.box(16, -48 - i * 6, 28, 4, 1), 'w', 2) });
+    k.soft(1 - ss(.3, .5, v), () => words(k, 'A few slips of paper', (120 + b) / 2 + 6, top + 24, 21)); k.soft(ss(.5, .7, v), () => words(k, 'Whole libraries of rules', (120 + b) / 2 + 20, top + 23, 22));
+    if (a >= 0) k.fade(ss(1.2, 2, u), () => k.tag(a === 0 ? 'Still nobody' : 'Hmm…', 180, G - 88, t)) };
+  S.fast = (k, t, a, u) => { floor(k); const v = dial(t, a, u), fast = ss(.45, .75, v); walls(k, 150, 560, 40, 150); knob(k, 50, 50, v, 'Speed');
+    const rate = mix(.12, 5, v * v), f = (t * rate) % 1, x = 380 + sin(t * mix(.4, 13, v)) * mix(4, 40, v);
+    k.fade(1 - fast, () => k.man(x, G, { face: 'none', L: [-24, -44], R: f > .02 && f < .98 ? [mix(24, -8, f), -50 - 8 * sin(f * PI)] : [24, -44] }));
+    desk(k, 380); book(k, 380, G - 46, f); const dx = 380 + sin(t * 9) * 120;
+    k.fade(fast, () => { const d = cos(t * 9) > 0 ? 1 : -1; k.man(dx, G, { s: .75, face: 'none', walk: t * 30, dir: d, lean: .5 * d, L: [-24, -60], R: [24, -60] }); for (let i = 0; i < 4; i++) k.line(3, [dx - d * (28 + i * 6), G - 18 - i * 11], [dx - d * (58 + i * 10), G - 18 - i * 11]) }); for (let i = 0; i < Math.round(mix(1, 6, v)); i++) slip(k, 184 + (i % 3) * 24, G - 14 - Math.floor(i / 3) * 30, i + Math.floor(t * rate), .7);
+    card(k, v < .5 ? 'Years for one answer' : 'Answers right away', 355, 68, 22, 'y');
+    if (a >= 0) k.fade(ss(1.2, 2, u), () => k.tag(a === 0 ? 'Same program' : 'A mind?', 380, G - 112, t)) };
+  S.zoom = (k, t, a, u) => { const v = dial(t, a, u, a === 1 ? 0 : 1); knob(k, 46, 50, v, 'Level');
+    k.fade(1 - ss(.25, .6, v), () => { const z = mix(1, .5, v); for (let r = 0; r < 5; r++) for (let c = 0; c < 11; c++) slip(k, 380 + (c - 5) * 44 * z, 104 + (r - 2) * 42 * z, r * 11 + c + Math.floor(t * 2 + rnd(r * 11 + c) * 3), .76 * z) });
+    k.fade(ss(.4, .75, v), () => { const B = [['Read the question', 224, 54, 's'], ['Recall what it knows', 508, 54, 'g'], ['Get the joke', 508, 156, 'p'], ['Work out a reply', 224, 156, 'y']];
+      arrow(k, 314, 54, 398, 54, 1, 3.6, 'w'); arrow(k, 508, 74, 508, 134, 1, 3.6, 'w'); arrow(k, 440, 156, 312, 156, 1, 3.6, 'w'); arrow(k, 224, 136, 224, 76, 1, 3.6, 'w'); B.forEach(([s, x, y, q]) => card(k, s, x, y, 20, q)) });
+    words(k, v < .5 ? 'Up close: one shape at a time' : 'From further back: what the parts do', 364, 236, 22) };
+
+  // ---- Williams: two people, each with a bubble of memories. You wear red, and yours are red too
+  const mem = (k, x, y, mine, t, s = 1) => { k.solid(() => k.oval(x, y, 24 * s, 17 * s), mine ? 'r' : 's'); for (let i = 0; i < 3; i++) k.oval(x - 10 * s + i * 10 * s, y + sin(t * 2 + i) * 2, 3 * s) };
+  const bolt = (k, x, y, t) => k.soft(.7 + .3 * sin(t * 20), () => k.solid(() => k.poly([x, y], [x - 12, y + 26], [x - 2, y + 26], [x - 10, y + 50], [x + 12, y + 18], [x + 2, y + 18], [x + 10, y]), 'y'));
+  const bag = (k, x, y) => { k.solid(() => k.poly([x - 9, y - 16], [x + 9, y - 16], [x + 5, y - 5], [x - 5, y - 5]), 'b'); k.solid(() => k.oval(x, y + 6, 19, 17), 'b'); words(k, '$', x, y + 7, 24) };
+  const swapPair = (k, t, q, A, B, s = 1, labels = true) => { k.solid(() => k.curve(2.6, [A, G - 90 * s], [(A + B) / 2, G - 150 * s], [B, G - 90 * s]), 'a', 2.4);
+    k.man(A, G, { s, look: 1, face: 'calm' }); k.man(B, G, { s, col: 's', look: -1, dir: -1, face: 'calm' }); for (const x of [A, B]) k.solid(() => k.half(x, G - 77 * s, 13 * s), 'a');
+    const y = G - 130 * s, h = sin(q * PI) * 40 * s; mem(k, mix(B, A, q), y + h * .5, false, t, s); mem(k, mix(A, B, q), y - h, true, t, s);
+    if (labels) { under(k, 'You', A); under(k, 'Stranger', B) } };
+  S.swap1 = (k, t, a, u) => { floor(k); const A = 210, B = 430, q = a < 0 ? ss(1.2, 3.2, t) : 1; swapPair(k, t, q, A, B);
+    if (a < 0 && t > 3.4) k.tag('Your memories', B, G - 176, t);
+    if (a >= 0) { const M = a ? A : B, Z = a ? B : A, d = ss(.2, 1.2, u); bag(k, M + 40, mix(-20, G - 22, d)); if (u > 1.2) bolt(k, Z + 34, G - 120, t) } };
+  S.swap2 = (k, t, a, u) => { floor(k); const x = 360, q = a < 0 ? ss(1.4, 3.4, t) : 1; card(k, 'Tomorrow', 120, 50, 22); bolt(k, 120, 84, t);
+    k.man(x, G, { look: -1, dir: -1, face: a === 0 ? 'shock' : 'calm', L: a === 0 ? [-14, -60 + sin(t * 18) * 3] : undefined, R: a === 0 ? [14, -60 - sin(t * 18) * 3] : undefined });
+    k.fade(1 - q, () => mem(k, x - q * 140, G - 130 - q * 30, true, t)); mem(k, mix(620, x, q), G - 130, false, t);
+    if (a === 0) k.tag('Still me', x, G - 172, t); if (a === 1) k.tag('Not me', x, G - 172, t) };
+  S.swap3 = (k, t, a, u) => { floor(k); const q = ss(.6, 2.6, (t % 6)); words(k, 'Told from outside', 155, 26, 21); words(k, 'Told from inside', 480, 26, 21); k.line(3, [320, 14], [320, G]);
+    swapPair(k, t, q, 80, 230, .8, false); k.man(480, G, { s: .8, look: -1, face: 'calm' }); k.fade(1 - q, () => mem(k, 480 - q * 80, G - 104, true, t, .8)); mem(k, mix(600, 480, q), G - 104, false, t, .8);
+    if (a === 0) { k.tag('Me', 80, G - 150, t); k.tag('Me', 480, G - 150, t) } if (a === 1) k.tag('Me', mix(80, 230, q), G - 150, t); if (a === 2) k.fade(ss(.3, 1.2, u), () => ghost(k, 320, max(60, 120 - u * 10), t, .8)) };
+
+  // ---- Mary's room. Inside, everything is black, white and grey, Mary too, until the end
+  const RED = '#e4504f', BLUE = '#6aa8ff'; // stronger than the rest, since the colour is the point
+  const room = (k, door, f) => { k.soft(.75, () => k.on('w', () => k.box(60, 44, 270, G - 42))); const dz = PI / 2 - door * 1.25; k.solid(() => { k.line(6, [60, G - 1], [60, 44], [330, 44], [330, 70]); k.line(6, [330, 182], [330, G - 1]) }, 'a'); k.solid(() => k.line(5, [330, 72], [330 + cos(dz) * 110, 72 + sin(dz) * 110]), 'a');
+    k.solid(() => k.box(80, G - 70, 80, 71, 3), 'a'); for (let i = 0; i < 4; i++) k.solid(() => k.box(88 + i * 17, G - 62, 10, 26, 1), i % 2 ? 'k' : 'w', 2); k.line(3, [80, G - 32], [160, G - 32]); k.solid(() => k.box(220, 66, 90, 62, 6), 'k'); k.on('w', () => k.box(226, 72, 78, 50, 3)); const P = []; for (let i = 0; i < 20; i++) P.push([230 + i * 3.7, 98 + sin(i * .9) * 10]); k.line(3, ...P); f?.() };
+  const tomato = (k, x, y, col, grey) => { k.solid(() => k.line(4, [x, y + 22], [x, G - 3]), grey ? 'a' : 'b'); k.solid(() => k.oval(x, y, 17, 15), col); k.solid(() => k.poly([x - 8, y - 14], [x - 3, y - 17], [x, y - 23], [x + 3, y - 17], [x + 8, y - 14], [x, y - 9]), grey ? 'a' : 'g', 2.4); k.solid(() => k.box(x - 26, y + 17, 52, 6, 2), grey ? 'a' : 'b') };
+  const mary = (k, x, y, o) => k.man(x, y, { col: 'a', hair: 'pony', ...o });
+  S.mary1 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, door = ss(2, 3, tt), x = mix(200, 420, ss(3, 4.6, tt)), seen = ss(4.6, 5.2, tt);
+    room(k, door); tomato(k, 520, G - 70, 'a', 1); k.fade(seen, () => tomato(k, 520, G - 70, RED));
+    mary(k, x, G, { walk: tt > 3 && tt < 4.6 ? t * 9 : undefined, look: 1, face: seen > .5 ? 'shock' : 'calm', R: tt < 2 ? [20, -50] : undefined }); if (tt < 2) k.solid(() => k.box(x + 14, G - 62, 18, 14, 2), 'w', 2.4);
+    if (a === 0) think(k, 440, 50, t, () => { k.solid(() => k.oval(426, 50, 11), RED, 2.6); words(k, '!', 456, 50, 32) }); if (a === 1) think(k, 440, 50, t, () => words(k, 'Knew it', 440, 50, 22)) };
+  S.mary2 = (k, t, a, u) => { floor(k); room(k, 1); tomato(k, 560, G - 70, RED); const x = 430; mary(k, x, G, { look: 1, face: 'calm', R: a === 1 ? [30, -58 + sin(t * 6) * 4] : undefined });
+    if (a < 0) think(k, x + 20, 56, t, () => words(k, '?', x + 20, 56, 34));
+    if (a === 0) { k.fade(ss(0, .8, u), () => { k.solid(() => k.box(x + 10, 46, 50, 62, 4), RED); k.line(3, [x + 18, 58], [x + 52, 58]); k.line(3, [x + 18, 70], [x + 44, 70]) }); k.tag('A new fact', x + 35, 24, t) }
+    if (a === 1) { k.line(5, [x + 22, G - 58], [x + 44, G - 86]); k.fade(ss(.3, 1.4, u), () => k.solid(() => k.box(x + 34, G - 134, 44, 40, 4), RED)); k.tag('A new skill', x + 56, G - 160, t) }
+    if (a === 2) { k.fade(ss(0, 1, u), () => k.solid(() => k.ring(6, x + 35, 80, 36 + sin(t * 4) * 1.5, 38 + sin(t * 4) * 1.5), RED, 2.4)); k.solid(() => k.box(x + 14, 55, 42, 50, 4), 'w'); k.line(3, [x + 22, 68], [x + 48, 68]); k.line(3, [x + 22, 80], [x + 42, 80]); k.tag('Old fact, new way', x + 35, 24, t) } };
+  const banana = (k, x, y, col, r = 0) => k.at(x, y, r, 1, 1, () => { k.line(5, [30, -8], [34, -14]); k.solid(() => k.shape(c => { c.moveTo(-28, -8); c.quadraticCurveTo(0, 22, 31, -8); c.quadraticCurveTo(0, 6, -28, -8) }), col) });
+  S.mary3 = (k, t, a, u) => { floor(k); room(k, 1); const tt = a < 0 ? t : 99, cx = mix(700, 500, ss(.3, 2.2, tt)), x = 410;
+    mary(k, x, G, { look: 1, face: a === 0 ? 'shock' : 'calm', R: tt > 2.4 ? [26, -50] : undefined }); k.man(cx, G, { col: 'g', look: -1, dir: -1, walk: tt < 2.2 ? t * 9 : undefined, face: a === 0 ? 'sad' : 'happy', L: [-28, -50] });
+    banana(k, mix(cx - 34, x + 40, ss(2.2, 3, tt)), G - 58, BLUE, -.2);
+    if (a === 0) k.tag('You tried to trick me!', x, G - 114, t); if (a === 1) think(k, x + 20, 60, t, () => words(k, 'Yellow?', x + 20, 60, 22)) };
+  const robotAt = (k, x, glow, t, o = {}) => { k.line(5, [x - 16, G - 60], [x - 28, G - 38]); k.line(5, [x + 16, G - 60], o.arm ? [x + 30, G - 70] : [x + 28, G - 38]); k.solid(() => { k.line(4, [x - 8, G - 26], [x - 10, G - 3]); k.line(4, [x + 8, G - 26], [x + 10, G - 3]) }, 'a'); k.line(4, [x, G - 104], [x, G - 116]); k.solid(() => k.oval(x, G - 118, 3.5), 'w', 2.4); k.solid(() => k.box(x - 17, G - 104, 34, 32, 5), 'a'); k.solid(() => k.box(x - 16, G - 66, 32, 40, 4), 'a');
+    k.solid(() => k.box(x - 11, G - 98, 22, 18, 3), 'w', 2.4); if (glow > 0) k.fade(glow, () => k.on(RED, () => k.box(x - 11, G - 98, 22, 18, 3))); k.solid(() => k.oval(x, G - 46, 7), 'w', 2.4); k.at(x, G - 46, o.dial || 0, 1, 1, () => k.line(3, [0, 0], [0, -6])) };
+  S.mary4 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, turn = ss(.5, 3, tt) * 4, door = ss(3.6, 4.4, tt), x = mix(190, 420, ss(4.4, 5.8, tt));
+    room(k, door); tomato(k, 540, G - 70, RED); robotAt(k, x, ss(1, 3, tt), t, { dial: turn, arm: tt < 3 });
+    if (tt > 1.4 && tt < 3.6) k.tag('Setting myself to red', 190, 40, t); if (a === 0) think(k, x + 26, 46, t, () => words(k, '!', x + 26, 46, 34)); if (a === 1) k.tag('Just as I set it', x, 52, t) };
+
+  // ---- the experience machine
+  const tank = (k, t, lvl = 1, f) => { const x0 = 360, x1 = 520, y0 = 70, y = mix(G - 6, y0 + 30, lvl); k.soft(.55, () => k.on('w', () => k.box(x0, y0, x1 - x0, G - y0)));
+    if (lvl > .02) { k.soft(.85, () => k.on('s', () => k.shape(c => { c.moveTo(x0, G); for (let x = x0; x <= x1; x += 8) c.lineTo(x, y + sin(t * 1.5 + x / 14) * 2); c.lineTo(x1, G) }))); const P = []; for (let x = x0; x <= x1; x += 8) P.push([x, y + sin(t * 1.5 + x / 14) * 2]); k.line(3, ...P); for (let i = 0; i < 5; i++) { const q = (t * .4 + i / 5) % 1, by = mix(G - 10, y + 10, q); if (by > y + 6) k.ring(2.2, x0 + 24 + i * 28 + sin(t + i) * 4, by, 3.4) } } f?.(y);
+    k.line(6, [x0, y0], [x0, G], [x1, G], [x1, y0]); k.on('w', () => k.line(4, [x0 + 11, y0 + 10], [x0 + 11, y0 + 50]));
+    k.solid(() => k.box(560, G - 120, 60, 121, 5), 'v'); for (let i = 0; i < 3; i++) k.solid(() => k.oval(575 + i * 15, G - 100, 4), i === Math.floor(t * 2) % 3 ? 'y' : 'w', 2.2); k.solid(() => k.box(572, G - 82, 36, 22, 3), 's', 2.4); k.line(2.6, [576, G - 70], [584, G - 70], [588, G - 78], [594, G - 64], [598, G - 70], [604, G - 70]); return y };
+  const dream = (k, t, x, y) => { think(k, x, y, t, () => { for (let i = 0; i < 3; i++) { const z = t * .8 + i * 2.1, r = 8 + 2 * sin(t * 3 + i), P = []; for (let j = 0; j < 10; j++) { const w = j * PI / 5 - PI / 2, q = j % 2 ? r * .5 : r; P.push([x - 24 + i * 24 + cos(w) * q, y + sin(z) * 4 + sin(w) * q]) } k.solid(() => k.poly(...P), ['y', 'p', 'o'][i], 2.2) } }) };
+  const floater = (k, t, y) => { k.man(476 + sin(t) * 3, y + 34, { lying: 1, face: 'sleep', L: [-13, -34], R: [13, -34] }); k.solid(() => k.line(2.6, [404, y + 20], [420, 60], [590, 60], [590, G - 122]), 'r', 2.2) };
+  S.exp1 = (k, t, a, u) => { floor(k); const tt = a === 0 ? u : 0;
+    tank(k, t, 1, y => { if (a === 0 && tt > 2.2) floater(k, t, y) });
+    if (a !== 0 || tt < 2.2) { const x = a === 1 ? mix(240, -60, ss(.2, 3, u)) : mix(240, 340, ss(0, 1.4, tt)), up = a === 0 ? ss(1.4, 2.2, tt) : 0; if (x > -50) k.man(x + up * 60, G - sin(up * PI) * 80 - up * 30, { walk: a === 1 || (a === 0 && tt < 1.4) ? t * 9 : undefined, dir: a === 1 ? -1 : 1, look: a === 1 ? -1 : 1, face: a === 1 ? 'happy' : 'calm', air: up > 0 }) }
+    if (a === 0 && tt > 2.6) dream(k, t, 460, 34); if (a < 0) k.tag('For life?', 440, 40, t) };
+  S.exp2 = (k, t, a, u) => { floor(k); tank(k, t, 1, y => floater(k, t, y)); dream(k, t, 460, 34);
+    const yr = 1 + Math.floor(t / 3); card(k, 'Year ' + (yr * 2 - 1) + ' to ' + yr * 2, 135, 40, 22);
+    for (let i = 0; i < 9; i++) { const b = (i + yr) % 9, out = b === 0 ? sin(min(1, t % 3) * PI) * 30 : 0; k.solid(() => k.box(66 + i * 16, G - 104 + (i % 2) * 4 - out, 11, 40 - (i % 2) * 4, 2), b === 0 ? 'y' : ['s', 'g', 'v', 'o', 'p'][i % 5], 2.4) } k.solid(() => { k.box(58, G - 111, 156, 5, 2) }, 'b', 2.4); k.solid(() => k.box(58, G - 61, 156, 6, 2), 'b', 2.4);
+    if (a >= 0) k.tag(a ? 'No difference' : 'Better', 274, 92, t) };
+  S.exp3 = (k, t, a, u) => { floor(k); const out = a === 0 ? ss(.4, 1.2, u) : 0, lvl = 1 - (a === 0 ? ss(1.2, 2.6, u) : 0);
+    k.line(4, [326 - out * 60, 128], [400 - out * 30, 128]); tank(k, t, lvl, y => { if (a === 0 && u > 2.6) k.man(440, G, { face: 'shock', look: -1, dir: -1 }); else floater(k, t, y) });
+    k.solid(() => k.box(300 - out * 60, 119, 26, 18, 3), 'o');
+    if (a !== 0 || u < 1.2) dream(k, t, 460, 34);
+    if (a < 0) k.tag('Unplug?', 296, 92, t); if (a === 0 && u > 2.6) { k.solid(() => k.box(110, G - 120, 70, 121, 4), 'b'); k.solid(() => k.box(120, G - 110, 50, 111, 2), 'w', 2.4); words(k, '?', 145, G - 56, 42); k.tag('Real life', 145, G - 148, t) } if (a === 1) k.tag('Staying', 292, 92, t) };
+  S.exp4 = (k, t, a, u) => { floor(k); const X = [120, 320, 520], P = [54, 13, 50], L = ['Unknown', 'Prison', 'Monaco'];
+    X.forEach((x, i) => { k.solid(() => k.box(x - 38, 80, 76, 147, 4), 'b'); k.solid(() => k.box(x - 28, 90, 56, 136, 2), i === 2 ? 's' : 'w', 2.4); if (i === 0) words(k, '?', x, 134, 42);
+      if (i === 1) for (let j = 0; j < 4; j++) k.line(4.4, [x - 18 + j * 12, 90], [x - 18 + j * 12, 226]);
+      if (i === 2) { k.solid(() => k.line(4, [x + 6, 180], [x + 2, 132]), 'b', 2.4); k.solid(() => { for (const z of [-2.6, -1.9, -1.2, -.5]) k.curve(4, [x + 2, 130], [x + 2 + cos(z) * 14, 123 + sin(z) * 12], [x + 2 + cos(z) * 22, 132 + sin(z) * 10]) }, 'g', 2.2); k.solid(() => k.oval(x - 15, 104, 6), 'y', 2.4) }
+      const h = (a < 0 ? ss(.5 + i * .4, 1.6 + i * .4, t) : 1) * P[i] * .8; if (h > 1) k.solid(() => k.box(x - 28, G - h, 56, h, 2), 'r', 2.4); under(k, P[i] + '% unplug', x); words(k, L[i], x, 63, 21) });
+    if (a >= 0) k.tag(['Status quo', 'Reality, up to a point', 'What’s outside'][a], 320, 26, t) };
+  // Kagan's deceived businessman: he smiles; behind his back, faint until you answer, what's really going on
+  S.exp5 = (k, t, a, u) => { floor(k); const X = 320, see = a === 1 ? ss(0, 1, u) : 0;
+    k.fade(.45 + .55 * see, () => { k.man(90, G, { col: 's', hair: 'pony', skirt: 1, look: 1, face: 'happy', R: [20, -46] }); k.man(130, G, { col: 'o', look: -1, dir: -1, face: 'happy', L: [-20, -46] }); heart(k, 110, G - 112 + sin(t * 2) * 3, 1.1);
+      const px = 520 + ((t * 30) % 140); k.man(px, G, { col: 'g', walk: t * 9, look: 1, face: 'happy', R: [26, -44] }); bag(k, px + 38, G - 52);
+      for (const [x, d, col] of [[220, 1, 'p'], [430, -1, 'b']]) { k.man(x, G, { s: .85, col, look: d, dir: d, face: 'happy', L: [-10, -60 + sin(t * 9) * 3], R: [10, -60 - sin(t * 9) * 3] }); words(k, 'ha ha', x, G - 94 + sin(t * 9) * 2, 20) } });
+    k.man(X, G, { col: 'v', face: 'happy', look: 0, L: [-14, -36], R: [14, -36] }); k.solid(() => k.poly([X - 3, G - 54], [X + 3, G - 54], [X + 4, G - 38], [X, G - 34], [X - 4, G - 38]), 'y', 1.8);
+    think(k, X - 40, 52, t, () => { heart(k, X - 56, 51, 1.1); heart(k, X - 24, 51, 1.1) }, -1);
+    if (a < 0) k.tag('Behind his back', 110, 70, t); if (a === 0) k.tag('A good life', 470, 60, t); if (a === 1) k.tag('A bad life', 470, 60, t) };
+
+  // ---- Dennett, where am I? A brain in a vat, joined by radio to a body
+  const bubbles = (k, x, y, n, gap, rise, t) => { for (let i = 0; i < n; i++) { const q = (t * .5 + i / n) % 1; k.ring(2, x + i * gap, y - q * rise, 2.6) } };
+  const vat = (k, x, t, s = 1) => k.at(x, G, 0, s, s, () => { k.soft(.8, () => k.on('s', () => k.box(-30, -86, 60, 60))); bubbles(k, -20, -30, 3, 20, 50, t); wholeBrain(k, 0, -56, 1); k.line(5, [-30, -26], [-30, -96], [30, -96], [30, -26]); k.solid(() => k.line(5, [-34, -98], [34, -98]), 'v'); k.solid(() => k.box(-46, -26, 92, 27, 4), 'v'); k.solid(() => { k.oval(-28, -13, 3.6); k.oval(-14, -13, 3.6) }, 'y', 2) });
+  const radio = (k, x1, y1, x2, y2, t, n = 1) => { for (let i = 0; i < 4; i++) { if (i >= n * 4) continue; const q = (t * .7 + i / 4) % 1, x = mix(x1, x2, q), y = mix(y1, y2, q) - sin(q * PI) * 40; { const d = x2 > x1 ? 0 : PI; k.solid(() => { k.ring(3.4, x, y, 18, 18, d - .7, d + .7); k.ring(3.4, x, y, 8, 8, d - .7, d + .7) }, 'y', 2) } } };
+  const computer = (k, x) => { k.solid(() => k.box(x - 9, G - 28, 18, 18), 'a'); k.solid(() => k.box(x - 34, G - 12, 68, 13, 3), 'a'); k.solid(() => k.box(x - 42, G - 98, 84, 72, 6), 'a'); k.solid(() => k.box(x - 32, G - 88, 64, 52, 3), 's', 2.4); wholeBrain(k, x, G - 61, .8) };
+  S.where1 = (k, t, a, u) => { floor(k); vat(k, 200, t); k.man(360, G, { look: -1, dir: -1, face: 'calm', L: [-22, -48] }); radio(k, 200, G - 110, 360, G - 96, t); under(k, 'Houston', 320);
+    if (a < 0) k.tag('Where am I?', 430, 82, t); if (a === 0 || a === 2) k.tag('Here', 360, G - 118, t); if (a === 1 || a === 2) k.tag('Here', 200, G - 124, t + 1) };
+  S.where2 = (k, t, a, u) => { const tt = a < 0 ? t : 99, cut = 1 - ss(1, 4, tt); land(k, G + 2, -9, 240); vat(k, 120, t); under(k, 'Houston', 120);
+    // Tulsa, and the tunnel a mile under it
+    k.solid(() => k.box(300, 60, 380, 240, 6), 'b'); k.solid(() => k.box(320, 110, 360, 118, 8), 'w', 2.6); k.solid(() => k.box(300, 60, 380, 12, 3), 'g'); words(k, 'Tulsa', 470, 42, 20); k.solid(() => k.box(566, G - 34, 54, 35, 6), 'y'); k.at(593, G - 16, 0, 1, 1, () => { for (let i = 0; i < 3; i++) { const z = PI / 6 + i * PI * 2 / 3; k.shape(c => { c.moveTo(0, 0); c.arc(0, 0, 12, z, z + PI / 3) }) } k.on('y', () => k.oval(0, 0, 3.6)); k.oval(0, 0, 2.2) });
+    k.man(470, G, { face: cut < .2 ? 'sleep' : 'calm', look: 1, L: cut < .5 ? [-10, -30] : [-16, -48], R: cut < .5 ? [10, -30] : [20, -50] }); radio(k, 120, G - 110, 470, G - 96, t, cut);
+    if (a === 0) k.tag('Here', 470, G - 114, t); if (a === 1) k.tag('Here', 120, G - 124, t) };
+  S.where3 = (k, t, a, u) => { floor(k); vat(k, 110, t); computer(k, 530); const on = Math.floor(t / 2.5) % 2, X = 320;
+    k.man(X, G, { face: 'calm', look: on ? 1 : -1 }); k.solid(() => k.box(X + 11, G - 40, 20, 13, 3), 'a', 2.4); k.solid(() => k.box(X + (on ? 21 : 13), G - 38, 8, 9, 1), 'y', 1.8);
+    radio(k, on ? 530 : 110, G - 100, X, G - 96, t, 1); under(k, 'Yorick', 110); under(k, 'Hubert', 530);
+    if (a === 0 || a === 3) k.tag('Me', 110, G - 124, t); if (a === 1 || a === 3) k.tag('Me', 530, G - 122, t + 1); if (a === 2) k.tag('Me', X, G - 120, t) };
+  S.where4 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, X = 300; k.solid(() => k.poly([X + 32, G], [X + 42, G - 70], [X + 88, G - 70], [X + 98, G]), 'b'); k.solid(() => k.box(X + 34, G - 78, 62, 9, 3), 'b');
+    k.man(X, G, { face: tt > 2.2 ? 'shock' : 'happy', look: 1, R: tt > 1.4 && tt < 2 ? [16, -36] : [26, -52 + sin(t * 4) * 3] }); k.solid(() => k.box(X - 6, G - 40, 20, 13, 3), 'a', 2.4);
+    if (tt > 1.6) k.solid(() => k.box(X + (tt > 1.8 ? 4 : -4), G - 38, 8, 9, 1), 'y', 1.8); if (tt > 2.2) k.fade(ss(2.2, 2.6, tt), () => card(k, 'Thank God!', X - 10, G - 134, 26));
+    if (a === 0) k.tag('One', 470, 60, t); if (a === 1) { vat(k, 120, t, .7); computer(k, 540); k.tag('Two', 470, 60, t) } };
+
+  // ---- zombies: two of you, and only one with the light on. From outside there's nothing to tell them apart
+  const glow = (k, x, y, t) => { for (let i = 0; i < 8; i++) { const z = i * PI / 4 + t * .5; k.line(3, [x + cos(z) * 13, y + sin(z) * 13], [x + cos(z) * (19 + sin(t * 3 + i) * 2), y + sin(z) * (19 + sin(t * 3 + i) * 2)]) } k.solid(() => k.oval(x, y, 7), 'y') };
+  const two = (k, t, say = true) => { floor(k); const w = [18, -80 + sin(t * 8) * 5]; for (const x of [200, 440]) k.man(x, G, { s: 1.15, face: 'happy', R: w }); under(k, 'You', 200, 21); under(k, 'Zombie you', 440, 21); if (say) for (const x of [118, 358]) card(k, 'Ouch!', x, 104, 21) };
+  S.zom1 = (k, t, a, u) => { two(k, t); glow(k, 200, 74, t); k.dash([4, 7], 0, () => k.ring(3, 440, 74, 16));
+    if (a >= 0) k.tag(['I can picture it', 'Makes no sense', 'Who knows?'][a], 320, 34, t) };
+  S.zom2 = (k, t, a, u) => { floor(k); const w = [18, -80 + sin(t * 8) * 5], fig = x => k.man(x, G, { s: 1.15, face: 'happy', R: w }); fig(200); under(k, 'You', 200, 21); under(k, 'Zombie you', 440, 21); glow(k, 200, 74, t);
+    // no such thing: gone. Only in thought: a faint one
+    if (a === 0 || a === 1) k.fade(1 - ss(.2, 1.4, u) * (a ? .7 : 1), () => fig(440)); else fig(440);
+    if (a < 0) k.soft(.6 + .4 * sin(t * 2), () => words(k, '?', 440, 70, 46));
+    if (a >= 0) k.tag(['No such thing', 'Only in thought', 'Could be', 'Who knows?'][a], 440, 74, t) };
+  S.zom3 = (k, t, a, u) => { floor(k); for (const [x, on, name] of [[170, 1, 'You'], [450, 0, 'Zombie you']]) { k.man(x, G, { face: 'calm', look: 1, L: [12, -40], R: [34, -44] }); k.solid(() => k.line(4, [x + 66, G - 34], [x + 66, G - 2]), 'b'); k.solid(() => k.box(x + 6, G - 40, 66, 7, 2), 'b'); k.solid(() => k.box(x + 24, G - 48, 34, 6, 1), 'w', 2.4); under(k, name, x, 21); card(k, 'Why do I feel?', x + 14, 100, 21); if (on) glow(k, x - 60, G - 66, t) }
+    if (a >= 0) k.tag(['Empty words', 'Means it', 'Who knows?'][a], 450, 50, t) };
+  S.zom4 = (k, t, a, u) => { floor(k); const glass = (x, label, col) => { k.on(col, () => k.poly([x - 26, G - 62], [x + 26, G - 62], [x + 21, G - 2], [x - 21, G - 2])); k.line(3, [x - 26, G - 62], [x + 26, G - 62]); k.line(4.6, [x - 32, G - 90], [x - 22, G], [x + 22, G], [x + 32, G - 90]); card(k, label, x, G - 116, 21) };
+    glass(80, 'H₂O', 's'); glass(200, 'XYZ?', 'o'); k.line(3, [290, 70], [290, G]); k.man(390, G, { face: 'happy' }); glow(k, 390, G - 116, t); k.man(530, G, { face: 'happy' }); card(k, 'Zombie?', 530, G - 116, 21); under(k, 'Water', 140, 21); under(k, 'Mind', 460, 21);
+    if (a >= 0) k.tag(['Possible', 'Not shown', 'Who knows?'][a], 290, 40, t) };
+  // ---- the ship of Theseus: 24 planks in 3 rows of 8. Old planks are brown, new ones gold
+  { const PL = Array.from({ length: 24 }, (_, i) => i).sort((p, q) => rnd(p + 300) - rnd(q + 300));
+    const plankQ = i => { const r = Math.floor(i / 8), c = i % 8, y0 = -48 + r * 16, y1 = y0 + 16, hw = y => 132 - (y + 48) * .7, q = (y, f) => -hw(y) + 2 * hw(y) * f;
+      return [[q(y0, c / 8) + 1.2, y0 + 1.2], [q(y0, (c + 1) / 8) - 1.2, y0 + 1.2], [q(y1, (c + 1) / 8) - 1.2, y1 - 1.2], [q(y1, c / 8) + 1.2, y1 - 1.2]] };
+    const plank = (k, i, dx = 0, dy = 0, r = 0) => { const p = plankQ(i), cx = (p[0][0] + p[2][0]) / 2, cy = (p[0][1] + p[2][1]) / 2; k.at(cx + dx, cy + dy, r, 1, 1, () => k.poly(...p.map(([x, y]) => [x - cx, y - cy]))) };
+    // st(i): the state of plank i, from 0 (old) to 1 (new). fly(i): [dx, dy, there yet, turn] for a plank arriving from somewhere else
+    const ship = (k, x, y, s, t, st, o = {}) => k.at(x, y + (o.still ? 0 : sin(t * 1.3) * 2), o.still ? 0 : sin(t * .9) * .02, s, s, () => {
+      k.solid(() => { k.line(7, [0, -44], [0, -176]); k.line(6, [-64, -160], [64, -160]) }, 'b');
+      const sail = () => k.shape(c => { c.moveTo(-58, -156); c.lineTo(58, -156); c.quadraticCurveTo(52, -118, 68, -80); c.quadraticCurveTo(0, -92, -68, -80); c.quadraticCurveTo(-52, -118, -58, -156) });
+      k.solid(sail, 'w'); k.clip(c => c.rect(-54, -153, 108, 66), () => k.on('r', () => { for (const q of [-34, 0, 34]) k.poly([q - 7, -156], [q + 7, -156], [q * 1.12 + 7.6, -78], [q * 1.12 - 7.6, -78]) }));
+      k.solid(() => k.poly([2, -178], [30, -170 + sin(t * 4) * 3], [2, -163]), 'r', 2.6);
+      k.solid(() => { k.curve(8, [-131, -48], [-148, -68], [-142, -92]); k.curve(8, [131, -48], [148, -68], [158, -82]) }, 'b');
+      const old = [], fresh = [], moving = [];
+      for (let i = 0; i < 24; i++) { const p = st(i), f = o.fly?.(i); if (f) { if (f[2] > 0) (f[0] || f[1] ? moving : old).push([i, ...f]) } else if (p <= 0) old.push([i]); else if (p >= 1) fresh.push([i]); else moving.push([i, p]) }
+      k.solid(() => { for (const [i] of [...old, ...fresh]) plank(k, i) }, 'b'); k.on('y', () => { for (const [i] of fresh) plank(k, i) });
+      if (o.rot !== undefined) { const p = plankQ(o.rot); k.line(2.2, [p[0][0] + 6, p[0][1] + 3], [p[0][0] + 14, p[0][1] + 9], [p[0][0] + 22, p[0][1] + 5]) }
+      for (const [i, p, dy, , r] of moving) if (dy !== undefined) k.solid(() => plank(k, i, p, dy, r), 'b');
+        else if (p < .5) { const q = ss(0, .5, p); k.fade(1 - q, () => k.solid(() => plank(k, i, q * 20, q * 80, q * .8), 'b')) } else { const q = 1 - ss(.5, 1, p); k.solid(() => plank(k, i, 0, -q * 90, q * .3), 'y') } });
+    const sea = (k, t, a = -9, b = 650) => { const top = x => 204 + sin(x / 38 + t * 1.3) * 3; k.solid(() => k.shape(c => { c.moveTo(a, 275); for (let x = a; x < b; x += 10) c.lineTo(x, top(x)); c.lineTo(b, top(b)); c.lineTo(b, 275) }), 's');
+      k.on('w', () => { for (const [y, d] of [[222, 0], [242, 26]]) for (let x = a + 16 + d; x < b - 34; x += 74) k.curve(3, [x, y + sin(t * 1.5 + x) * 1.5], [x + 13, y - 6], [x + 28, y + sin(t * 1.5 + x) * 1.5]) }) };
+    const newCount = st => { let n = 0; for (let i = 0; i < 24; i++) if (st(i) >= .5) n++; return n };
+    const shipScene = (k, t, a, st, labels, rot) => { ship(k, 320, 212, 1, t, st, { rot }); sea(k, t); const n = newCount(st);
+      card(k, n + (n === 1 ? ' new plank' : ' new planks') + ' of 24', 110, 32, 21); if (a >= 0) k.tag(labels[a], 490, 66, t) };
+    S.plank1 = (k, t, a) => { const tt = a < 0 ? t : 9; shipScene(k, t, a, i => i === PL[0] ? ss(1.2, 3, tt) : 0, ['Same ship', 'New ship?'], tt < 1.2 ? PL[0] : undefined) };
+    S.plankhalf = (k, t, a) => { const tt = a < 0 ? t : 99; shipScene(k, t, a, i => { const j = PL.indexOf(i); return j === 0 ? 1 : j < 12 ? ss(.4 + (j - 1) * .45, .8 + (j - 1) * .45, tt) : 0 }, ['Same ship', 'Half the same?', 'New ship']) };
+    S.plankall = (k, t, a) => { const tt = a < 0 ? t : 99; shipScene(k, t, a, i => { const j = PL.indexOf(i); return j < 12 ? 1 : ss(.4 + (j - 12) * .4, .8 + (j - 12) * .4, tt) }, ['Same ship', 'Not the same']); if (a < 0 && t > 5.4) k.fade(ss(5.4, 6, t), () => k.tag('Same ship?', 490, 66, t)) };
+    S.hobbes = (k, t, a) => { const L = 162, R = 480, s = .62, tt = a < 0 ? t : 99, px = 604, py = G - 8;
+      ship(k, L, 212, s, t, () => 1); sea(k, t, -9, 332);
+      // the shore, and the old planks flying one by one from the pile to the ship rebuilt there
+      k.solid(() => k.shape(c => { c.moveTo(322, 275); c.quadraticCurveTo(326, G + 2, 360, G + 2); c.lineTo(650, G + 2); c.lineTo(650, 275) }), 'g');
+      k.solid(() => { for (let j = 0; j < 4; j++) k.box(px - 24 + (j % 2) * 5, py - j * 9 - 1, 42, 7, 1) }, 'b', 2.6);
+      k.solid(() => { k.line(6, [R - 74, G - 1], [R - 58, G - 13]); k.line(6, [R + 74, G - 1], [R + 58, G - 13]) }, 'a', 2.6);
+      ship(k, R, G - 5, s, t, () => 0, { still: 1, fly: i => { const j = PL.indexOf(i), q = ss(.3 + j * .2, .7 + j * .2, tt); if (q <= 0) return [0, 0, 0]; if (q >= 1) return [0, 0, 1, 0]; const p = plankQ(i), cx = (p[0][0] + p[2][0]) / 2, cy = (p[0][1] + p[2][1]) / 2, fx = (px - R) / s - cx, fy = (py - (G - 6)) / s - cy; return [fx * (1 - q), fy * (1 - q) - sin(q * PI) * 90, 1, (1 - q) * 1.5] } });
+      if (a < 0) { k.tag('Repaired', L, 64, t); k.tag('Rebuilt', R, 64, t + 1) }
+      if (a === 0 || a === 2) k.tag('Theseus’s', L, 64, t); if (a === 1 || a === 2) k.tag('Theseus’s', R, 64, t + 1); if (a === 3) { k.tag('Not his', L, 64, t); k.tag('Not his', R, 64, t + 1) } };
+  }
+
+  // ---- skepticism: the fire, the demon, the vat, and Putnam's word
+  { const flame = (k, x, y, t) => { const f = (s, col) => k.solid(() => k.shape(c => { const q = sin(t * 7) * 4, r = sin(t * 7 + 2) * 4, w = 20 * s, h = 44 * s; c.moveTo(x - w, y - 2); c.quadraticCurveTo(x - w - 4, y - h * .5, x - w * .55 + q * s, y - h * .8 - q * s); c.quadraticCurveTo(x - w * .3, y - h * .6, x - w * .1, y - h * .62); c.quadraticCurveTo(x, y - h, x + r * s, y - h * 1.15 - r * s); c.quadraticCurveTo(x + w * .5, y - h * .7, x + w * .5, y - h * .55); c.lineTo(x + w * .85 - q * s, y - h * .8 + q * s); c.quadraticCurveTo(x + w + 4, y - h * .4, x + w, y - 2) }), col, s < 1 ? .1 : undefined); f(1, 'o'); f(.6, 'y') };
+    const reader = (k, x, face) => { k.solid(() => { k.line(6, [x - 24, G - 26], [x - 31, G - 78]); k.line(6, [x - 26, G - 26], [x + 14, G - 26]); k.line(5, [x - 20, G - 26], [x - 22, G - 2]); k.line(5, [x + 10, G - 26], [x + 12, G - 2]) }, 'b'); k.man(x, G, { face, look: 1, L: [8, -40], R: [24, -46] }); k.solid(() => k.box(x + 12, G - 60, 26, 18, 2), 's', 2.6); k.line(2.2, [x + 25, G - 58], [x + 25, G - 44]) };
+    const fireplace = (k, x, t) => { k.on('k', () => k.box(x - 36, G - 68, 72, 68)); flame(k, x, G - 2, t); k.solid(() => { k.line(14, [x - 42, G - 6], [x - 42, G - 74]); k.line(14, [x + 42, G - 6], [x + 42, G - 74]); k.line(12, [x - 52, G - 80], [x + 52, G - 80]) }, 'a') };
+    S.dream = (k, t, a) => { floor(k); fireplace(k, 380, t); reader(k, 210, a === 1 ? 'shock' : 'calm');
+      k.fade(a < 0 ? .55 + .45 * sin(t * 1.2) : 1, () => think(k, 130, 62, t, () => words(k, 'z z z', 130, 62, 28), -1));
+      if (a >= 0) k.tag(['Awake?', 'Maybe dreaming', 'Who knows?'][a], 520, 80, t) };
+    const fiend = (k, x, y, t) => { for (const d of [-1, 1]) k.solid(() => k.shape(c => { c.moveTo(x + d * 28, y - 8); c.quadraticCurveTo(x + d * 42, y - 26, x + d * 32, y - 50); c.quadraticCurveTo(x + d * 24, y - 32, x + d * 8, y - 26) }), 'w'); k.solid(() => k.oval(x, y, 31), 'v');
+      for (const e of [-11, 11]) { k.solid(() => k.oval(x + e, y - 4, 7, 5 + sin(t * 2) * .6), 'y', 2.2); k.oval(x + e + 1.5, y - 4, 2.4) } k.line(3, [x - 20, y - 16], [x - 6, y - 11]); k.line(3, [x + 20, y - 16], [x + 6, y - 11]); k.ring(3, x, y + 6, 14, 11, .3, PI - .3) };
+    S.demon = (k, t, a, u) => { floor(k); const X = 250, Y = 66 + sin(t * 1.8) * 5; fireplace(k, 430, t); reader(k, X, a === 1 || a === 3 ? 'shock' : 'calm');
+      // the strings it pulls
+      const seen = a === 0 ? 1 - ss(0, 1.5, u) : 1; k.soft(seen, () => k.dash([3, 9], -t * 30, () => { for (const p of [[X + 2, G - 92], [420, G - 92]]) k.line(3.4, [146, Y + 8], p) })); fiend(k, 112, Y, t);
+      if (a >= 0) k.tag(['A real fire', 'Can’t tell', 'All in the mind', 'Who knows?'][a], 530, 80, t) };
+    const rack = (k, x, t) => { k.solid(() => k.box(x - 36, G - 122, 72, 123, 6), 'g'); for (let i = 0; i < 4; i++) { k.solid(() => k.box(x - 26, G - 110 + i * 26, 52, 16, 3), 'w', 2.4); k.solid(() => k.oval(x - 15, G - 102 + i * 26, 4), rnd(Math.floor(t * 4) + i * 9) > .4 ? 'r' : 'a', 1.8); k.line(2.6, [x - 4, G - 102 + i * 26], [x + 18, G - 102 + i * 26]) } };
+    const wire = (k, x1, x2, t) => { k.solid(() => k.curve(4, [x1, G - 14], [(x1 + x2) / 2, G + 16], [x2, G - 14]), 'r'); for (let i = 0; i < 3; i++) { const q = (t * .6 + i / 3) % 1; k.solid(() => k.oval(mix(x2, x1, q), G - 14 + 2 * q * (1 - q) * 30, 5.5), 'y', 2.4) } };
+    // here is one hand, and here is another
+    const hands = (k, x, y) => { for (const d of [-1, 1]) k.solid(() => { const cx = x + d * 18; k.oval(cx, y + 6, 9.5, 10); for (let i = 0; i < 4; i++) k.line(4.6, [cx - 7 + i * 4.7, y], [cx - 9.5 + i * 6.3, y - 13 + abs(i - 1.5) * 3]); k.line(5, [cx - d * 7, y + 8], [cx - d * 14, y]) }, 'y', 2.2) };
+    S.vat = (k, t, a) => { floor(k); rack(k, 440, t); wire(k, 240, 406, t); vat(k, 200, t, 1.15); think(k, 300, 54, t, () => hands(k, 300, 52));
+      if (a >= 0) k.tag(['I know', 'I don’t know', 'Who knows?'][a], 540, 70, t) };
+    S.putnam = (k, t, a, u) => { floor(k); rack(k, 340, t); wire(k, 210, 306, t); vat(k, 170, t, 1.15); think(k, 270, 48, t, () => words(k, '“vat”', 270, 49, 27));
+      // a real vat, outside the world the brain has ever met
+      k.dash([5, 9], 0, () => k.line(3.4, [440, 34], [440, G - 4]));
+      k.solid(() => k.poly([500, G - 78], [508, G - 1], [572, G - 1], [580, G - 78]), 'a'); k.solid(() => k.oval(540, G - 78, 40, 8), 's'); k.line(3, [505, G - 38], [575, G - 38]); under(k, 'A real vat', 540, 21);
+      if (a >= 0) { const p = ss(.2, 1.4, u); k.dash([4, 9], 0, () => k.line(4, [322, 48], [mix(322, 520, p), mix(48, 130, p)])); if (p >= 1 && a === 1) k.solid(() => { k.line(7, [408, 72], [432, 102]); k.line(7, [432, 72], [408, 102]) }, 'r');
+        k.tag(['It reaches it?', 'Can’t reach it', 'Does it reach?'][a], 540, 44, t) } };
+  }
+
+  // ---- Twin Earth: two planets, two rivers, one word
+  { const globe = (k, x, y, label, t) => { k.solid(() => k.oval(x, y, 44), 's'); k.clip(c => c.arc(x, y, 43, 0, 7), () => { const w = sin(t * .5) * 5; k.solid(() => { k.oval(x - 20 + w, y - 20, 20, 13, -.4); k.oval(x - 8 + w, y - 8, 9, 13, .4) }, 'g', 2.4); k.solid(() => { k.oval(x + 20 + w, y + 20, 18, 13, -.5); k.oval(x + 34 + w, y - 8, 10, 14) }, 'g', 2.4) }); words(k, label, x, y + 62, 21) };
+    const river = (k, x0, x1, t, col, label, x) => { k.solid(() => k.shape(c => { c.moveTo(x0, 275); for (let q = x0; q <= x1; q += 10) c.lineTo(q, G - 12 + sin(q / 30 + t * 1.4) * 2.5); c.lineTo(x1, 275) }), col);
+      k.on('w', () => { for (let i = 0; i < 2; i++) for (let j = 0; j < 9; j++) { const q = x0 + ((j * 36 + t * 18 + i * 18) % 324), y = G + 4 + i * 28; if (q > x0 + 18 && q < x1 - 18) k.curve(3, [q - 12, y], [q - 2, y - 7], [q + 8, y]) } }); card(k, label, x, 240, 22) };
+    const drinker = (k, x, d, t) => { k.man(x, G - 20, { col: d > 0 ? 'r' : 'p', look: d, dir: d, face: 'happy', R: d > 0 ? [22, -54] : [13, -34], L: d < 0 ? [-22, -54] : [-13, -34] }); k.solid(() => k.poly([x + d * 16, G - 86], [x + d * 32, G - 86], [x + d * 29, G - 66], [x + d * 19, G - 66]), d > 0 ? 's' : 'o', 2.6); think(k, x - d * 26, 48, t, () => words(k, '“water”', x - d * 26, 49, 21), -d) };
+    const bank = (k, x) => k.solid(() => k.box(x - 62, G - 20, 124, 70, 8), 'g');
+    S.twinwater = (k, t, a) => { river(k, -9, 306, t, 's', 'H₂O', 230); river(k, 334, 650, t, 'o', 'XYZ', 410); bank(k, 100); bank(k, 540); drinker(k, 120, 1, t); drinker(k, 520, -1, t); globe(k, 255, 62, 'Earth', t); globe(k, 385, 62, 'Twin Earth', -t);
+      if (a >= 0) k.tag(['Same meaning', 'Two meanings', 'Who knows?'][a], 320, 170, t) };
+    const headOf = (k, x, col, liquid) => k.at(0, -9, 0, 1, 1, () => { k.solid(() => { k.box(x - 22, 160, 44, 40); k.shape(c => { c.moveTo(x - 70, 208); c.quadraticCurveTo(x - 66, 182, x - 22, 182); c.lineTo(x + 22, 182); c.quadraticCurveTo(x + 66, 182, x + 70, 208) }) }, col); k.solid(() => k.oval(x, 104, 58, 64), 'y'); halfBrain(k, x, 80, 1, 1.25); halfBrain(k, x, 80, -1, 1.25);
+      k.solid(() => k.shape(c => { c.moveTo(x, 106); c.quadraticCurveTo(x + 15, 126, x + 15, 138); c.arc(x, 138, 15, 0, PI); c.quadraticCurveTo(x - 15, 126, x, 106) }), liquid) });
+    S.twinhead = (k, t, a, u) => { headOf(k, 180, 'r', 's'); headOf(k, 460, 'p', a === 1 ? 'o' : 's'); words(k, 'You', 180, 217, 21); words(k, 'Your twin', 460, 217, 21); words(k, '=', 320, 100, 52);
+      if (a === 1) k.fade(ss(.2, 1.2, u), () => { card(k, 'H₂O', 180, 246, 21); card(k, 'XYZ', 460, 246, 21) });
+      if (a >= 0) k.tag(['Same thought', 'Different thoughts', 'Who knows?'][a], 320, 40, t) };
+    S.arthritis = (k, t, a) => { floor(k); const man = (x, label) => { k.man(x, G, { col: 'o', hair: 'tuft', face: 'sad', look: 1, R: [12, -26], L: [-13, -34] }); k.solid(() => k.ring(3.4, x + 8, G - 22, 11 + sin(t * 6) * 2), 'r', 2.2); think(k, x - 24, 48, t, () => words(k, 'arthritis?', x - 24, 48, 19), -1); under(k, label, x, 21) };
+      const doc = (x, yes) => { k.man(x, G, { col: 'w', hair: 'bun', face: yes ? 'happy' : 'calm', look: -1, dir: -1, L: [-22, -54] }); card(k, yes ? 'Yes, could be' : 'Only in joints', x + 4, G - 121, 20) };
+      man(110, 'Here'); doc(230, false); k.line(3.4, [320, 14], [320, G]); man(450, 'Over there'); doc(566, true);
+      if (a >= 0) k.tag(['Same thought', 'Different', 'Who knows?'][a], 298, 46, t) };
+  }
+
+  // ---- Otto's notebook. Otto wears green, Inga pink, and you red
+  { const museum = (k, x) => { k.solid(() => k.box(x - 50, G - 78, 100, 72), 'v'); k.solid(() => { for (const d of [-38, -13, 13, 38]) k.box(x + d - 6, G - 78, 12, 70) }, 'w', 2.6); k.solid(() => k.box(x - 60, G - 9, 120, 10, 2), 'w'); k.solid(() => k.poly([x - 60, G - 80], [x, G - 118], [x + 60, G - 80]), 'o'); k.solid(() => k.oval(x, G - 92, 6), 'w', 2.4) };
+    const notes = (k, x, y) => { k.solid(() => k.box(x - 33, y - 21, 66, 43, 5), 'o'); k.solid(() => k.box(x - 28, y - 18, 56, 36, 2), 'w', 2.2); k.line(2.4, [x, y - 18], [x, y + 18]); for (const d of [-9, 0, 9]) { k.line(2, [x - 22, y + d], [x - 6, y + d]); k.line(2, [x + 6, y + d], [x + 22, y + d]) } };
+    S.otto = (k, t, a, u) => { floor(k); museum(k, 560); const p = a === 0 ? ss(.2, 1.2, u) : 0; if (p > 0) k.dash([9, 9], -t * 10, () => k.ring(3.6, 356, G - 58, 84 * p, 76 * p));
+      k.man(130, G, { col: 'p', hair: 'pony', face: 'happy', look: 1 }); think(k, 108, 54, t, () => words(k, '53rd St', 108, 55, 21), -1); under(k, 'Inga', 130, 21);
+      k.man(318, G, { col: 'g', hair: 'cap', face: 'calm', look: 1, L: [8, -52], R: [36, -44] }); notes(k, 378, G - 48); under(k, 'Otto', 318, 21); card(k, '53rd St', 420, G - 92, 21);
+      if (a === 0) k.tag('One mind', 330, 44, t);
+      if (a === 1) k.tag('A tool', 366, 44, t); if (a === 2) k.tag('Who knows?', 340, 44, t) };
+    const phone = (k, x, y) => { k.solid(() => k.box(x - 16, y - 28, 32, 56, 7), 'v'); k.solid(() => k.box(x - 10, y - 20, 20, 36, 2), 's', 2.2) };
+    S.phone = (k, t, a) => { floor(k); k.man(220, G, { face: a === 0 ? 'happy' : 'calm', look: 1, R: [28, -48] }); phone(k, 256, G - 58); think(k, 190, 52, t, () => words(k, a === 0 ? '555-0134' : '?', 190, 53, a === 0 ? 20 : 34), -1);
+      k.dash([3, 9], -t * 24, () => k.line(3.4, [278, G - 66], [360, 126])); card(k, 'Sam: 555-0134', 440, 112, 25, 's');
+      if (a >= 0) k.tag(['I know it', 'I can find it', 'Who knows?'][a], 500, 56, t) };
+    S.forger = (k, t, a) => { floor(k); bed(k, 150); patient(k, 150, 'sleep', 'g'); words(k, 'z z', 112 + sin(t) * 3, G - 84, 26);
+      k.solid(() => k.box(372, G - 34, 64, 35, 4), 'b'); k.man(338, G, { col: 'a', hair: 'hat', look: 1, face: 'calm', lean: .35, R: [44, -66], L: [10, -44] }); notes(k, 406, G - 57);
+      const q = sin(t * 6) * 4; k.solid(() => k.line(5, [392, G - 60], [402 + q, G - 84]), 'r', 2.4);
+      const s = t % 4 < 2; card(k, s ? '53rd St' : '35th St', 524, G - 98, 25, s ? 'w' : 'r'); if (!s) k.line(3.4, [492, G - 76], [556, G - 76]);
+      if (a >= 0) k.tag(['Memory changed', 'Fooled', 'Who knows?'][a], 500, 52, t) };
+  }
+
+  // ---- the king, the ox and the sheep
+  { const ox = (k, x, y, t, fear) => k.at(x + (fear ? sin(t * 22) * 1.6 : 0), y, 0, 1, 1, () => { k.solid(() => k.curve(4, [-50, -58], [-70, -46], [-64, -22]), 'b'); k.oval(-64, -20, 4.5, 6.5); for (const q of [-42, -20, 16, 34]) k.line(10, [q, -30], [q, -4]); k.solid(() => k.box(-52, -70, 100, 44, 18), 'b'); k.shade(() => k.oval(-14, -52, 17, 10));
+      k.solid(() => { k.curve(6, [48, -82], [32, -98], [43, -108]); k.curve(6, [70, -82], [88, -96], [77, -108]) }, 'w', 2.6); k.solid(() => { k.oval(36, -76, 10, 5, .3); k.oval(82, -76, 10, 5, -.3); k.oval(59, -68, 19, 18) }, 'b'); k.solid(() => k.oval(59, -56, 13, 8.5), 'p', 2.6); k.oval(54, -56, 1.9); k.oval(64, -56, 1.9);
+      for (const e of [51, 67]) if (fear) { k.solid(() => k.oval(e, -72, 5), 'w', 2); k.oval(e, -72, 2.2) } else k.oval(e, -72, 2.4) });
+    const ewe = (k, x, y) => { sheepAt(k, x, y - 32) };
+    const king = (k, x, t, o = {}) => { k.man(x, G, { col: 'v', skirt: 1, face: o.face || 'calm', look: o.look ?? 1, R: o.R || [13, -34], L: o.L || [-13, -34] }); k.solid(() => k.poly([x - 11, G - 81], [x - 14, G - 99], [x - 6, G - 91], [x, G - 102], [x + 6, G - 91], [x + 14, G - 99], [x + 13, G - 81]), 'y', 2.8) };
+    const bell = (k, x, t) => { k.solid(() => { k.line(7, [x - 44, 96], [x - 44, G - 1]); k.line(7, [x + 44, 96], [x + 44, G - 1]); k.line(8, [x - 54, 96], [x + 54, 96]) }, 'r'); k.at(x, 101, sin(t * 1.4) * .08, 1, 1, () => { k.line(5, [0, 0], [0, 16]); k.solid(() => k.shape(c => { c.moveTo(-14, 14); c.lineTo(14, 14); c.quadraticCurveTo(18, 48, 28, 68); c.lineTo(-28, 68); c.quadraticCurveTo(-18, 48, -14, 14) }), 'y'); k.line(3, [-17, 36], [17, 36]); k.line(3, [-21, 54], [21, 54]) }) };
+    const led = (k, x, t, walking) => { k.curve(3, [x + 70, G - 54], [x + 82, G - 36], [x + 92, G - 40]); k.man(x + 118, G, { s: .9, col: 's', hair: 'cap', cap: 'a', walk: walking ? t * 7 : undefined, look: 1, L: [-30, -42] }) };
+    S.f5ox = (k, t, a, u) => { floor(k); bell(k, 576, t); const d = a === 0 ? ss(.2, 2.6, u) : 0, f = a === 1 ? ss(.2, 2.6, u) : 0; king(k, 70, t, { R: a === 0 ? [28, -60] : [13, -34], face: a === 1 ? 'sad' : a === 0 ? 'happy' : 'shock' });
+      const x = mix(mix(250, 178, d), 330, f); ox(k, x, G, t, a !== 0); if (a !== 0) led(k, x, t, a === 1 && u < 2.6); else ewe(k, mix(700, 390, ss(.8, 2.8, u)), G); if (a < 0) k.tag('It’s trembling', 270, 84, t); if (a === 0) k.tag('Use a sheep', 90, 86, t) };
+    S.f5sheep = (k, t, a) => { floor(k); bell(k, 576, t); king(k, 70, t, { face: a === 0 ? 'shock' : 'calm', R: [24, -52] }); ox(k, 210, G, t); ewe(k, 410, G); if (a < 0) k.tag('Just as innocent', 420, 124, t); if (a === 0) { words(k, '1', 220, 80, 42); words(k, '=', 320, 80, 42); words(k, '1', 420, 80, 42) } if (a === 1) k.tag('Why, though?', 90, 86, t) };
+    S.f5seen = (k, t, a) => { floor(k); king(k, 130, t, { face: 'calm' }); ox(k, 310, G, t); k.solid(() => k.box(449, 84, 15, G - 83, 2), 'o'); k.fade(a === 1 ? .9 : .28, () => ewe(k, 550, G)); k.dash([5, 9], 0, () => k.line(3, [150, G - 74], [338, G - 74]));
+      if (a === 0) heart(k, 170 + (t * 40 % 120), G - 98, 1.4); if (a === 1) k.dash([5, 9], 0, () => k.curve(3, [146, G - 88], [350, 6], [548, G - 66])); under(k, 'Seen', 310, 21); under(k, 'Not seen', 560, 21) };
+    S.f5people = (k, t, a, u) => { floor(k); king(k, 70, t, { face: a === 1 ? 'sad' : 'calm', R: a === 0 ? [30, -56] : [13, -34] }); ox(k, 205, G, t); heart(k, 142, 98 + sin(t * 2) * 4, 1.6);
+      const warm = a === 0 ? ss(.3, 2.4, u) : 0; for (const [i, x] of [380, 440, 505, 570].entries()) { k.man(x + (warm < 1 ? sin(t * 17 + i) * 1.2 : 0), G, { s: .86, col: ['g', 's', 'o', 'p'][i], hair: ['bun', 'cap', 'pony', 'tuft'][i], skirt: i % 2, cap: 'a', face: warm > .7 ? 'happy' : 'sad', look: -1, L: warm > .7 ? [-18, -62] : [8, -48], R: warm > .7 ? [18, -62] : [-8, -46] }); if (warm) k.fade(ss(i * .2, i * .2 + .4, warm), () => heart(k, x, 124 + sin(t * 2 + i) * 4, 1.2)) }
+      if (a < 0) k.tag('Cold and hungry', 475, 112, t); if (a === 1) k.tag('Too hard?', 58, 86, t) };
+  }
+
+  // ---- lord and bondsman, one in purple and one in green
+  { const A = (k, x, t, o) => k.man(x, G, { col: 'v', hair: 'tuft', ...o }), B = (k, x, t, o) => k.man(x, G, { col: 'g', hair: 'pony', ...o });
+    const crown = (k, x, y) => k.solid(() => k.poly([x - 11, y + 1], [x - 14, y - 17], [x - 6, y - 9], [x, y - 20], [x + 6, y - 9], [x + 14, y - 17], [x + 13, y + 1]), 'y', 2.8);
+    const throne = k => { k.solid(() => k.box(88, G - 112, 14, 113, 4), 'r'); k.solid(() => { k.box(94, G - 34, 62, 9, 3); k.line(6, [148, G - 26], [148, G - 2]) }, 'r') };
+    const pow = (k, x, y, t) => { const P = []; for (let i = 0; i < 16; i++) { const z = i * PI / 8 + t, r = i % 2 ? 14 : 29; P.push([x + cos(z) * r, y + sin(z) * r]) } k.solid(() => k.poly(...P), 'y') };
+    S.f5meet = (k, t, a) => { floor(k); const bob = sin(t * 2) * 2; if (a === 0) { k.fade(.9, () => k.solid(() => k.oval(220, 178, 62, 76), 'w')) } A(k, 220, t, { look: 1, bob, R: a === 1 ? [40, -44] : [13, -34], face: a === 1 ? 'happy' : 'calm' }); B(k, 420, t, { look: -1, dir: -1, bob: -bob, L: a === 1 ? [-40, -44] : [-13, -34], face: a === 1 ? 'happy' : 'calm' });
+      if (a < 0) { card(k, 'See me', 220, 104, 22); card(k, 'No, see me', 420, 104, 22) } if (a === 0) k.tag('I know me', 220, 74, t); if (a === 1) k.tag('I see you', 320, 84, t) };
+    S.f5fight = (k, t, a) => { floor(k); if (a < 0) { const c = sin(t * 6) * 8; A(k, 270 + c, t, { look: 1, face: 'shock', lean: .5, R: [44, -66], L: [-18, -44] }); B(k, 370 + c, t, { look: -1, dir: -1, face: 'shock', lean: -.5, L: [-44, -66], R: [18, -44] }); pow(k, 320 + c, 130, Math.floor(t * 6)); k.solid(() => { k.line(6, [304 + c, 162], [344 + c, 114]); k.line(6, [336 + c, 162], [296 + c, 114]) }, 'b', 2.8); k.tag('To the death', 320, 66, t) }
+      else { A(k, 220, t, { face: a === 0 ? 'happy' : 'sad', R: a === 0 ? [20, -92] : [13, -34], L: a === 0 ? [-20, -92] : [-13, -34] }); B(k, a === 2 ? 420 : 470, t, { lying: 1, face: 'dead' }); if (a === 0) k.tag('I won!', 220, 88, t); if (a === 1) words(k, '…', 320, 116, 44); if (a === 2) words(k, '?', 320, 116, 44) } };
+    S.f5yield = (k, t, a) => { floor(k); throne(k); A(k, 124, t, { face: a === 1 ? 'sad' : 'happy', look: 1, R: [30, -54] }); crown(k, 124, G - 83); B(k, 360, t, { s: .78, lean: -.7, look: -1, dir: -1, face: 'sad', L: [-40, -30], R: [-30, -22] }); if (a < 0) { k.tag('Master', 124, 86, t); k.tag('Servant', 372, 132, t + 1) }
+      // everything done for him: a row of fruit rolls his way
+      if (a === 0) for (const [x, d, col] of [[214, 0, 'o'], [256, 1, 'r'], [298, 2, 'y']]) { const y = G - 14 - abs(sin(t * 3 + d)) * 8; k.solid(() => k.oval(x, y, 13), col); k.line(3, [x, y - 13], [x + 3, y - 19]) }
+      if (a === 1) { card(k, 'Yes, master', 420, 132, 22); k.tag('Is that all?', 124, 86, t) } };
+    S.f5work = (k, t, a, u) => { floor(k); throne(k); A(k, 124, t, { face: a === 1 ? 'shock' : a === 0 ? 'happy' : 'sleep', R: [26, -46] }); crown(k, 124, G - 83);
+      const h = max(0, sin(t * 6)), grow = a < 0 ? .45 : ss(.1, 2.4, u); for (let i = 0; i < 3; i++) k.fade(ss(i / 3, (i + 1) / 3, grow), () => { const x = 492 + i * 48, y = 34 + i * 20; k.solid(() => k.box(x, G - y, 36, y + 1, 2), ['s', 'w', 'p'][i]); k.solid(() => k.poly([x - 6, G - y], [x + 18, G - y - 20], [x + 42, G - y]), 'r'); k.box(x + 13, G - 17, 10, 17) });
+      k.solid(() => k.box(408, G - 26, 58, 27, 3), 'b'); B(k, 370, t, { look: 1, face: a === 1 && u > 2.4 ? 'happy' : 'calm', R: [30, -54 - h * 30], L: [20, -34] }); k.solid(() => k.line(5, [396, G - 50 - h * 30], [418, G - 66 - h * 44]), 'b', 2.6); k.solid(() => k.box(406, G - 80 - h * 44, 27, 15, 3), 'a', 2.8);
+      if (a === 1) k.tag('I made that', 370, 78, t); if (a === 0) k.tag('Mine!', 124, 86, t) };
+  }
+
+  // ---- the café waiter
+  { const waiter = (k, x, t, o = {}) => { const up = o.still ? 0 : sin(t * 3) * 3; k.man(x, G, { col: 'v', hair: 'tuft', face: o.face || 'happy', walk: o.walk, look: 1, lean: o.lean ?? .25, L: [-20, -40], R: o.R || [34, -92 + up] }); k.solid(() => k.poly([x - 8, G - 41], [x + 8, G - 41], [x + 12, G - 14], [x - 12, G - 14]), 'w', 2.8);
+      if (!o.R) { const y = G - 98 + up; k.solid(() => k.box(x + 20, y - 20, 12, 18, 2), 'o', 2.6); k.solid(() => { k.box(x + 42, y - 22, 10, 20, 2); k.box(x + 45, y - 34, 4, 14) }, 'g', 2.6); k.solid(() => k.line(5, [x + 12, y], [x + 64, y]), 'a') } };
+    const table = (k, x, y = 0) => { k.solid(() => { k.line(5, [x, G - 44], [x, G - 4]); k.line(5, [x - 16, G - 2], [x + 16, G - 2]) }, 'b'); k.solid(() => k.line(8, [x - 32, G - 45], [x + 32, G - 45]), 'w') };
+    const inkwell = (k, x, s = 1) => k.at(x, G, 0, s, s, () => { k.solid(() => k.box(-42, -54, 84, 55, 11), 's'); k.on('v', () => k.box(-36, -30, 72, 25, 7)); k.solid(() => k.box(-20, -68, 40, 16, 3), 's'); k.solid(() => k.box(-25, -78, 50, 11, 3), 'y'); k.on('w', () => k.line(4, [-32, -44], [-32, -36])) });
+    S.f5cafe = (k, t, a) => { floor(k); if (a === 1) for (const d of [-1, 1]) { const x = 320 + d * 330; k.solid(() => k.shape(c => { c.moveTo(x, -9); c.lineTo(x - d * 92, -9); c.quadraticCurveTo(x - d * 84, 90, x - d * 26, 128); c.quadraticCurveTo(x - d * 40, 170, x - d * 34, G + 1); c.lineTo(x, G + 1) }), 'r'); k.curve(2.6, [x - d * 62, 0], [x - d * 56, 70], [x - d * 22, 118]); k.solid(() => k.line(6, [x - d * 12, 128], [x - d * 30, 128]), 'y') }
+      table(k, 470); k.man(530, G, { col: 'g', hair: 'bun', look: -1, dir: -1, L: [-28, -46], R: [10, -34] }); const q = (t * .45) % 2, x = 150 + 220 * (q < 1 ? ss(0, 1, q) : 1 - ss(1, 2, q)); waiter(k, x, t, { walk: t * 11 }); if (a === 0) k.tag('Very good', 530, 108, t); if (a === 1) k.tag('On stage', x, 66, t) };
+    S.f5ink = (k, t, a) => { floor(k); inkwell(k, 170, 1.15); under(k, 'An inkwell', 170, 21); waiter(k, 450, t, { still: a === 0 }); under(k, 'A waiter?', 450, 21); if (a === 0) k.tag('Both just are', 310, 60, t); if (a === 1) k.tag('Keeps choosing', 450, 60, t) };
+    S.f5dawn = (k, t, a, u) => { floor(k); k.solid(() => k.oval(320, 52, 32), 'w'); k.line(4.4, [320, 52], [320, 32]); k.line(4.4, [320, 52], [327, 70]); k.oval(320, 52, 3); words(k, '5 a.m.', 320, 104, 22);
+      const g = a === 0 ? ss(.2, 1.8, u) : a === 1 ? ss(.8, 3, u) : 0; bed(k, 130, () => { if (!g) patient(k, 130, 'sleep', 's'); else k.solid(() => k.box(72, G - 50, 26, 13, 5), 's', 2.4) });
+      if (g) { const x = mix(230, 450, g), sw = sin(t * 4) * 14; waiter(k, x, t, { R: [30 + sw, -34], face: a === 1 ? 'sad' : 'happy', walk: g < 1 ? t * 9 : undefined }); k.solid(() => k.line(4.4, [x + 24 + sw, G - 62], [x + 44 + sw * 1.4, G - 12]), 'b', 2.6); k.solid(() => k.poly([x + 38 + sw * 1.4, G - 16], [x + 50 + sw * 1.4, G - 16], [x + 58 + sw * 1.4, G - 1], [x + 32 + sw * 1.4, G - 1]), 'y', 2.8) }
+      table(k, 580) };
+    S.f5me = (k, t, a) => { floor(k); for (const [x, hair, d, col] of [[232, 'bun', 1, 's'], [408, 'pony', -1, 'g']]) k.man(x, G, { hair, col, look: d, dir: d, face: 'happy', R: d > 0 ? [30, -56 + sin(t * 5) * 8] : [13, -34], L: d < 0 ? [-30, -56 - sin(t * 5) * 8] : [-13, -34] }); table(k, 320);
+      k.man(100, G, { col: 'o', hair: 'tuft', face: a === 0 ? 'shock' : 'sad', look: 1, L: [-8, -40], R: a === 1 ? [30, -70] : [8, -40] }); if (a < 0) k.tag('I’m just not the sort', 130, 92, t); if (a === 0) { inkwell(k, 160, .62); k.tag('Like an inkwell?', 130, 92, t) } if (a === 1) k.tag('So far…', 100, 92, t) };
+  }
   // how much empty sky to leave out
   const TOP = { pond: 84, crowd: 84, car: 22, far: 26, arm: 14, spectrum: 18 };
   return name => { const f = S[name], top = TOP[name] || 0, H1 = H - top; if (!f) return null;

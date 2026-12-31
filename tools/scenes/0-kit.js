@@ -10,7 +10,7 @@ const stepScene = (() => {
   // the drawing kit. solid(f, colour) draws f twice: once wider in ink, for the outline, and once in its colour. Without a colour it's plain ink.
   // on(colour, f) draws f in a colour with no outline. Everything else is ink. A colour is one of the letters above, or any CSS colour
   const kit = c0 => {
-    let halo = 0, z = 1, deep = 0; const k = { c: c0 }, pen = q => { k.c.fillStyle = k.c.strokeStyle = k.pal[q] || q };
+    let halo = 0, z = 1, deep = 0, moved = 0; const k = { c: c0 }, pen = q => { k.c.fillStyle = k.c.strokeStyle = k.pal[q] || q };
     k.pal = SKIT.P; k.pen = pen;
     k.line = (w, ...p) => { const c = k.c; c.lineWidth = w + halo; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke() };
     k.curve = (w, a, m, b) => { const c = k.c; c.lineWidth = w + halo; c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(...m, ...b); c.stroke() };
@@ -23,7 +23,8 @@ const stepScene = (() => {
     k.box = (x, y, w, h, r = 0) => { const c = k.c, e = halo / 2; c.beginPath(); c.roundRect(x - e, y - e, w + halo, h + halo, r + (r ? e : 1)); c.fill() };
     k.solid = (f, col, ol = OL) => { if (!col) { pen('k'); return f() } const was = halo; halo = 2 * ol / z ** .5; pen('k'); f(); halo = was; pen(col); f(); pen('k') };
     k.on = (col, f) => { pen(col); f(); pen('k') };
-    k.at = (x, y, r, sx, sy, f) => { const c = k.c, was = z; c.save(); c.translate(x, y); if (r) c.rotate(r); c.scale(sx, sy); z *= abs(sx) || 1; f(); z = was; c.restore() };
+    k.at = (x, y, r, sx, sy, f) => { const c = k.c, was = z; c.save(); c.translate(x, y); if (r) c.rotate(r); c.scale(sx, sy); z *= abs(sx) || 1; moved++; f(); moved--; z = was; c.restore() };
+    k.inside = (x, w, e) => moved ? x : cl(x, w / 2 + e, W - w / 2 - e); // where to put something w wide, so that it isn't cut off
     // see-through as a whole, so that outlines don't show through what they go round. soft: the same for a single line or dot, and lighter
     k.fade = (o, f) => { o = cl(o); if (o <= .01) return; if (o >= .99) return f(); const c = k.c, q = c.canvas; let L = SKIT.spare[deep]; if (!L) L = SKIT.spare[deep] = document.createElement('canvas').getContext('2d');
       if (L.canvas.width !== q.width || L.canvas.height !== q.height) { L.canvas.width = q.width; L.canvas.height = q.height } L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, q.width, q.height); L.setTransform(c.getTransform()); L.lineCap = L.lineJoin = 'round'; L.fillStyle = c.fillStyle; L.strokeStyle = c.strokeStyle;
@@ -36,7 +37,7 @@ const stepScene = (() => {
     k.wide = (s, n, w = 800) => { k.font(n, w); return k.c.measureText(s).width };
     k.text = (s, x, y, n = 20, w = 800) => { const c = k.c; k.font(n, w); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y) };
     // a label with a pointer, over somebody's head. It keeps inside the picture, and the pointer stays where it was
-    k.tag = (s, x, y, t = 0, col = 'w') => { const n = 21, w = k.wide(s, n) + 22, X = cl(x, w / 2 + 7, W - w / 2 - 7), px = cl(x, X - w / 2 + 16, X + w / 2 - 16); y += sin(t * 4) * 2 - 3; k.solid(() => { k.box(X - w / 2, y - 15, w, 29, 9); k.poly([px - 7, y + 12], [px + 7, y + 12], [px, y + 20]) }, col); k.text(s, X, y, n) };
+    k.tag = (s, x, y, t = 0, col = 'w') => { const n = 21, w = k.wide(s, n) + 22, X = k.inside(x, w, 7), px = cl(x, X - w / 2 + 16, X + w / 2 - 16); y += sin(t * 4) * 2 - 3; k.solid(() => { k.box(X - w / 2, y - 15, w, 29, 9); k.poly([px - 7, y + 12], [px + 7, y + 12], [px, y + 20]) }, col); k.text(s, X, y, n) };
     // a person, feet at x, y and 84 high: a round gold head, a coloured body, dark arms and legs. col: the body. walk: stride phase. L, R: hands. hair, face, lying (0 to 1), s: size
     k.man = (x, y, o = {}) => {
       const { s = 1, walk, L = [-13, -34], R = [13, -34], hair, face = 'calm', look = 0, bob = 0, lying = 0, lean = 0, skirt, clip, col = 'r', cap = 's', skin = 'y' } = o, d = o.dir || 1;
@@ -72,7 +73,7 @@ const stepScene = (() => {
   const under = (k, s, x, n = 19) => words(k, s, x, 247, n);
   const glint = (k, x, y, t, r = 7, q = 3) => k.soft(.5 + .5 * sin(t * q), () => { for (const z of [0, PI / 2]) k.line(2.6, [x - cos(z) * r, y - sin(z) * r], [x + cos(z) * r, y + sin(z) * r]) });
   // a label in a box, with no pointer; an arrow drawn as far as p (0 to 1); a thought
-  const card = (k, s, x, y, n = 19, col = 'w') => { const w = k.wide(s, n) + 18, X = cl(x, w / 2 + 6, W - w / 2 - 6); k.solid(() => k.box(X - w / 2, y - n * .72, w, n * 1.4, 6), col); k.text(s, X, y, n) };
+  const card = (k, s, x, y, n = 19, col = 'w') => { const w = k.wide(s, n) + 18, X = k.inside(x, w, 6); k.solid(() => k.box(X - w / 2, y - n * .72, w, n * 1.4, 6), col); k.text(s, X, y, n) };
   const arrow = (k, x1, y1, x2, y2, p = 1, w = 5, col = 'y') => { if (p <= .01) return; const x = mix(x1, x2, p), y = mix(y1, y2, p), r = atan2(y - y1, x - x1); k.solid(() => { k.line(w, [x1, y1], [x - cos(r) * 12, y - sin(r) * 12]); k.poly([x, y], [x - cos(r - .55) * 17, y - sin(r - .55) * 17], [x - cos(r + .55) * 17, y - sin(r + .55) * 17]) }, col) };
   const think = (k, x, y, t, f, d = 1) => { k.solid(() => { k.oval(x, y, 47, 28); k.oval(x - 38 * d, y + 35, 6.5); k.oval(x - 52 * d, y + 50, 4) }, 'w'); f?.() };
   const PANIC = t => ({ L: [-17, -66 + sin(t * 9) * 3], R: [19, -88 + cos(t * 9) * 4], face: 'shock' });
