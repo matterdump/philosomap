@@ -46,6 +46,8 @@ const MIR=(()=>{const AT=/*LAYOUT*/;
  // what's open stays open, and what was in the middle of the screen stays there
  const flipTo=v=>{if(v===on)return;const shown=!$('info').hidden,redo=shown||SUB.on?trail.redo():null;SUB.fast=true;try{clear()}finally{SUB.fast=false}motion.still();
   const z=$('scroll'),r=svg.getBoundingClientRect(),q=z.getBoundingClientRect(),c=(q.left+z.clientWidth/2-r.left)/K;put(v);size();z.scrollLeft+=(W-2*c)*K;note();
+  // the box goes over to the other half, since what it left clear is there now
+  if(DK.on){DK.side=DK.side==='l'?'r':'l';dress()}
   if(redo){redo();if(!shown)$('info').hidden=true}
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)svg.animate([{opacity:.12},{opacity:1}],{duration:380,easing:'ease-out'});gone()};
  b.onclick=()=>flipTo(!on);
