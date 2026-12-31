@@ -24,11 +24,17 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
  const ROOM=1.2,fit=(g,c)=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
   const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);c.setAttribute('cx',q.x.toFixed(1));c.setAttribute('cy',q.y.toFixed(1));c.setAttribute('r',(Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*ROOM).toFixed(1))};
  const spots=[],beds=rims.map(r=>{const g=extra('g','br-spots');r.before(g);return g}),inside=new Map();
+ // the ages: the Axial Age and the Enlightenment are paler than the streams they cross, and Dark Times is deeper. [its shape, the colour laid over, how much of it]. bright.css draws them from the same numbers
+ const SPOT=.34,AGES=[[map.querySelector('rect.nt'),'#fffdf2',.55],[$('sh-lumieres'),'#fffdf2',.64],[$('sh-dark'),'#1c0b30',.32]];map.style.setProperty('--br-spot',SPOT);
+ AGES.forEach(([e,c,t],i)=>{e.classList.add('br-age',i<2?'br-pale':'br-deep');e.style.setProperty('--age',c);e.style.setProperty('--much',t)});beds[0].before(AGES[0][0]);
+ const ageAt=(x,y)=>{if(y<402)return AGES[0];if(y<1700||y>3500)return;const q=map.createSVGPoint();q.x=x;q.y=y;return AGES.slice(1).find(([e])=>e.isPointInFill(q))},mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return hex(p.map((v,i)=>v+(q[i]-v)*t))};
+ // a picture's cut-outs show what's behind it: its stream, the age it stands in, and its spot
+ const behind=(g,c)=>{const f=inside.get(g).getAttribute('fill');if(!/^#[0-9a-f]{6}$/i.test(f))return;const a=ageAt(+c.getAttribute('cx'),+c.getAttribute('cy'));g.style.setProperty('--h',mix(a?mix(f,a[1],a[2]):f,'#ffffff',SPOT))};
  for(const s of map.querySelectorAll('.s'))s.id||='br-s'+[...map.querySelectorAll('.s')].indexOf(s);
  for(const g of map.querySelectorAll('.ic,.way')){const late=g.classList.contains('l9')||g.classList.contains('lt'),k=g.dataset.s,key=k+late;
   if(!inside.has(key)){const bed=beds[late?beds.length-1:0],clip=mk('clipPath',{id:'br-in-'+inside.size},bed);for(const s of map.querySelectorAll(`.s[data-i="${k}"]`))mk('use',{href:'#'+s.id},clip);inside.set(key,mk('g',{'clip-path':`url(#${clip.id})`},bed))}
-  spots.push([g,mk('circle',{class:(g.classList.contains('k0')?'br-k0 ':'')+(late?'br-l9':'')},inside.get(key))])}
- const lay=()=>{for(const[g,c]of spots)fit(g,c)};lay();
+  inside.set(g,map.querySelector(`.s[data-i="${k}"]`));spots.push([g,mk('circle',{class:(g.classList.contains('k0')?'br-k0 ':'')+(late?'br-l9':'')},inside.get(key))])}
+ const lay=()=>{for(const[g,c]of spots){fit(g,c);behind(g,c)}for(const g of map.querySelectorAll('.p')){const t=g.querySelector('text');g.classList.toggle('br-low',ageAt(+t.getAttribute('x'),+t.getAttribute('y')-5)===AGES[2])}};lay();
 
  for(const a of map.querySelectorAll('.an .a')){const c=extra('path','br-case');a.before(c);copy(c,a,'d')}
  for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');if(parseFloat(g.style.fontSize)>=32)for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');c.setAttribute('display','none');g.prepend(c);copy(c,t,'x','y')}}
@@ -36,7 +42,7 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
 
  // an opened stream has copies of its pictures, which slide to their new places. Their spots go along
  const open=()=>{const sub=map.querySelector('#sub'),bands=sub?.querySelector('.bands');if(!bands||sub.querySelector('.br-spots'))return;const bed=extra('g','br-spots');bands.after(bed);
-  const S=[...sub.querySelectorAll('.qi')].map(q=>{const band=bands.querySelector(`[data-b="${q.dataset.b}"]`),id='br-b'+q.dataset.b;band.id=id;if(!bed.querySelector('#in-'+id))mk('use',{href:'#'+id},mk('clipPath',{id:'in-'+id},bed));const c=mk('circle',{},mk('g',{},mk('g',{'clip-path':`url(#in-${id})`},bed)));fit(q.firstElementChild,c);return[q,c.parentNode]});
+  const S=[...sub.querySelectorAll('.qi')].map(q=>{const band=bands.querySelector(`[data-b="${q.dataset.b}"]`),id='br-b'+q.dataset.b;band.id=id;if(!bed.querySelector('#in-'+id))mk('use',{href:'#'+id},mk('clipPath',{id:'in-'+id},bed));const c=mk('circle',{},mk('g',{},mk('g',{'clip-path':`url(#in-${id})`},bed)));fit(q.firstElementChild,c);/* there are no ages in there, so the cut-outs take the school's own colour */q.firstElementChild.style.setProperty('--h',`color-mix(in srgb,${band.style.getPropertyValue('--f')},#fff ${SPOT*100}%)`);return[q,c.parentNode]});
   const go=()=>{for(const[q,g]of S){g.setAttribute('transform',q.getAttribute('transform')||'');g.style.opacity=q.style.opacity}};go();for(const[q]of S)new MutationObserver(go).observe(q,{attributeFilter:['transform','style']})};
  let turned=document.documentElement.classList.contains('mirrored');
  new MutationObserver(()=>{const on=document.documentElement.classList.contains('mirrored');if(on!==turned){turned=on;again();lay()}}).observe(document.documentElement,{attributeFilter:['class']});

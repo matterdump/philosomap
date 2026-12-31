@@ -24,8 +24,13 @@ body{background:var(--dots),var(--bg);color:var(--ink)}
 #map:not(.dim) :is(.name,.axl):not(:hover,:focus-visible,.on) text{fill:#fff;stroke:#2b1040}
 #map .br-rim{pointer-events:none}#map .br-rim path{fill:none;stroke:#fff;stroke-width:19;stroke-opacity:.42;stroke-linejoin:round}
 #map :is(.br-rim,.br-case,.br-sh,.br-spots){display:inline}
+/* the Axial Age and the Enlightenment are paler than the rest and Dark Times is deeper, each with a line round it. bright.js has the numbers */
+#map .br-age{fill:var(--age);fill-opacity:var(--much);stroke-width:6;stroke-linejoin:round}
+#map .br-pale{stroke:#fff;stroke-opacity:.85}#map .br-deep{stroke:#1c0b30;stroke-opacity:.5}
+#map rect.br-age{x:-10px;y:-10px;width:2860px;height:412px}
+#map:not(.dim) .p.br-low:not(:hover):not(.on):not(:focus-visible) text{fill:#0b0316}
 /* the soft spots under the pictures. They're solid, and the group is see-through, so two that meet don't get brighter */
-#map .br-spots{pointer-events:none;opacity:.34}#map .br-spots circle{fill:#fff}
+#map .br-spots{pointer-events:none;opacity:var(--br-spot)}#map .br-spots circle{fill:#fff}
 #map:not(.all) .br-k0,#map:not(.late) .br-l9{display:none}
 #sub:is(.dimmed,.one) .br-spots{opacity:.12}
 #map .bd{stroke:var(--edge);stroke-width:1.6}
