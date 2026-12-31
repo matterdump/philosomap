@@ -18,7 +18,7 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
  const tile=mk('pattern',{id:'br-dots',width:460,height:520,patternUnits:'userSpaceOnUse'});for(const[x,y,r]of[[70,80,44],[300,40,16],[210,210,24],[400,250,52],[90,340,14],[250,430,36],[420,470,12]])mk('circle',{cx:x,cy:y,r,fill:'#fff'},tile);
  runs.forEach((run,n)=>{const g=mk('g',{class:'br-rim'});if(!n){g.append(tile);mk('rect',{x:0,y:0,width:2840,height:4398,fill:'url(#br-dots)'},g)}else mk('rect',{x:0,y:4398,width:2840,height:1324,fill:'url(#br-dots)'},g);for(const e of run)mk('path',{d:e.getAttribute('d')},g);run[0].before(g)});
  for(const a of map.querySelectorAll('.an .a'))a.before(mk('path',{class:'br-case',d:a.getAttribute('d')}));
- for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');g.prepend(c)}}}
+ for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');if(parseFloat(g.style.fontSize)>=32)for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');g.prepend(c)}}}
 
 // ---- confetti
 const HUES=['#ff7a9c','#ffd36b','#6fe0c3','#8fcaff','#b79bff','#ff9d5c'];let layer=null;
