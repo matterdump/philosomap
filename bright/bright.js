@@ -25,7 +25,7 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
   const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);c.setAttribute('cx',q.x.toFixed(1));c.setAttribute('cy',q.y.toFixed(1));c.setAttribute('r',(Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*ROOM).toFixed(1))};
  const spots=[],beds=rims.map(r=>{const g=extra('g','br-spots');r.before(g);return g}),inside=new Map();
  // the ages: the Axial Age and the Enlightenment are paler than the streams they cross, and Dark Times is deeper. [its shape, the colour laid over, how much of it]. bright.css draws them from the same numbers
- const SPOT=.34,AGES=[[map.querySelector('rect.nt'),'#fffdf2',.55],[$('sh-lumieres'),'#fffdf2',.64],[$('sh-dark'),'#1c0b30',.32]];map.style.setProperty('--br-spot',SPOT);
+ const SPOT=.34,AGES=[[map.querySelector('rect.nt'),'#fffdf2',.55],[$('sh-lumieres'),'#fffdf2',.64],[$('sh-dark'),'#1c0b30',.29]];map.style.setProperty('--br-spot',SPOT);
  AGES.forEach(([e,c,t],i)=>{e.classList.add('br-age',i<2?'br-pale':'br-deep');e.style.setProperty('--age',c);e.style.setProperty('--much',t)});beds[0].before(AGES[0][0]);
  const ageAt=(x,y)=>{if(y<402)return AGES[0];if(y<1700||y>3500)return;const q=map.createSVGPoint();q.x=x;q.y=y;return AGES.slice(1).find(([e])=>e.isPointInFill(q))},mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return hex(p.map((v,i)=>v+(q[i]-v)*t))};
  // a picture's cut-outs show what's behind it: its stream, the age it stands in, and its spot
