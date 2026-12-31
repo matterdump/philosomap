@@ -6,7 +6,7 @@ A tall, interactive timeline map of world philosophy, from about 600 BCE to toda
 
 **Its companion quiz:** [Which philosopher are you?](https://matterdump.github.io/philquiz/), in the [philquiz](https://github.com/matterdump/philquiz) repository. The two pages link to each other.
 
-**Want to help?** Read [CONTRIBUTING.md](CONTRIBUTING.md). It has the rules for names, looks and writing, and says where everything is.
+**Want to help?** Fill out the form at the foot of the map, or read [CONTRIBUTING.md](CONTRIBUTING.md). It has the rules for names, looks and writing, and says where everything is.
 
 The whole map is one self-contained file, `index.html`. It needs nothing but a web browser (it loads one Google font, and links out to videos and articles).
 
@@ -32,7 +32,7 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 | `tools/bigger-names/`, `tools/dark-mode/` | How the names got bigger and the dark look was made. Already run, kept as a record. |
 | `tools/connections/` | `find.py` prints connections that look wrong. |
 | `notes/` | What's been checked about the connections (`connections-check.md`), sources for the links between traditions (`links-added.md`), fact-checks of the newer names (`factcheck-newer.md`) and draft name lists. |
-| `checks/` | `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.sh`, `overlap.js`, `flip.js`, which need Node and Playwright). |
+| `checks/` | `proposed.sh` (lists the changes visitors have proposed), `scan-sensitive.sh` (run before every commit) and layout checks (`overlap.sh`, `overlap.js`, `flip.js`, which need Node and Playwright). |
 
 **Apart from `tools/streams/` and `tools/poster/`, the scripts in `tools/` have already done their work.** Each one added something to an earlier copy of the map, and stops if you run it on today's. They're kept as a record and as examples. Their own notes date from when they were written, so some mention files that aren't here. To change the map now, edit `index.html`.
 
