@@ -2248,7 +2248,8 @@ html:not(.poster) .map footer>.more{grid-row:1}html:not(.poster) .map footer>.ho
 <p class="pe" role="alert"></p>
 <div class="pb"><button type="submit" class="go1">Continue to GitHub</button><button type="button" class="go2">Send by email instead</button></div>
 <small>GitHub needs a free account, and proposals there are public. Email needs no account.</small></div>
-<div class="pd" hidden><h2 tabindex="-1"></h2><p class="d1"></p><p class="d2"></p><div class="pb"><a class="go1" target="_blank" rel="noopener"></a><button type="button" class="go2">Back to the form</button></div></div>
+<div class="pd" hidden><h2 tabindex="-1"></h2><p class="d1"></p><p class="d2"></p><div class="pb"><button type="button" class="go1 sent">Email sent!</button><a class="go1 ag" target="_blank" rel="noopener"></a><button type="button" class="go2 bk">Back to the form</button></div></div>
+<div class="pt" hidden><h2 tabindex="-1">Thank you!</h2><p>Thanks for contributing to the Philosomap. Your proposal is now under review.</p><p>Someone reads each one before anything changes on the map. If there’s a question about yours, you may get a reply by email.</p><div class="pb"><button type="button" class="go1 home">Back to the map</button><button type="button" class="go2 next">Propose another change</button></div></div>
 </form></dialog>
 <script>/* phone layout: narrow screens, and phones held sideways */var PH=()=>innerWidth<=900||matchMedia('(max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse)').matches;
 {
@@ -5580,9 +5581,10 @@ const find_=t=>{const v=plain(t.trim());if(!v)return null;for(const e of all_().
 const fill=()=>{const m=mode(),L_=q('label[for=prop-t]');q('.pn').hidden=!at.x||m==='edit';q('.pn p').textContent=at.x;
  L_.textContent=m==='edit'?'Change the words below':m==='rewrite'?'Your new entry':'What should change?';text_.placeholder=m==='edit'?'Pick an entry first, and its words appear here':m==='rewrite'?'Plain, short and easy to read aloud':'A wrong date, a missing link, someone who should be here';
  slot=(at.k||'?'+at.n)+'|'+m;const d=drafts[slot];text_.value=d?d[0]:start_();why_.value=d?d[1]:'';err_.textContent=''};
-const page=done=>{q('.pf').hidden=done;q('.pd').hidden=!done;D_.scrollTop=0};
+// the form (pf), the last step (pd), or the thanks (pt)
+const page=p=>{for(const c of['pf','pd','pt'])q('.'+c).hidden=c!==p;D_.scrollTop=0};
 const form=k=>{const l=$('prop-l'),A=all_();if(!l.children.length)l.append(...[...A.values()].map(e=>{const o=document.createElement('option');o.value=e.n;return o}));
- at=k?A.get(k)||{k,n:SAID.t,x:SAID.x}:{k:'',n:'',x:''};name_.value=at.n;auto_=false;q('[value=edit]').checked=true;who_.value=drafts.who||'';fill();page(false);if(!D_.open)D_.showModal();(k?text_:name_).focus({preventScroll:true});if(k)text_.setSelectionRange(0,0)};
+ at=k?A.get(k)||{k,n:SAID.t,x:SAID.x}:{k:'',n:'',x:''};name_.value=at.n;auto_=false;q('[value=edit]').checked=true;who_.value=drafts.who||'';fill();page('pf');if(!D_.open)D_.showModal();(k?text_:name_).focus({preventScroll:true});if(k)text_.setSelectionRange(0,0)};
 name_.onchange=()=>{const e=find_(name_.value);keep();at=e||{k:'',n:name_.value.trim(),x:''};if(e){name_.value=e.n;if(auto_)q('[value=edit]').checked=true;auto_=false}else if(at.n&&mode()==='edit'){auto_=true;q('[value=other]').checked=true}fill()};
 for(const r of D_.querySelectorAll('[name=mode]'))r.onchange=()=>{auto_=false;fill()};
 for(const e of[text_,why_,who_])e.addEventListener('input',keep);
@@ -5597,11 +5599,13 @@ const send=mail=>{const w=wrong();if(w){err_.textContent=w[1];w[0].focus();retur
  // GitHub wraps the address once more for someone who has to sign in first, so it has to be short enough even then
  else{const m=x=>REPO+'/issues/new?'+new URLSearchParams({template:'proposed-change.yml',title,entry:e,kind:HOW[mode()],text:x,why:y,credit:c});u=m(t);if(encodeURIComponent(u).length>7000){copied=true;u=m(LONG)}}
  if(copied)navigator.clipboard?.writeText(t).catch(()=>{});
- const a=q('.pd .go1');a.href=u;if(mail)a.removeAttribute('target');else a.target='_blank';a.textContent=mail?'Open the email again':'Open GitHub again';
- q('.pd h2').textContent='One more step';q('.d1').textContent=mail?'Your email app should have opened with the proposal filled in. Press Send there.':'GitHub should have opened in a new tab with the proposal filled in. Sign in if it asks, then press Create at the bottom.';
+ const a=q('.ag');a.href=u;a.className=(mail?'go2':'go1')+' ag';q('.sent').hidden=!mail;if(mail)a.removeAttribute('target');else a.target='_blank';a.textContent=mail?'Open the email again':'Open GitHub again';
+ q('.pd h2').textContent='One more step';q('.d1').textContent=mail?'Your email app should have opened with the proposal filled in. Press Send there, then come back and press “Email sent!”':'GitHub should have opened in a new tab with the proposal filled in. Sign in if it asks, then press Create at the bottom.';
  q('.d2').textContent=(copied?'Your text was too long to carry over, so it has been copied. Paste it where the note says to. ':'')+'It isn’t sent until you do that. Your draft stays here in the meantime.';
- page(true);q('.pd h2').focus();if(mail)location.href=u;else open_(u)},open_=u=>window.open(u,'_blank','noopener');
-q('form').onsubmit=e=>{e.preventDefault();send(false)};q('.pf .go2').onclick=()=>send(true);q('.pd .go2').onclick=()=>page(false);
+ page('pd');q('.pd h2').focus();if(mail)location.href=u;else open_(u)},open_=u=>window.open(u,'_blank','noopener');
+q('form').onsubmit=e=>{e.preventDefault();send(false)};q('.pf .go2').onclick=()=>send(true);q('.bk').onclick=()=>page('pf');
+// they say the email has gone, so its draft can go too
+q('.sent').onclick=()=>{delete drafts[slot];store();ok_.checked=false;fill();page('pt');q('.pt h2').focus()};q('.home').onclick=shut_;q('.next').onclick=()=>form('');
 $('helpup').onclick=()=>form('')}
 }
 </script><script>{const P=on=>{document.documentElement.classList.toggle('poster',on);for(const g of document.querySelectorAll('#map [data-was]')){const r=g.querySelector('rect'),t=r.nextElementSibling;if(!g._big)g._big=[r.getAttribute('x'),r.getAttribute('y'),r.getAttribute('width'),r.getAttribute('height'),t.getAttribute('transform')];const[a,b]=g.dataset.was.split(';'),v=on?[...a.split(' '),b]:g._big;['x','y','width','height'].forEach((n,i)=>r.setAttribute(n,v[i]));t.setAttribute('transform',v[4])}},want=()=>/(^|[?&])poster\b/.test(location.search.slice(1))||location.hash==='#poster';
@@ -5683,7 +5687,7 @@ html:not(.poster) footer .more a{font-weight:700;text-decoration-thickness:1px;t
 #prop .pa{display:flex;gap:11px;margin-top:18px;font-size:15px;line-height:1.4;cursor:pointer}#prop .pa input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
 #prop .pe{min-height:0;margin-top:12px;color:var(--red);font-weight:700}#prop .pe:empty{display:none}
 #prop .pb{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#prop .pb>*{display:grid;place-items:center;min-height:46px;padding:6px 20px;border-radius:9px;font-size:16.5px;font-weight:800;line-height:1.2;text-decoration:none}#prop .go1{border:0;background:var(--ink);color:var(--bg)}#prop .go2{border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);background:none;color:var(--ink)}html.night #prop .go1{background:var(--accent);color:#17191f}
-#prop .pd p+p{margin-top:10px}@media(max-width:560px){#prop{width:100vw;height:100dvh;max-height:none;border-radius:0}#prop form{padding:18px 16px 28px}#prop .px{margin-right:-6px}#prop .pb>*{flex:1 1 100%}}
+#prop :is(.pd,.pt) p+p{margin-top:10px}@media(max-width:560px){#prop{width:100vw;height:100dvh;max-height:none;border-radius:0}#prop form{padding:18px 16px 28px}#prop .px{margin-right:-6px}#prop .pb>*{flex:1 1 100%}}
 @media print{#prop{display:none}}
 </style>
 </body></html>
