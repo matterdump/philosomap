@@ -32,7 +32,7 @@ art('violinist','''<g transform="translate(236 300) rotate(42)">
 <path {o}{w17} d="M-19 -36L-13 -288H13L19 -36Z"/><path {w16} d="M-44 -308H44M-40 -342H40"/><path {b}{w17} d="M-17 -284V-352C-17 -384 28 -384 27 -354C26 -340 17 -338 17 -326V-284Z"/>
 <path {sw}{w6} d="M-5 -280L-7 64M6 -280L7 64"/><path {w13} d="M-32 34H32"/></g>
 <g><path {w20} d="M92 160L420 400"/><path {sw}{w7} d="M92 160L420 400"/><path {w16} d="M82 178L92 160"/></g>''',20)
-paint('notebook',{'0.0':'w16','1.0':'r20','1.1':'w14','3.0':'y14','3.1':'set:stroke=currentColor','3.2':'w14','3.3':'K'},sw=16,mo=[('fill="var(--h)"','fill="var(--iw)"')])
+paint('notebook',{'0':'set:visibility=hidden','0.0':'w16','1.0':'r20','1.1':'w14','3.0':'y14','3.1':'set:stroke=currentColor','3.2':'w14','3.3':'K'},sw=16,mo=[('fill="var(--h)"','fill="var(--iw)"')])
 paint('experience',{'0':'y22','1':'body:r64','4':'v18','6':'a20','8':'w0','10':'K','11':'sy','12':'r9','13':'y9','14':'g9'},sw=18,mo=[('stroke="var(--h)"','stroke="var(--iy)"'),('<path fill="currentColor" d="M0 -26','<path fill="var(--iy)" stroke="currentColor" stroke-width="12" stroke-linejoin="round" d="M0 -26')])
 paint('newcomb',{'0':'s0','2':'<path {w}{w16} d="M0 170L56 110H286L230 170ZM286 110V410L230 470V170Z"/>','3':'g14','4':'w10','6':'v16','7':'y16','8':'v16','9':'<text x="471" y="396" text-anchor="middle" style="font-size:210px;font-weight:800;fill:currentColor;">?</text>'},sw=16,mo=[
  ('rx="5" fill="var(--h)"','rx="5" fill="var(--ig)"'),('<circle r="46" fill="currentColor"/><circle r="35" fill="none" stroke="var(--h)" stroke-width="6"/>','<circle r="40" fill="var(--iy)" stroke="currentColor" stroke-width="15"/>'),('font-size:54px;font-weight:800;fill:var(--h)','font-size:54px;font-weight:800;fill:currentColor'),
