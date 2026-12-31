@@ -5,12 +5,13 @@ It can be run again and again: whatever an earlier run put in is replaced. It st
 """
 import json,os,sys,re
 H=os.path.dirname(os.path.abspath(__file__));src,dst=sys.argv[1:3]
-sys.path.insert(0,H);from schools import STREAMS,LABELS
+sys.path.insert(0,H);from schools import STREAMS,LABELS,guests
 s=open(src,encoding='utf8',newline='').read();BB={q['t']:q['bb'] for q in json.load(open(H+'/measured.json'))['ic']}
 D={}
 for k,BS in STREAMS.items():
     v=json.load(open(f'{H}/layouts/{k}.json'));LE,RE=v['LE'],v['RE'];N=len(LE[0])
-    assert [b[0] for b in v['bands']]==[b[0] for b in BS] and sorted(q['n'] for q in v['items'] if q['k']<2)==sorted(n for b in BS for n in b[2]),f'schools.py has changed since {k} was laid out: run layout.py {k}'
+    assert [b[0] for b in v['bands']]==[b[0] for b in BS] and sorted(q['n'] for q in v['items'] if q['k']<2 and not q.get('away'))==sorted(n for b in BS for n in b[2])\
+      and sorted((q['b'],q['n']) for q in v['items'] if q.get('away'))==sorted((i,n) for i,g in enumerate(guests(k)) for n in g),f'schools.py has changed since {k} was laid out: run layout.py {k}'
     # a stream that runs to the foot of the map is cut straight across, not to a point
     if v['yend']>4380:
         g=max(i for i in range(N) if RE[-1][i]-LE[0][i]>60)
@@ -23,10 +24,10 @@ for k,BS in STREAMS.items():
         x,y,w,h,b=q['x'],q['y'],q['w'],q['h'],q['b']
         if q['k']==2: e=BB[q['n']];items.append([2,q['n'],round(x,1),round(y,1),q['z'],b,round(w,1),round(h,1),round(e[0]+e[2]/2,1),round(e[1]+e[3]/2,1)]);continue
         # a last small nudge for a name whose corner grazes the edge of its band
-        half=w/2+(3 if q['k']==3 else 1);F=[-.42,-.21,0,.21,.42];lo=max(edge(X[b],y+u*h) for u in F)+2;hi=min(edge(X[b+1],y+u*h) for u in F)-2
+        half=w/2+(3 if q['k']==3 or q.get('away') else 1);F=[-.42,-.21,0,.21,.42];lo=max(edge(X[b],y+u*h) for u in F)+2;hi=min(edge(X[b+1],y+u*h) for u in F)-2
         d=(lo+hi)/2-x if lo+2*half>hi else max(0,lo-(x-half))-max(0,x+half-hi)
         if .2<abs(d)<14: x+=d
-        items.append([3 if q['k']==3 else 1,q['n'],round(x,1),round(y,1),q['f'],b,round(w,1),round(h,1)])
+        items.append([3 if q['k']==3 else 4 if q.get('away') else 1,q['n'],round(x,1),round(y,1),q['f'],b,round(w,1),round(h,1)])
     # a living school can run a long way with nobody in it. Its name goes down the middle of it again, small, so that it isn't lost
     tails=[]
     for b in range(len(BS)):
@@ -36,8 +37,8 @@ for k,BS in STREAMS.items():
             if lo-at>430:
                 k_=max(1,round((lo-at)/950));tails+=[[b,round(at+(lo-at)*(j+.5)/k_)] for j in range(k_)]
             at=max(at,hi)
-    big=max((q for q in v['items'] if q['k']==0),key=lambda q:(q['f'],-abs(q['x']-sum(X[z][int(q['y']//16)] for z in(0,-1))/2)))
-    top=min(q['y']-q['h']/2 for q in v['items'])-40
+    big=max((q for q in v['items'] if q['k']==0 and not q.get('away')),key=lambda q:(q['f'],-abs(q['x']-sum(X[z][int(q['y']//16)] for z in(0,-1))/2)))
+    top=min(q['y']-q['h']/2 for q in v['items'] if not q.get('away'))-40
     D[k]=dict(label=LABELS[k],st=16,focus=round(big['x']),top=round(top) if top>200 else 0,shade=v['shade'],bands=v['bands'],nl=f(v['nl']),nr=f(v['nr']),X=X,items=items,tails=tails)
 js=open(H+'/streams.js',encoding='utf8').read().replace('/*DATA*/',json.dumps(D,ensure_ascii=False,separators=(',',':')))
 css=open(H+'/streams.css',encoding='utf8').read()

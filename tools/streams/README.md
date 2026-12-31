@@ -2,9 +2,11 @@
 
 Tap China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, and the stream opens into its schools. Names slide sideways into their school and stay at their dates. The opened stream is a layer of its own over the dimmed map, so nothing on the real map moves.
 
+Some of the names in an opened stream are guests: people whose home is another stream, but who belong to this one second, like Ambedkar in Buddhism. They stand on a patch of their own stream’s colour. See [Guests](#guests).
+
 | File | What it is |
 |---|---|
-| `schools.py` | **Start here.** Who lives in which school, from left to right |
+| `schools.py` | **Start here.** Who lives in which school, from left to right, and who is there as a guest |
 | `measure.py` → `measured.json` | Sizes and places of names, pictures and outlines, read from `index.html` |
 | `layout.py`, `solve.cpp` → `layouts/*.json` | Packs the names, then draws the lines between schools as smooth curves around them, so that nothing bulges out suddenly. The same input always gives the same layout |
 | `streams.js`, `streams.css` | How a stream opens, closes and answers taps. School texts of our own are in `TXT`, shades in `SHADE` |
@@ -24,7 +26,37 @@ You need Python 3 with `numpy`, `cvxpy` and `playwright`, and `g++`. `page.py` s
 
 **Someone was swapped, renamed or moved on the map in one of these streams:** run `python3 measure.py` first, change `schools.py`, then lay out that stream, build and check. Until that's done, someone new is missing from the opened stream, and `check.py` says so.
 
+**A guest:** add or take out the name in `GUESTS` in `schools.py`. If their home isn't one of the five streams, run `python3 measure.py` too. Then lay out the stream they're a guest in, build and check.
+
 Don't edit this part of `index.html` by hand. The next build would undo it.
+
+## Guests
+
+`GUESTS` in `schools.py` holds them, apart from the lists of who lives where: for each stream, lines of (where they stand, [people]). "Where" is the name of a school or, for people on their own, the name of someone to stand with. `guests(stream)` gives them back as one list for each school, in the same order as `STREAMS[stream]`, so another layout can use `zip(STREAMS[k], guests(k))`. A school can have nobody but guests, like Dalit Buddhism. Its own list is then empty.
+
+- In `layouts/*.json` a guest's item has `"away": 1`, and its `w` and `h` include the patch. In the page's data its kind is 4, where someone at home has 1. Everything else is the same.
+- A guest is still only once on the map. While the stream is open their name leaves its own place and slides over, and it goes back when the stream shuts. "At home in" on their page leads there.
+- Nobody can be a guest where they live, or twice in one stream. Someone can be a guest in two streams.
+- A stream can start earlier because of a guest: Islamic and Jewish thought begins with Philo.
+
+**Who counts.** They have to belong to the tradition: people in it would call them one of theirs, or its histories tell their story as part of it. Being influenced by it, writing about it or being born there isn't enough. Only people on the map as it ends in 1990 were considered, because the later ones aren't on show while a stream is open.
+
+| Stream | Guests | Why |
+|---|---|---|
+| China | Seventeen Chinese Buddhists; Wŏnhyo, Ŭisang and Chinul; fourteen Japanese Buddhists and Kyoto School philosophers | They're at home in Buddhism, but are part of the philosophy of China, Korea or Japan |
+| Buddhism | Ambedkar | Became a Buddhist in 1956 and began the Dalit Buddhist movement |
+| | Zhang Binglin, Xiong Shili, Liang Shuming | Zhang built on Yogācāra. Xiong studied and taught it before he turned to Confucius. Liang called himself a Buddhist at 89 |
+| | Li Zhi | Became a monk in 1588 |
+| India | Eighteen Indian Buddhists | At home in Buddhism, but on every side of India's own debates |
+| | Sirhindī, Dara Shikoh, Shah Walī Allāh, Ahmad Khan, Iqbal | Muslim philosophers of India |
+| | Sen | Writes on India's own traditions of argument and justice |
+| Islamic and Jewish thought | Philo; Mendelssohn, Maimon, Hermann Cohen, Susman, Buber, Rosenzweig, Leo Strauss, Hans Jonas, Levinas | Jewish philosophers at home elsewhere |
+| | Malcolm X | A Muslim minister |
+| Greece and Rome | Augustine, Tertullian | Church Fathers |
+| | Boethius, al-Sijistānī | Neoplatonists |
+| | Averroes, Maimonides, Albert the Great, Aquinas, Giles of Rome | The map already counts them as Aristotelians |
+
+**Left out, and could reasonably go the other way:** Tan Sitong in Buddhism (he mixed it with much else), Gauḍapāda and Bhartṛhari in Buddhism (old claims that scholars dispute), Schopenhauer in Buddhism or India (an admirer), Spivak in India, Spinoza and Benjamin in Jewish thought, al-Bīrūnī in India (a visitor who wrote about it), Eriugena in Neoplatonism, and the thinkers who took up Greek schools after that stream ends in the 1400s or just before (Ficino, Patrizi, Pomponazzi, Zabarella, Lipsius, Sanches, Gassendi, Cudworth, Henry More).
 
 ## Adding a stream
 
@@ -38,12 +70,13 @@ Latin Christendom is the obvious next one: nearly everyone in it already belongs
 
 ## Choices that are ours
 
-Everyone gets one home, though many belong to two schools. These could reasonably go the other way:
+Everyone gets one home, though many belong to two schools. Guests are only for people from other streams, so someone who belongs to two schools of the same stream still stands in one. These could reasonably go the other way:
 
 - The sceptical heads of Plato's Academy, Arcesilaus and Carneades, are with Scepticism, not Platonism. Cicero and Galen are on their own.
-- **Schools that are still alive run to the foot of the map** (4398 at the end of their line in `schools.py`), with their name again, small, where nobody stands for a long way. We chose them: Daoism, New Confucianism, Korea and Japan; Shingon, Tiantai and Nichiren, the Kyoto School, Chan and Zen, Pure Land, Tibetan Buddhism and Theravāda; Bhakti and Sikhism, Sāṃkhya and Yoga, Theistic, Advaita and Neo-Vedānta, and Jainism; Hanbalism, Sunni kalām, Sufism, the School of Isfahan, Ismaili philosophy, Islamic modernism and modern Jewish thought. Huayan, New Nyāya and Kashmir Shaivism also have followers today, and could be added.
+- **Schools that are still alive run to the foot of the map** (4398 at the end of their line in `schools.py`), with their name again, small, where nobody stands for a long way. We chose them: Daoism, New Confucianism, Chinese Buddhism, Korea and Japan; Shingon, Tiantai and Nichiren, the Kyoto School, Chan and Zen, Pure Land, Tibetan Buddhism, Theravāda and Dalit Buddhism; Bhakti and Sikhism, Sāṃkhya and Yoga, Theistic, Advaita and Neo-Vedānta, Jainism, and Islam in India; Hanbalism, Sunni kalām, Sufism, the School of Isfahan, Ismaili philosophy, Islamic modernism and modern Jewish thought. Huayan, New Nyāya and Kashmir Shaivism also have followers today, and could be added.
 - The Sophists stand between Socrates and Plato: Socrates argued with them, and Plato named dialogues after them. The Pythagoreans are on Plato’s other side, with Pythagoras at the top.
 - Nichiren shares a band with Tiantai, where he trained. Nhất Hạnh is with Chan and Zen. Atiśa opens the Tibetan band. Theravāda has only Buddhaghosa.
+- Taixu used to stand on his own. He now has a band called Modern Chinese Buddhism, with three guests. The name is ours, and so are Chinese Buddhism, Indian Buddhism and Islam in India, which hold only guests. “Dalit Buddhism” is the Dalit Buddhist movement on the rest of the map.
 - Vedānta splits after about 600 CE into Advaita and Theistic Vedānta. Kabir and Guru Nanak share "Bhakti and Sikhism", which some Sikhs might not like.
 - "Reform and freedom" (Ramabai, Gandhi, Ambedkar, M. N. Roy) and "Reform" in China are labels of our own, not schools.
 - Al-Ghazālī is with Sunni kalām, not Sufism. Averroes, Ibn Bājja and Ibn Ṭufayl have an Andalusian band. Jewish philosophy has a medieval band and a modern one.

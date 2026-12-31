@@ -5,6 +5,7 @@ One line per school, from left to right across the stream:
 
 - Everyone in the stream has exactly one home, even if they belong to two schools. layout.py stops if anyone is missing or doubled.
 - An empty second entry means "On their own": no school, and no entry in the sidebar's list of schools.
+- People whose home is another stream, but who belong here second, are in GUESTS, further down. A school can have nobody but guests.
 - A school whose second entry isn't a school or movement in index.html needs a text of its own, in TXT in streams.js.
 - The last entry is None if the school just runs from its first person to its last. Otherwise it's the height
   on the map (0 to 4398, not a year) where it ends, or (start, end).
@@ -21,6 +22,7 @@ CHINA=[
  ('Legalism','Legalism',['Shang Yang','Shen Buhai','Shen Dao','Han Fei'],None),
  ('School of Names','School of Names',['Hui Shi','Gongsun Long'],None),
  ('Daoism','Daoism',['Laozi','Yang Zhu','Zhuangzi','Liu An','Wang Bi','Guo Xiang','Ji Kang'],4398),
+ ('Chinese Buddhism','Chinese Buddhism',[],4398),
  ('Korea','Korea',['Sŏ Kyŏngdŏk','T’oegye','Yulgok','Im Yunjidang','Chŏng Yagyong'],4398),
  ('Japan','Japan',['Hayashi Razan','Nakae Tōju','Itō Jinsai','Ogyū Sorai','Andō Shōeki','Miura Baien','Motoori Norinaga','Nishi Amane','Fukuzawa Yukichi','Maruyama Masao'],4398),
  ('On their own','',['Sunzi','Zou Yan','Wang Chong'],None),
@@ -59,9 +61,11 @@ BUDDHISM=[
  ('Theravāda','Theravāda',['Buddhaghosa'],4398),
  ('Yogācāra','Yogācāra',['Asaṅga','Vasubandhu','Paramārtha','Sthiramati','Xuanzang'],None),
  ('Buddhist logic','Buddhist logic',['Dignāga','Dharmakīrti','Ratnakīrti'],None),
- ('On their own','',['Taixu'],None),
+ ('Modern Chinese Buddhism','Modern Chinese Buddhism',['Taixu'],None),
+ ('Dalit Buddhism','Dalit Buddhist movement',[],4398),
 ]
 INDIA=[
+ ('Indian Buddhism','Indian Buddhism',[],None),
  ('Cārvāka','Cārvāka',['Bṛhaspati','Jayarāśi'],None),
  ('Kashmir Shaivism','Kashmir Shaivism',['Utpaladeva','Abhinavagupta'],None),
  ('Vaiśeṣika','Vaiśeṣika',['Kaṇāda','Praśastapāda','Śrīdhara'],None),
@@ -79,6 +83,7 @@ INDIA=[
  ('Reform and freedom','Reform and freedom',['Pandita Ramabai','Gandhi','Ambedkar','M. N. Roy'],None),
  ('Ājīvikas','Ājīvikas',['Makkhali Gosāla'],None),
  ('Jainism','Jainism',['Mahāvīra','Kundakunda','Umāsvāti','Siddhasena','Haribhadra','Hemacandra'],4398),
+ ('Islam in India','Islam in India',[],4398),
  ('On their own','',['Tagore','Mohanty','Daya Krishna','Matilal'],None),
 ]
 ISLAM=[
@@ -103,3 +108,44 @@ ISLAM=[
 STREAMS={'china':CHINA,'buddhism':BUDDHISM,'india':INDIA,'islam':ISLAM,'greek':GREEK}
 # the stream's own name on the map (data-l)
 LABELS={'china':'China','buddhism':'Buddhism','india':'India','islam':'Islamic and Jewish thought','greek':'Greece and Rome'}
+
+# Guests: people whose home is another stream, but who belong to this one second. They stand in the opened stream as well, at their
+# dates, on a patch of their own stream's colour, and are still only once on the map itself. Being influenced by a stream, or writing
+# about it, isn't enough (see README.md). Each line is (where they stand, [people]). "Where" is the name of a school above or, for
+# people on their own, the name of someone to stand with.
+GUESTS={
+ 'china':[
+  ('Chinese Buddhism',['Kumārajīva','Huiyuan','Sengzhao','Daosheng','Bodhidharma','Paramārtha','Zhiyi','Jizang','Xuanzang','Huineng','Fazang','Mazu','Chengguan','Zongmi','Linji','Dahui','Taixu']),
+  ('Korea',['Wŏnhyo','Ŭisang','Chinul']),
+  ('Japan',['Kūkai','Saichō','Hōnen','Shinran','Dōgen','Nichiren','Hakuin','Nishida','D. T. Suzuki','Tanabe','Kuki Shūzō','Watsuji','Miki Kiyoshi','Nishitani']),
+ ],
+ 'buddhism':[
+  ('Dalit Buddhism',['Ambedkar']),
+  ('Modern Chinese Buddhism',['Zhang Binglin','Xiong Shili','Liang Shuming']),
+  ('Chan and Zen',['Li Zhi']),
+ ],
+ 'india':[
+  ('Indian Buddhism',['Buddha','Aśvaghoṣa','Nāgārjuna','Āryadeva','Asaṅga','Vasubandhu','Buddhapālita','Dignāga','Bhāviveka','Sthiramati','Dharmakīrti','Candrakīrti','Śāntideva','Jñānagarbha','Śāntarakṣita','Kamalaśīla','Atiśa','Ratnakīrti']),
+  ('Islam in India',['Sirhindī','Dara Shikoh','Shah Walī Allāh','Ahmad Khan','Iqbal']),
+  ('Matilal',['Sen']),
+ ],
+ 'islam':[
+  ('Jewish philosophy',['Philo of Alexandria']),
+  ('Modern Jewish thought',['Mendelssohn','Maimon','Hermann Cohen','Susman','Buber','Rosenzweig','Leo Strauss','Hans Jonas','Levinas']),
+  ('Shariati',['Malcolm X']),
+ ],
+ 'greek':[
+  ('Church Fathers',['Tertullian','Augustine']),
+  ('Neoplatonism',['Boethius','al-Sijistānī']),
+  ('Aristotelianism',['Averroes','Maimonides','Albert the Great','Aquinas','Giles of Rome']),
+ ],
+}
+def guests(stream):
+    "the guests of a stream, as one list for each of its schools, in the order of STREAMS"
+    BS=STREAMS[stream];out=[[] for _ in BS]
+    for where,who in GUESTS.get(stream,[]):
+        at=[i for i,b in enumerate(BS) if where in b[2] or b[1] and b[0]==where]
+        assert len(at)==1,f'{stream}: no single place called {where}';out[at[0]]+=who
+    every=[n for g in out for n in g];home={n for b in BS for n in b[2]}
+    assert len(set(every))==len(every) and not home&set(every),f'{stream}: a guest is there twice, or is at home there: {[n for n in every if every.count(n)>1 or n in home]}'
+    return out
