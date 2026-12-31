@@ -101,7 +101,8 @@ Search the file for the text in the second column. Some of these lines are very 
 
 ## Rules for pictures
 
-- Buildings look like the Frankfurt schoolhouse, animals are cut-out silhouettes, and people look like Sisyphus.
+- A thick dark outline, filled with a few soft, flat colours. The colours, and how to draw one, are in [tools/icons/README.md](tools/icons/README.md). Buildings look like the Frankfurt schoolhouse, animals are whole shapes, and people look like Sisyphus.
+- Draw a picture in `tools/icons/`, not in `index.html`: the next build would write over it.
 - Show new pictures in the pull request, and wait for a yes before they go live.
 - They move when they're pointed at or tapped. The trolley moves only when tapped, and runs over the five unless the side track or the lever is tapped.
 - A step-by-step ends with plain text and a simple link. No gold box, and nothing that says "free".

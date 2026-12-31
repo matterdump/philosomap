@@ -10,7 +10,7 @@ It is a layer over the map, not a copy of it. One line in `index.html`, just bef
 | `bright.js` | Brighter stream colours, edges and spots, the faces in people's profiles, the count on the Badges button, and confetti |
 | `portraits/` | The quiz's portraits and emojis. Fetched only when somebody is about to be picked |
 
-**The pictures are the map's own.** Nothing here redraws, swaps or recolours one. Only the stream colour behind them, which also fills their cut-outs, gets brighter.
+**The pictures are the map's own**, drawn in `tools/icons/` to go with these colours. Nothing here redraws, swaps or recolours one.
 
 - **To take it off:** delete the line that starts `<!-- bright version` in `index.html`.
 - **To change a stream's colour:** the list `BRIGHT` in `bright.js`. The colour in `index.html` is on the left. A new stream needs a line there, or it keeps its plain colour.

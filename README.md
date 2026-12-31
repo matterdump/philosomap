@@ -28,6 +28,7 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 | `tools/four-animations/` | Movement for four of the pictures. |
 | `tools/achievements/` | The badges. |
 | `tools/poster/` | `build.py` makes the poster from the live map: letter, 18 × 24 inches and PNG. Meant to be run again. |
+| `tools/icons/` | The pictures on the map: their style, their drawings and how they move. |
 | `tools/survey-pictures/` | Pictures and explainers for questions from the PhilPapers survey. |
 | `tools/trolley/` | The trolley-problem scenes. |
 | `tools/bigger-names/`, `tools/dark-mode/` | How the names got bigger and the dark look was made. Already run, kept as a record. |
