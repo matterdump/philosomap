@@ -1,18 +1,14 @@
-__m(90000,0);// The bright version of the Philosomap: what CSS can't do on its own. See bright/README.md.
+// The bright version of the Philosomap: what CSS can't do on its own. See bright/README.md.
 {const map=document.getElementById('map'),$=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)');
 
-__m(90003,0);
 // ---- brighter streams. Each colour in index.html has a brighter one here. A colour that isn't listed is left as it is
 const BRIGHT={'#f8d766':'#ffd93b','#f3b144':'#ffab24','#ec8548':'#ff7d3f','#52b0b8':'#2fcfbd','#82a4e2':'#7aaaff','#c8b6a1':'#f3cfa0','#aba4ec':'#b79bff','#cda9ea':'#e3a3ff','#e790c9':'#ff92de','#f07b90':'#ff7099','#f4a58f':'#ffa684','#ea6d59':'#ff6554','#5596da':'#4fa0ff','#8ac9ea':'#80dcff','#74cb9b':'#52de98','#a6d57a':'#b5ee5c','#dc9f6d':'#ffab52','#d6c878':'#ffe469'};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
 // the pictures' cut-outs are filled with the colour behind them (--h), which is paler or darker where an age crosses the stream. The same step is made from the new colour
 const near=(h,base)=>{const a=rgb(h),b=rgb(base),n=rgb(BRIGHT[base]);return hex(a.map((v,i)=>v>=b[i]?n[i]+(255-n[i])*(255-b[i]?(v-b[i])/(255-b[i]):0):n[i]*(b[i]?v/b[i]:1)))};
-__m(90008,0);
 const base={};for(const s of map.querySelectorAll('.s')){const c=(s.getAttribute('fill')||'').toLowerCase();if(!BRIGHT[c])continue;base[s.dataset.i]=c;s.setAttribute('fill',BRIGHT[c]);s.style.setProperty('--c',BRIGHT[c])}
-__m(90009,0);
 for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))for(const k of['--h','--c']){const h=e.style.getPropertyValue(k).trim().toLowerCase();if(!/^#[0-9a-f]{6}$/.test(h))continue;const b=BRIGHT[h]?h:base[e.dataset.s];if(b)e.style.setProperty(k,near(h,b))}
 
-__m(90011,0);
 // ---- the map's own dress: a pale rim along every edge, a soft round spot under every picture, arrows with a dark casing, and lettering that stands up off the page.
 // All of it is extra shapes that can't be tapped, drawn from the ones already there. No picture is touched.
 // They start out hidden (display=none), and bright.css shows them, so that the poster, which bright.css leaves alone, doesn't get them
@@ -33,18 +29,19 @@ __m(90011,0);
     if(C==='H')x=X+v[i];else if(C==='V')y=Y+v[i];else{x=X+v[i];y=Y+v[i+1]}P.push(x,y);if(C==='M'&&!i){sx=x;sy=y}}}
   // all the same way round, so that two that overlap don't cancel out
   let A=0;for(const P of L)for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)A+=P[j]*P[i+1]-P[i]*P[j+1];if(A<0)L.forEach((P,k)=>{const Q=[];for(let i=P.length-2;i>=0;i-=2)Q.push(P[i],P[i+1]);L[k]=Q});
+  // and the box each one fits in, [left, top, right, bottom], to pass over the ones that are far away
+  for(const P of L){const b=P.b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<P.length;i+=2){b[0]=Math.min(b[0],P[i]);b[1]=Math.min(b[1],P[i+1]);b[2]=Math.max(b[2],P[i]);b[3]=Math.max(b[3],P[i+1])}}
   e.br_={d,L};return L},
- within=(L,x,y)=>L.some(P=>{let n=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if(P[i+1]>y!==P[j+1]>y&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])n=!n;return n}),
+ within=(L,x,y)=>L.some(P=>{if(x<P.b[0]||y<P.b[1]||x>P.b[2]||y>P.b[3])return false;let n=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if(P[i+1]>y!==P[j+1]>y&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])n=!n;return n}),
  // a round spot, cut off where it would reach over the edge of its stream. The cut is made here, once, and the spot is a shape of its own.
  // Never do this with a clip-path: under a see-through group the browser then redraws all of them whenever anything on the page moves, and the box couldn't keep up with a finger
- SIDES=48,round=(x,y,r,L)=>{let near=false;for(const P of L){for(let i=0,j=P.length-2;i<P.length&&!near;j=i,i+=2){const ax=P[j]-x,ay=P[j+1]-y,bx=P[i]-x,by=P[i+1]-y;if(ax>r&&bx>r||ax<-r&&bx<-r||ay>r&&by>r||ay<-r&&by<-r)continue;const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));near=Math.hypot(ax+t*dx,ay+t*dy)<r}if(near)break}
+ SIDES=48,round=(x,y,r,L)=>{L=L.filter(P=>x+r>P.b[0]&&y+r>P.b[1]&&x-r<P.b[2]&&y-r<P.b[3]);let near=false;for(const P of L){for(let i=0,j=P.length-2;i<P.length&&!near;j=i,i+=2){const ax=P[j]-x,ay=P[j+1]-y,bx=P[i]-x,by=P[i+1]-y;if(ax>r&&bx>r||ax<-r&&bx<-r||ay>r&&by>r||ay<-r&&by<-r)continue;const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));near=Math.hypot(ax+t*dx,ay+t*dy)<r}if(near)break}
   const f=n=>n.toFixed(1);if(!near)return within(L,x,y)?`M${f(x-r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2*r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2*r)} 0z`:'';
   let d='';for(let P of L){const cut=(nx,ny,m)=>{const Q=[];for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const a=P[j]*nx+P[j+1]*ny-m,b=P[i]*nx+P[i+1]*ny-m;if(a<=0!==b<=0){const t=a/(a-b);Q.push(P[j]+(P[i]-P[j])*t,P[j+1]+(P[i+1]-P[j+1])*t)}if(b<=0)Q.push(P[i],P[i+1])}P=Q};
    for(let k=0;k<4+SIDES&&P.length;k++){const a=k<4?k*Math.PI/2:(k-3.5)/SIDES*2*Math.PI,nx=Math.cos(a),ny=Math.sin(a);cut(nx,ny,nx*x+ny*y+(k<4?r:r*Math.cos(Math.PI/SIDES)))}
    if(P.length>4){for(let i=0;i<P.length;i+=2)d+=(i?'L':'M')+f(P[i])+' '+f(P[i+1]);d+='z'}}
   return d};
 
-__m(90042,0);
  // the spots. Each is as big as its picture, stays inside the picture's stream, and lies under the names. fit() finds the middle of a picture from the clear box it starts with
  const ROOM=1.2,fit=g=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
   const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);return[q.x,q.y,Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*ROOM]};
@@ -57,16 +54,12 @@ __m(90042,0);
  const behind=(g,x,y)=>{const f=inside.get(g).getAttribute('fill');if(!/^#[0-9a-f]{6}$/i.test(f))return;const a=ageAt(x,y);g.style.setProperty('--h',mix(a?mix(f,a[1],a[2]):f,'#ffffff',SPOT))};
  for(const g of map.querySelectorAll('.ic,.way')){const late=g.classList.contains('l9')||g.classList.contains('lt'),k=g.dataset.s;if(!inside.has(k))inside.set(k,[...map.querySelectorAll(`.s[data-i="${k}"]`)]);
   inside.set(g,inside.get(k)[0]);spots.push([g,mk('path',{class:(g.classList.contains('k0')?'br-k0 ':'')+(late?'br-l9':'')},beds[late?beds.length-1:0]),inside.get(k)])}
-__m(90054,0);
  const lay=()=>{for(const[g,c,E]of spots){const[x,y,r]=fit(g);c.setAttribute('d',round(x,y,r,E.flatMap(outline)));behind(g,x,y)}for(const g of map.querySelectorAll('.p')){const t=g.querySelector('text');g.classList.toggle('br-low',ageAt(+t.getAttribute('x'),+t.getAttribute('y')-5)===AGES[2])}};lay();
 
-__m(90056,0);
  for(const a of map.querySelectorAll('.an .a')){const c=extra('path','br-case');a.before(c);copy(c,a,'d')}
  for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');if(parseFloat(g.style.fontSize)>=32)for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');c.setAttribute('display','none');g.prepend(c);copy(c,t,'x','y')}}
-__m(90058,0);
  again();
 
-__m(90060,0);
  // an opened stream has copies of its pictures, which slide to their new places. Their spots go along
  const open=()=>{const sub=map.querySelector('#sub'),bands=sub?.querySelector('.bands');if(!bands||sub.querySelector('.br-spots'))return;const bed=extra('g','br-spots');bands.after(bed);
   const S=[...sub.querySelectorAll('.qi')].map(q=>{const band=bands.querySelector(`[data-b="${q.dataset.b}"]`);/* there are no ages in there, so the cut-outs take the school's own colour */q.firstElementChild.style.setProperty('--h',`color-mix(in srgb,${band.style.getPropertyValue('--f')},#fff ${SPOT*100}%)`);return[q,mk('path',{},bed),band,fit(q.firstElementChild)]});
@@ -75,7 +68,6 @@ __m(90060,0);
  new MutationObserver(()=>{const on=document.documentElement.classList.contains('mirrored');if(on!==turned){turned=on;again();lay()}}).observe(document.documentElement,{attributeFilter:['class']});
  new MutationObserver(open).observe(map,{attributeFilter:['class']})}
 
-__m(90068,0);
 // ---- confetti
 const HUES=['#ff7a9c','#ffd36b','#6fe0c3','#8fcaff','#b79bff','#ff9d5c'];let layer=null;
 const burst=(x,y,n,far,ms)=>{if(calm.matches||document.hidden)return;if(!layer){layer=document.createElement('div');layer.className='br-fx';layer.setAttribute('aria-hidden','true');document.body.append(layer)}
@@ -85,7 +77,6 @@ const burst=(x,y,n,far,ms)=>{if(calm.matches||document.hidden)return;if(!layer){
 let from=null;addEventListener('pointerdown',e=>{from=[e.clientX,e.clientY]},true);
 $('scroll').addEventListener('click',e=>{if(!from||Math.hypot(e.clientX-from[0],e.clientY-from[1])>8)return;if(e.target.closest?.('.p,.name,.ic,.dv,.vc,.unk,.q,.qi,.blab'))burst(e.clientX,e.clientY,12,58,620)},true);
 
-__m(90077,0);
 // ---- the Badges button counts what's been earned, and fills up. The total is read off the badges themselves once they've been opened
 {const b=$('ach'),n=document.createElement('span');let of=31;n.className='br-n';b.append(n);
  const have=()=>{try{const a=JSON.parse(localStorage.getItem('philo-badges'));return Array.isArray(a)?new Set(a).size:0}catch{return 0}};let was=have();
@@ -94,7 +85,6 @@ __m(90077,0);
  const check=()=>{const k=have();show();if(k>was){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y,16,90,900);burst(innerWidth/2,innerHeight*.38,46,Math.min(innerWidth,innerHeight)*.42,1500);if(!calm.matches)b.animate([{rotate:'0deg',scale:1},{rotate:'-7deg',scale:1.12},{rotate:'6deg',scale:1.12},{rotate:'-3deg',scale:1.05},{rotate:'0deg',scale:1}],{duration:700,easing:'ease-out'})}was=k};
  document.addEventListener('ach',()=>setTimeout(check));addEventListener('storage',check);addEventListener('focus',show);show()}
 
-__m(90085,0);
 // ---- faces. Whoever is picked shows up as a coin in the box, with the quiz's portrait on one side and their emoji on the other, and as a small one over their name on the map.
 // portraits/ holds what this needs, made from the quiz by portraits/refresh.py. It is only fetched once somebody is about to be picked
 {const here=document.currentScript.src,I=$('info'),S=$('scroll'),got={};
@@ -133,5 +123,3 @@ __m(90085,0);
  const wink=(e,twice)=>{e.classList.add('shut');setTimeout(()=>{e.classList.remove('shut');if(twice)setTimeout(wink,160,e)},130)};
  const blink=()=>{if(who&&!calm.matches&&!document.hidden){for(const e of document.querySelectorAll('.br-coin .ey'))wink(e,Math.random()<.15);if(Math.random()<.3)for(const e of document.querySelectorAll('.br-coin .gl')){e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1000)}}setTimeout(blink,1800+Math.random()**2*6000)};blink()}
 }
-
-__m(90100,0);

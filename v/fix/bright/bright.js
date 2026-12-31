@@ -29,11 +29,13 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
     if(C==='H')x=X+v[i];else if(C==='V')y=Y+v[i];else{x=X+v[i];y=Y+v[i+1]}P.push(x,y);if(C==='M'&&!i){sx=x;sy=y}}}
   // all the same way round, so that two that overlap don't cancel out
   let A=0;for(const P of L)for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)A+=P[j]*P[i+1]-P[i]*P[j+1];if(A<0)L.forEach((P,k)=>{const Q=[];for(let i=P.length-2;i>=0;i-=2)Q.push(P[i],P[i+1]);L[k]=Q});
+  // and the box each one fits in, [left, top, right, bottom], to pass over the ones that are far away
+  for(const P of L){const b=P.b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<P.length;i+=2){b[0]=Math.min(b[0],P[i]);b[1]=Math.min(b[1],P[i+1]);b[2]=Math.max(b[2],P[i]);b[3]=Math.max(b[3],P[i+1])}}
   e.br_={d,L};return L},
- within=(L,x,y)=>L.some(P=>{let n=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if(P[i+1]>y!==P[j+1]>y&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])n=!n;return n}),
+ within=(L,x,y)=>L.some(P=>{if(x<P.b[0]||y<P.b[1]||x>P.b[2]||y>P.b[3])return false;let n=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if(P[i+1]>y!==P[j+1]>y&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])n=!n;return n}),
  // a round spot, cut off where it would reach over the edge of its stream. The cut is made here, once, and the spot is a shape of its own.
  // Never do this with a clip-path: under a see-through group the browser then redraws all of them whenever anything on the page moves, and the box couldn't keep up with a finger
- SIDES=48,round=(x,y,r,L)=>{let near=false;for(const P of L){for(let i=0,j=P.length-2;i<P.length&&!near;j=i,i+=2){const ax=P[j]-x,ay=P[j+1]-y,bx=P[i]-x,by=P[i+1]-y;if(ax>r&&bx>r||ax<-r&&bx<-r||ay>r&&by>r||ay<-r&&by<-r)continue;const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));near=Math.hypot(ax+t*dx,ay+t*dy)<r}if(near)break}
+ SIDES=48,round=(x,y,r,L)=>{L=L.filter(P=>x+r>P.b[0]&&y+r>P.b[1]&&x-r<P.b[2]&&y-r<P.b[3]);let near=false;for(const P of L){for(let i=0,j=P.length-2;i<P.length&&!near;j=i,i+=2){const ax=P[j]-x,ay=P[j+1]-y,bx=P[i]-x,by=P[i+1]-y;if(ax>r&&bx>r||ax<-r&&bx<-r||ay>r&&by>r||ay<-r&&by<-r)continue;const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));near=Math.hypot(ax+t*dx,ay+t*dy)<r}if(near)break}
   const f=n=>n.toFixed(1);if(!near)return within(L,x,y)?`M${f(x-r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2*r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2*r)} 0z`:'';
   let d='';for(let P of L){const cut=(nx,ny,m)=>{const Q=[];for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const a=P[j]*nx+P[j+1]*ny-m,b=P[i]*nx+P[i+1]*ny-m;if(a<=0!==b<=0){const t=a/(a-b);Q.push(P[j]+(P[i]-P[j])*t,P[j+1]+(P[i+1]-P[j+1])*t)}if(b<=0)Q.push(P[i],P[i+1])}P=Q};
    for(let k=0;k<4+SIDES&&P.length;k++){const a=k<4?k*Math.PI/2:(k-3.5)/SIDES*2*Math.PI,nx=Math.cos(a),ny=Math.sin(a);cut(nx,ny,nx*x+ny*y+(k<4?r:r*Math.cos(Math.PI/SIDES)))}

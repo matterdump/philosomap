@@ -3,7 +3,7 @@
 <iframe id="f"></iframe><div><textarea id="cmd" aria-label="cmd"></textarea><button id="go">Run</button><pre id="out" role="status">ready</pre></div>
 <script>
 const F=document.getElementById('f'),O=document.getElementById('out'),wait=ms=>new Promise(r=>setTimeout(r,ms)),med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];let W,D;const R=[],say=t=>{R.push(typeof t==='string'?t:JSON.stringify(t));O.textContent=R.slice(-60).join('\n')},$=q=>D.querySelector(q),$$=q=>[...D.querySelectorAll(q)];
-const open_=(ref,h='')=>new Promise(r=>{F.onload=async()=>{W=F.contentWindow;D=F.contentDocument;await wait(1500);r()};F.src=new URL('v/'+ref+'/index.html?'+Math.random()+h,location.href)});
+const open_=(ref,h='',qy='')=>new Promise(r=>{F.onload=async()=>{W=F.contentWindow;D=F.contentDocument;await wait(1500);r()};F.src=new URL('v/'+ref+'/index.html?'+Math.random()+qy+h,location.href)});
 const run=async()=>{O.textContent='running';R.length=0;try{const v=await(0,eval)('(async()=>{'+document.getElementById('cmd').value+'\n})()');if(v!==undefined)say(v);say('DONE')}catch(e){say('ERR '+e.stack)}};
 
 document.getElementById('go').onclick=run;document.getElementById('cmd').addEventListener('input',e=>{if(e.target.value.endsWith('//go'))run()});
@@ -22,5 +22,8 @@ const css=(t)=>{const e=D.createElement('style');e.textContent=t;D.head.append(e
 const marks=k=>{const M=W.__M.map((m,i,a)=>[m[0]+':'+m[1],m[2]-(i?a[i-1][2]:0),m[2]]);return[...M].sort((a,b)=>b[1]-a[1]).slice(0,k).map(m=>m[0]+' '+m[1].toFixed(0)+' @'+m[2].toFixed(0)).join('\n')};
 const load1=async ref=>{const u=new URL('v/'+ref+'/index.html',location.href).href;F.src='about:blank';await wait(300);const p=new Promise(r=>F.onload=r);F.src=u;await p;W=F.contentWindow;D=F.contentDocument;const n=W.performance.getEntriesByType('navigation')[0];const a=performance.now();for(let i=0;i<12;i++)await frame();const settle=W.performance.now();await wait(600);return{resp:n.responseEnd,dcl0:n.domContentLoadedEventStart,dcl:n.domContentLoadedEventEnd,load:n.loadEventEnd,settle}};
 const loads=async(V,N)=>{const A={};for(let i=0;i<N;i++)for(const v of V)(A[v]||=[]).push(await load1(v));for(const v in A)for(const k in A[v][0])say(v+' '+k+' '+A[v].map(x=>x[k]|0).join(' ')+'  med '+(med(A[v].map(x=>x[k]))|0))};
+
+const snap=()=>{const h=t=>{let a=0;for(let i=0;i<t.length;i++)a=(a*31+t.charCodeAt(i))|0;return a+':'+t.length};const o={};for(const e of D.querySelectorAll('body>*,.map>*,#map>*')){if(e.closest('script,style')||e.matches('.br-spots,#qm'))continue;const k=(e.id||e.getAttribute('class')||e.tagName)+' '+(e.dataset?.n||e.dataset?.t||e.dataset?.i||e.dataset?.l||'');const c=e.cloneNode(true);if(e===$('#map'))c.replaceChildren();if(e.matches('.map'))c.replaceChildren();for(const x of c.querySelectorAll('.br-spots'))x.remove();const b=e.getBoundingClientRect();o[k+' '+(o[k]===undefined?'':Object.keys(o).length)]=h(c.outerHTML)+' '+[b.x,b.y,b.width,b.height].map(v=>v.toFixed(1)).join()}return o};
+const same=(a,b)=>{const K=new Set([...Object.keys(a),...Object.keys(b)]),X=[...K].filter(k=>a[k]!==b[k]);return X.length+' of '+K.size+' differ '+X.slice(0,8).map(k=>k+' ['+a[k]+'] ['+b[k]+']').join('\n')};
 const big=k=>{F.style.transformOrigin='0 0';F.style.transform=k===1?'':`scale(${k})`};
 </script>
