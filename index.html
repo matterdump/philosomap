@@ -2687,11 +2687,13 @@ whereami:p=>{const Br=p.g(2),Bd=p.g(4,5),[w1,w2]=p.parts(3,0,1),bub=[].concat(p.
   const look=up(u,.5,.58,.9,.98);p.R(Bd,9*sin(t*5)*look*E,470,392);
   for(const[el,x,y,k]of[[qv,150,80,up(u,.05,.14,.4,.47)],[qb,470,86,up(u,.53,.62,.9,.97)]])p.A(el,{x:0,y:0,transform:`translate(${x} ${f1(y-10*bmp(t*.9))}) scale(${(.6+.4*k).toFixed(3)})`,opacity:k*E})}]}
 });
+// a picture with no movement of its own rocks a little on its foot
+const rock=p=>{const w=p.g(...p.root.children),b=w.getBBox();return[1.1,u=>p.R(w,5*sin(TAU*2*u)*(1-u),b.x+b.width/2,b.y+b.height*.9),true]};
 const all=new Map(),on=new Set();let last=0;
 let held=false;const step=n=>{if(held){last=n;requestAnimationFrame(step);return}const dt=Math.min(.05,(n-last)/1e3||0);last=n;for(const p of on){if(p.hold){p.draw(.82,p.t,1,p);continue}p.t+=dt;const T=p.T;let u=T?fr(p.t/T):0,E=1;if(p.roll&&(p.end===null||p.t<p.end)){if(u<(p.pu??9))p.roll();p.pu=u}if(p.end!==null&&p.t>=p.end){u=0;E=1-(p.t-p.end)/.28}
   if(E<=0){on.delete(p);p.rest();continue}p.E=Math.min(E,p.t/.28);p.draw(u,p.end!==null&&p.t>=p.end&&T?p.end:p.t,p.E,p)}
  if(on.size)requestAnimationFrame(step);else last=0};
-const get=ic=>{const k=ic.dataset.t;if(!all.has(k)){if(!MO[k])return null;const p=pic(ic),r=MO[k](p);[p.T,p.draw]=r;p.only=r[2];all.set(k,p)}return all.get(k)};
+const get=ic=>{const k=ic.dataset.t;if(!all.has(k)){if(!MO[k]&&!ic.matches('.ic'))return null;const p=pic(ic),r=(MO[k]||rock)(p);[p.T,p.draw]=r;p.only=r[2];all.set(k,p)}return all.get(k)};
 const go=p=>{if(!on.has(p)){p.t=0;p.end=null;p.fresh?.();p.show();on.add(p);if(on.size===1){last=0;requestAnimationFrame(n=>{last=n;requestAnimationFrame(step)})}}},
 stop=(p,min)=>{if(!on.has(p))return;const t=Math.max(p.t,min);p.end=p.T?Math.max(1,Math.ceil(t/p.T-.02))*p.T:t};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -5153,8 +5155,7 @@ const shut=()=>{const f=wide(),c=spot(innerWidth/2,mid_());clear();if(f)rise(Mat
   if(slid_||tamed&&performance.now()-busy<4000)return;
   const C=[...svg.querySelectorAll('.ic')].filter(g=>g!==TR&&g!==prev&&g.getClientRects().length&&inView(g)&&big(g));if(!C.length)return;
   const g=C[Math.random()*C.length|0];prev=g;
-  if(motion.ready(g))motion.tap(g);
-  else{const q=g.querySelector(':scope>g');if(q){q.style.transformBox='fill-box';q.style.transformOrigin='50% 90%';q.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-2deg'},{rotate:'0deg'}],{duration:900,easing:'ease-in-out'})}}};
+  if(motion.ready(g))motion.tap(g)};
  setTimeout(tick,2600)}
 {const h=document.querySelector('header h1'),tl=h.querySelector('.ttl'),still_=matchMedia('(prefers-reduced-motion:reduce)');let q=0;
  const bar=()=>{q=0;const on=PH(),k=on?tucked?1:Math.max(0,Math.min(1,scrollY/Math.max(20,box.offsetTop-52))):0;tl.style.transform=k?`scale(${(1-.36*k).toFixed(3)})`:'';const away=k<.85&&!document.body.classList.contains('seeking');{/* on a phone the search bar shrinks and fades as the top folds away */const P=$('pill'),u=on&&!document.documentElement.classList.contains('poster')?Math.min(1,k/.8):0;P.style.transform=u?`scale(${(1-.6*u).toFixed(3)})`:'';P.style.opacity=u?(1-u).toFixed(3):'';P.style.pointerEvents=u>.7?'none':''}$('seek').hidden=away;if(away)for(const w of document.querySelectorAll('.wand'))if(w._for===$('seek')){w.remove();pulse.done=false}{/* on a phone the moments button starts level with the search bar, at the right, and glides up with the page until it settles in the top bar */const r=$('rm'),P=$('pill'),v=on&&!!r.closest('header')&&!document.documentElement.classList.contains('poster')&&P.offsetWidth>0;let t=6;if(v){const b=P.getBoundingClientRect();t=Math.max(6,Math.round(b.top+(b.height-r.offsetHeight)/2))}r.classList.toggle('lv',v&&t>6);r.style.top=v?t+'px':'';r.style.left=r.style.right='';/* with the top open, the search's close button takes the corner, clear of the title */$('seek').style.right=v&&t>6&&document.body.classList.contains('seeking')?'8px':''}if(!away&&!pulse.done&&k>=.85){pulse.done=true;const w=Math.max(0,pulse.at+1500-performance.now());pulse.at=performance.now()+w;setTimeout(()=>{if(!wand($('seek'),true))pulse.done=false},w)}},
