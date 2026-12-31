@@ -5,6 +5,8 @@ Without a folder it takes them from philquiz's main branch on GitHub. It writes,
   faces.js    the code that draws the portraits, as it stands in the quiz
   moves.css   the movements of both
 Nothing in those three is written by hand. Change the quiz, then run this. It only needs Python 3.
+
+People on the map who aren't in the quiz have their emoji in more.json, which is written by hand and which this only reads.
 """
 import json,os,re,sys,unicodedata,urllib.request
 H=os.path.dirname(os.path.abspath(__file__));RAW='https://raw.githubusercontent.com/matterdump/philquiz/main/'
@@ -27,6 +29,10 @@ for p in Q:
     m=n if n in on else short.get(plain(n)) or (f[0] if len(f)==1 else None)
     if not m or m in OUT: lost.append(p['n']);continue
     OUT[m]=[*(p.get('i') or ['','','','']),*([p['n']] if p['n']!=m else [])]
+# whoever isn't in the quiz gets what more.json says. Once they're in the quiz, the quiz's own emoji is used
+more=json.load(open(H+'/more.json',encoding='utf8'));there=len(OUT);gone=[n for n in more if n not in on]
+for n,i in more.items():
+    if n in on: OUT.setdefault(n,i)
 dump=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
 top="// Made by refresh.py from matterdump/philquiz. Don't edit it here: change the quiz and run that again\n"
 open(H+'/people.js','w',encoding='utf8').write(top+'// name on the map: [emoji, movement, extras beside it, why, name in the quiz where it differs]\nwindow.brightPeople={\n'+',\n'.join(dump(k)+':'+dump(OUT[k]) for k in sorted(OUT))+'\n}\n')
@@ -52,4 +58,5 @@ for s,body in rules:
 text='\n'.join(keep);used=set();todo=set(re.findall(r'br-([a-z]+)',text))
 while todo: n=todo.pop();used.add(n);todo|=set(re.findall(r'animation[^;}]*br-([a-z]+)',frames[n]))-used
 open(H+'/moves.css','w',encoding='utf8').write('/* Made by refresh.py from matterdump/philquiz. Don\'t edit it here */\n.br-coin{\n'+text+'\n}\n'+'\n'.join('@keyframes br-'+n+'{'+frames[n]+'}' for n in sorted(used))+'\n')
-print(f'{len(OUT)} of the {len(on)} people on the map are in the quiz.'+(f' In the quiz, but not found on the map: {", ".join(lost)}' if lost else ''))
+none=sorted(on-{n for n in OUT if OUT[n][0]})
+print(f'{there} of the {len(on)} people on the map are in the quiz.'+(f' No emoji anywhere, so add one to more.json: {", ".join(none)}.' if none else ' The others have an emoji from more.json.')+(f' In more.json, but not on the map: {", ".join(gone)}.' if gone else '')+(f' In the quiz, but not found on the map: {", ".join(lost)}' if lost else ''))

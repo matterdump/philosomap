@@ -9,16 +9,38 @@ const near=(h,base)=>{const a=rgb(h),b=rgb(base),n=rgb(BRIGHT[base]);return hex(
 const base={};for(const s of map.querySelectorAll('.s')){const c=(s.getAttribute('fill')||'').toLowerCase();if(!BRIGHT[c])continue;base[s.dataset.i]=c;s.setAttribute('fill',BRIGHT[c]);s.style.setProperty('--c',BRIGHT[c])}
 for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))for(const k of['--h','--c']){const h=e.style.getPropertyValue(k).trim().toLowerCase();if(!/^#[0-9a-f]{6}$/.test(h))continue;const b=BRIGHT[h]?h:base[e.dataset.s];if(b)e.style.setProperty(k,near(h,b))}
 
-// ---- the map's own dress: a pale rim along every edge, big soft dots like the quiz's page, arrows with a dark casing, and lettering that stands up off the page.
-// All of it is extra shapes that can't be tapped, drawn from the ones already there. Nothing moves and no picture is touched
-{const NS='http://www.w3.org/2000/svg',mk=(t,a,up)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);up?.append(e);return e};
+// ---- the map's own dress: a pale rim along every edge, a soft round spot under every picture, arrows with a dark casing, and lettering that stands up off the page.
+// All of it is extra shapes that can't be tapped, drawn from the ones already there. No picture is touched.
+// They start out hidden (display=none), and bright.css shows them, so that the poster, which bright.css leaves alone, doesn't get them
+{const NS='http://www.w3.org/2000/svg',mk=(t,a,up)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);up?.append(e);return e},extra=(t,c,a)=>mk(t,{class:c,display:'none','aria-hidden':'true',...a});
  // the names of whole streams stay white. Every other name is a school's
  const STREAMS=["China","Buddhism","India","Islamic and Jewish thought","Greece and Rome","Russia","Latin Christendom","France and Italy","Analytic philosophy","Moral and political philosophy","Africa and diaspora","Latin America","Germany","Britain","United States"];
+ // what each extra shape is copied from. The Mirror button turns the originals round, and then these are copied again
+ const copies=[],copy=(e,of,...at)=>{copies.push([e,of,at]);return e},again=()=>{for(const[e,of,at]of copies)for(const k of at){const v=of.getAttribute(k);if(v===null)e.removeAttribute(k);else if(v!==e.getAttribute(k))e.setAttribute(k,v)}};
  const edges=[...map.querySelectorAll('.bd')],runs=[];for(const e of edges){const last=runs.at(-1);if(last&&last.at(-1).nextElementSibling===e)last.push(e);else runs.push([e])}
- const tile=mk('pattern',{id:'br-dots',width:460,height:520,patternUnits:'userSpaceOnUse'});for(const[x,y,r]of[[70,80,44],[300,40,16],[210,210,24],[400,250,52],[90,340,14],[250,430,36],[420,470,12]])mk('circle',{cx:x,cy:y,r,fill:'#fff'},tile);
- runs.forEach((run,n)=>{const g=mk('g',{class:'br-rim'});if(!n){g.append(tile);mk('rect',{x:0,y:0,width:2840,height:4398,fill:'url(#br-dots)'},g)}else{/* the years since 1990: their edges start a little above the old foot of the map, and a rim there would show twice */mk('rect',{x:0,y:4398,width:2840,height:1324},mk('clipPath',{id:'br-late'},g));g.setAttribute('clip-path','url(#br-late)');mk('rect',{x:0,y:4398,width:2840,height:1324,fill:'url(#br-dots)'},g)}for(const e of run)mk('path',{d:e.getAttribute('d')},g);run[0].before(g)});
- for(const a of map.querySelectorAll('.an .a'))a.before(mk('path',{class:'br-case',d:a.getAttribute('d')}));
- for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');if(parseFloat(g.style.fontSize)>=32)for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');g.prepend(c)}}}
+ const rims=runs.map((run,n)=>{const g=extra('g','br-rim');if(n){/* the years since 1990: their edges start a little above the old foot of the map, and a rim there would show twice */mk('rect',{x:-50,y:4398,width:2940,height:4000},mk('clipPath',{id:'br-late'},g));g.setAttribute('clip-path','url(#br-late)')}for(const e of run)copy(mk('path',{},g),e,'d');run[0].before(g);return g});
+
+ // the spots. Each is as big as its picture, stays inside the picture's stream, and lies under the names. fit() finds the middle of a picture from the clear box it starts with
+ const ROOM=1.2,fit=(g,c)=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
+  const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);c.setAttribute('cx',q.x.toFixed(1));c.setAttribute('cy',q.y.toFixed(1));c.setAttribute('r',(Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*ROOM).toFixed(1))};
+ const spots=[],beds=rims.map(r=>{const g=extra('g','br-spots');r.before(g);return g}),inside=new Map();
+ for(const s of map.querySelectorAll('.s'))s.id||='br-s'+[...map.querySelectorAll('.s')].indexOf(s);
+ for(const g of map.querySelectorAll('.ic,.way')){const late=g.classList.contains('l9')||g.classList.contains('lt'),k=g.dataset.s,key=k+late;
+  if(!inside.has(key)){const bed=beds[late?beds.length-1:0],clip=mk('clipPath',{id:'br-in-'+inside.size},bed);for(const s of map.querySelectorAll(`.s[data-i="${k}"]`))mk('use',{href:'#'+s.id},clip);inside.set(key,mk('g',{'clip-path':`url(#${clip.id})`},bed))}
+  spots.push([g,mk('circle',{class:(g.classList.contains('k0')?'br-k0 ':'')+(late?'br-l9':'')},inside.get(key))])}
+ const lay=()=>{for(const[g,c]of spots)fit(g,c)};lay();
+
+ for(const a of map.querySelectorAll('.an .a')){const c=extra('path','br-case');a.before(c);copy(c,a,'d')}
+ for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');if(parseFloat(g.style.fontSize)>=32)for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');c.setAttribute('display','none');g.prepend(c);copy(c,t,'x','y')}}
+ again();
+
+ // an opened stream has copies of its pictures, which slide to their new places. Their spots go along
+ const open=()=>{const sub=map.querySelector('#sub'),bands=sub?.querySelector('.bands');if(!bands||sub.querySelector('.br-spots'))return;const bed=extra('g','br-spots');bands.after(bed);
+  const S=[...sub.querySelectorAll('.qi')].map(q=>{const band=bands.querySelector(`[data-b="${q.dataset.b}"]`),id='br-b'+q.dataset.b;band.id=id;if(!bed.querySelector('#in-'+id))mk('use',{href:'#'+id},mk('clipPath',{id:'in-'+id},bed));const c=mk('circle',{},mk('g',{},mk('g',{'clip-path':`url(#in-${id})`},bed)));fit(q.firstElementChild,c);return[q,c.parentNode]});
+  const go=()=>{for(const[q,g]of S){g.setAttribute('transform',q.getAttribute('transform')||'');g.style.opacity=q.style.opacity}};go();for(const[q]of S)new MutationObserver(go).observe(q,{attributeFilter:['transform','style']})};
+ let turned=document.documentElement.classList.contains('mirrored');
+ new MutationObserver(()=>{const on=document.documentElement.classList.contains('mirrored');if(on!==turned){turned=on;again();lay()}}).observe(document.documentElement,{attributeFilter:['class']});
+ new MutationObserver(open).observe(map,{attributeFilter:['class']})}
 
 // ---- confetti
 const HUES=['#ff7a9c','#ffd36b','#6fe0c3','#8fcaff','#b79bff','#ff9d5c'];let layer=null;
