@@ -1,0 +1,254 @@
+/* The bright version of the Philosomap: the look of the quiz, laid over the map.
+   Everything here is look and feel. The map itself, its links, its words and its pictures come from index.html, untouched.
+   bright/README.md says how it is switched on and off.
+
+   #_#_#_ matches nothing. It is there because :is() counts for as much as the strongest thing in it,
+   so these rules win over the ones in index.html without an !important on each. The poster is left alone. */
+
+:is(html,#_#_#_):not(.poster){
+--bg:light-dark(#fff6e2,#1c1130);--panel:light-dark(#fff,#2b1c49);--ink:light-dark(#2b1040,#fff3dc);--soft:light-dark(#66507a,#c3b2da);--line:light-dark(#2b104033,#fff3dc33);--edge:light-dark(#2b1040,#0b0614);--red:light-dark(#b3125a,#ff8fb1);--sky:light-dark(#ffe1a1,#2b1a4a);
+--t1:light-dark(#ffe08a,#5a4210);--t2:light-dark(#ffc2d4,#5e2240);--t3:light-dark(#bfe6ff,#17425f);--t4:light-dark(#c4f0d1,#17493a);--t5:light-dark(#ded0ff,#3d2b6e);--t6:light-dark(#ffd3b0,#5f321a);
+--pink:#ff7a9c;--gold:#ffd36b;--mint:#6fe0c3;--plum:#2b1040;--deep:#1c0b30;
+--dots:radial-gradient(circle,#ff8fb13d 0 9px,transparent 10px) 20px 40px/230px 310px,radial-gradient(circle,#6fc3b83d 0 6px,transparent 7px) 110px 120px/170px 190px,radial-gradient(circle,#ffb3473d 0 4px,transparent 5px) 60px 10px/110px 140px;
+--faint:radial-gradient(circle,#ff8fb121 0 9px,transparent 10px) 20px 40px/230px 310px,radial-gradient(circle,#6fc3b821 0 6px,transparent 7px) 110px 120px/170px 190px,radial-gradient(circle,#ffb34721 0 4px,transparent 5px) 60px 10px/110px 140px;
+--surface:var(--panel);--raised:var(--t5);--accent:var(--gold);
+
+body{background:var(--dots),var(--bg);color:var(--ink)}
+@media print{body{background:#fff}}
+
+/* ---- the map: brighter streams (bright.js mixes the colours) with a dark outline, like the edge of a sticker ---- */
+#map .s{stroke:var(--edge);stroke-width:4.5;stroke-opacity:1;stroke-linejoin:round}
+#map .bd{fill:var(--edge)}
+#map .s:focus-visible{stroke:#fff;stroke-width:8}
+#map:not(.dim) .p:not(:hover):not(.on):not(:focus-visible) text{fill:light-dark(#2b1040,#150a26)}
+#map:not(.dim) :is(.name,.axl):not(:hover,:focus-visible,.on) text{fill:#fff;stroke:#2b1040}
+#map .br-rim{pointer-events:none}#map .br-rim path{fill:none;stroke:#fff;stroke-width:19;stroke-opacity:.42;stroke-linejoin:round}
+#map :is(.br-rim,.br-case,.br-sh,.br-spots){display:inline}
+/* the Axial Age and the Enlightenment are paler than the rest and Dark Times is deeper, each with a line round it. bright.js has the numbers */
+#map .br-age{fill:var(--age);fill-opacity:var(--much);stroke-width:6;stroke-linejoin:round}
+#map .br-pale{stroke:#fff;stroke-opacity:.85}#map .br-deep{stroke:#1c0b30;stroke-opacity:.5}
+#map rect.br-age{x:-10px;y:-10px;width:2860px;height:412px}
+#map:not(.dim) .p.br-low:not(:hover):not(.on):not(:focus-visible) text{fill:#0b0316}
+/* the soft spots under the pictures. They're solid, and the group is see-through, so two that meet don't get brighter */
+#map .br-spots{pointer-events:none;opacity:var(--br-spot)}#map .br-spots circle{fill:#fff}
+#map:not(.all) .br-k0,#map:not(.late) .br-l9{display:none}
+#sub:is(.dimmed,.one) .br-spots{opacity:.12}
+#map .bd{stroke:var(--edge);stroke-width:1.6}
+/* the arrows from one stream to another: yellow, in a dark casing */
+#map .br-case{fill:none;stroke:#2b1040;stroke-width:12;stroke-linecap:round;pointer-events:none}
+#map:not(.dim) .an .a{stroke:#fff06b;stroke-width:5.5}#map:not(.dim) .an:is(:hover,:focus-visible) .a{stroke:#fff}
+#map.dim .an:not(.on,.to) .br-case{stroke-opacity:0}
+#m{overflow:visible}#m path{stroke:#2b1040;stroke-width:3;paint-order:stroke;stroke-linejoin:round}
+/* the lettering of streams and schools stands up off the map. Schools are pale yellow, streams white */
+#map .name .br-sh{fill:#2b1040;stroke:#2b1040;translate:0 .085em;pointer-events:none}
+#map:not(.dim) .name.br-school:not(:hover,:focus-visible,.on) text:not(.br-sh){fill:#fff3a3}
+#map .name.name .br-sh.br-sh{fill:#2b1040;stroke:#2b1040}#map.dim #m path{stroke-opacity:0}
+#map.dim .name:not(.in) .br-sh{opacity:0}
+/* the lines out to the moments */
+#lm stop,.ln stop{stop-color:light-dark(#8a1f6b,#1c0b30)}.ln stop:not(:first-child){stop-color:light-dark(#d0418f,#ff8fb1)}
+#map.dim .a.lit,#map.dim .an.on .a{stroke-width:8}
+#lk .veil,.subveil .veil{fill:#2f0f4d;fill-opacity:calc(.76 - .12*var(--dk))}
+#map.dim :is(.p.to,.p.on,.p.hot,.name.on,.name.to,.name.hot,.p.in.x) text{stroke:#1c0b30}
+#map.dim.many .p.to text{stroke:none}
+#sub .band{stroke:var(--edge);stroke-width:5}
+#sub.one .band.lit{stroke:var(--gold);stroke-width:7}
+#sub .blab text{stroke:var(--plum)}
+#sub.dimmed :is(.q.to,.q.on,.q.hot,.blab.to) text{stroke:#1c0b30}
+@media screen{#scroll{background:var(--t1);box-shadow:3px 0 0 var(--edge)}}
+
+/* a name or a school springs up when it's pointed at, and pops when it's picked. The pictures keep their own movements.
+   Only the lettering inside is touched: index.html moves and sizes the groups around it itself */
+#map :is(.p,.name) text,#sub :is(.q,.blab) text{transform-box:fill-box;transform-origin:center}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+#map:not(.dim) :is(.p,.name) text,#sub .q text{transition:scale .16s cubic-bezier(.3,1.9,.5,1)}
+#map:not(.dim) .p:hover text,#sub .q:hover text{scale:1.13}
+#map:not(.dim) .name:hover text{scale:1.06}}
+@media(prefers-reduced-motion:no-preference){#map.dim :is(.p,.name).on:not(.in) text{animation:br-pick .42s cubic-bezier(.3,1.5,.5,1)}}
+
+/* the dates: a ruler in pink and gold */
+#axis span{font-weight:700}#axis .big{font-weight:800}
+#axis i,#axis i.alt{background:var(--pink);box-shadow:inset 0 0 0 1.5px var(--edge)}#axis i.alt{background:var(--gold)}
+#axis span::after{background:var(--edge)}
+&.night #axis span::after{background:var(--soft)}
+#axis span[data-y].on{text-decoration-color:var(--pink)}
+
+.map{scrollbar-color:var(--pink) var(--sky)}
+
+/* ---- buttons you can press ---- */
+:is(#zoom button,.corner button,#whole,#pill,#helpup,#close,#lnk,.takequiz,#prop button,#prop a.go1){transition:translate .08s,box-shadow .08s,filter .12s}
+@media(hover:hover){:is(#zoom button,.corner button,#whole,#pill,#helpup,.takequiz):not(:disabled):hover{filter:brightness(1.05);translate:0 -1px}}
+
+/* the row of controls comes apart into separate keys */
+#zoom{gap:7px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+#zoom :is(button,#plain,#sun,#ach){border:2.5px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 var(--edge);font-weight:800}
+#zoom #plain,#zoom #plain[aria-checked=true]{background:var(--t3)}#zoom #sun{background:var(--t5)}
+#zoom #fit{background:var(--t1)}#zoom #fit[aria-pressed=true]{background:var(--gold);color:var(--plum)}
+#zoom button:not(:disabled):active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#zoom button:disabled{opacity:1;color:color-mix(in srgb,var(--ink) 35%,var(--panel))}
+[role=switch] i{background:var(--panel);box-shadow:inset 0 0 0 2px var(--edge);width:36px;height:20px;border-radius:10px}
+[role=switch] i::after{background:var(--edge);left:4px;top:4px;width:12px;height:12px}
+&.night [role=switch] i{background:var(--deep)}&.night [role=switch] i::after{background:var(--soft)}
+[role=switch][aria-checked=true] i,&.night [role=switch][aria-checked=true] i{background:var(--pink)}
+[role=switch][aria-checked=true] i::after{left:20px;background:var(--plum)}
+
+.corner :is(#pill,#ach),#pill{border:2.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);background:var(--pink);color:var(--plum);font-weight:800}
+/* the Badges button fills up with gold as badges are earned */
+#ach#ach#ach{background:linear-gradient(90deg,var(--gold) var(--won,0%),#fff3cf var(--won,0%));color:var(--plum)}
+#ach .br-n{font-weight:800;font-variant-numeric:tabular-nums;font-size:.86em;padding:1px 7px;border-radius:9px;background:var(--plum);color:#fff3dc;line-height:1.35}
+#zoom #ach .br-n{font-size:10.5px;padding:0 4px}
+:is(.corner button,#pill,#whole):active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#whole{border:2.5px solid var(--edge);background:var(--gold);color:var(--plum);box-shadow:0 4px 0 var(--edge)}
+
+/* search */
+#tools{background:var(--panel)}
+.tools input,#fb select{border:2.5px solid var(--edge);border-radius:14px;background:var(--bg);color:var(--ink)}
+.sug{border:2.5px solid var(--edge);border-radius:16px;background:var(--panel);box-shadow:0 5px 0 var(--edge);overflow:hidden}
+.sug li{font-weight:700}.sug li[aria-selected=true]{background:var(--t1)}@media(hover:hover){.sug li:hover{background:var(--t3)}}
+
+/* the moments */
+#notes b{color:var(--ink)}#notes li.on b{color:var(--red)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#notes button{transition:translate .14s cubic-bezier(.3,1.9,.5,1)}#notes button:hover{translate:5px 0}}
+
+/* the foot of the page */
+#underquiz a.takequiz{border:2.5px solid var(--edge);border-radius:22px;background:var(--gold);color:var(--plum)!important;box-shadow:0 4px 0 var(--edge);font-size:20px;padding:13px 16px}
+#underquiz a.takequiz span{font-size:15.5px;font-weight:700}
+#underquiz a.takequiz:active,#helpup:active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#helpup{width:100%;min-height:46px;margin-top:14px;border:2.5px solid var(--edge);border-radius:16px;background:var(--t4);color:var(--ink);box-shadow:0 3px 0 var(--edge);font-size:16px;font-weight:800}
+footer .more li::before{width:13px;height:13px;box-shadow:inset 0 0 0 2px var(--edge);top:.28em}
+.how>div{border:2.5px solid var(--edge);border-radius:20px;background:var(--panel);box-shadow:0 5px 0 var(--edge)}
+
+/* ---- the box: the bright sheet that the thought experiments already had, for everything ---- */
+#info{--pg:var(--bg);--pn:var(--panel);--tx:var(--ink);--eg:var(--edge);--pk:var(--red);color:var(--tx);background:var(--faint),var(--bg);border:3px solid var(--edge);scrollbar-color:var(--edge) transparent}
+#info b{font-weight:800}
+#info #say{font-weight:500}#info #say>b:first-of-type{font-size:1.28em;line-height:1.1;letter-spacing:-.01em}
+#info :is(#close,#lnk:not([hidden])){border:2.5px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 var(--edge);font-weight:800;opacity:1}
+#info #close#close{background:var(--t2)}
+#info :is(#close,#lnk):active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#info #lnk.did{background:var(--t4)}
+#edge [data-d=se]::after{border-color:var(--edge)}
+#con a:not(.takequiz,.film,.badge),#say a,#byl button{text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--pink) 80%,transparent)}
+#con .w.hot,#info #con .w.hot{color:var(--red)}
+/* the kinds of link, dark enough to read on cream. On the map itself they keep their own colours */
+#con .t{--k:light-dark(#1b62c4,#86bdff)}#con .f{--k:light-dark(#157243,#74d69b)}#con .r{--k:light-dark(#c4203c,#ff8a8a)}#con .e{--k:light-dark(#7a35c0,#d7a8ff)}#con .m{--k:light-dark(#66507a,#c3b2da)}
+#con .fact,#con .quiz{padding:11px 14px;border:2.5px solid var(--edge);border-radius:16px;background:var(--t1);box-shadow:0 3px 0 var(--edge)}#con .fact{margin-bottom:12px!important}
+#con .fact b{color:var(--red)}
+#con .tell,#say .tell.new{border:2.5px solid var(--edge);border-radius:16px;background:var(--t5)}
+#con .films>b{color:var(--red);font-size:17px;font-weight:800}
+#con .film{border:2.5px solid var(--edge);border-radius:16px;background:var(--t3);box-shadow:0 3px 0 var(--edge);transition:translate .08s,box-shadow .08s}#con .film+.film{margin-top:10px;background:var(--t2)}#con .film+.film+.film{background:var(--t4)}
+#con .film:is(:hover,:focus-visible){background-color:color-mix(in srgb,var(--panel) 35%,var(--t3))}#con .film:active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#con .ft{font-weight:800}#con .fn{opacity:1;color:var(--soft);font-weight:500}
+#con .pl{background:var(--pink);box-shadow:inset 0 0 0 2px var(--edge)}#con .pl svg{fill:var(--plum)}
+#con .play.big{border:2.5px solid var(--edge);border-radius:16px;background:var(--t4);box-shadow:0 3px 0 var(--edge)}
+#con :is(.fl button,.vchips button,button.fold){border:2.5px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 var(--edge);font-weight:700}
+#con .fl li{margin-bottom:9px}#con .fl.wrap{gap:9px}
+#con .fl li:nth-child(5n+1) button{background:var(--t1)}#con .fl li:nth-child(5n+2) button{background:var(--t2)}#con .fl li:nth-child(5n+3) button{background:var(--t3)}#con .fl li:nth-child(5n+4) button{background:var(--t4)}#con .fl li:nth-child(5n) button{background:var(--t5)}
+#con .fl button:hover{background-color:var(--panel)}#con .fl span{opacity:.85}
+#con :is(.fl button,.vchips button,button.fold):active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#con .vchips button[aria-pressed=true]{background:var(--gold);color:var(--plum)}
+/* survey questions, as the quiz asks them */
+#con .op{min-height:50px;margin:0 0 10px;padding:9px 14px;border:2.5px solid var(--edge);border-radius:16px;box-shadow:0 3px 0 var(--edge);background-color:var(--t1);color:var(--ink);font-weight:700;transition:translate .08s,box-shadow .08s}
+#con .op:nth-child(5n+2){background-color:var(--t2)}#con .op:nth-child(5n+3){background-color:var(--t3)}#con .op:nth-child(5n+4){background-color:var(--t4)}#con .op:nth-child(5n){background-color:var(--t5)}
+#con .op:hover{filter:brightness(1.05)}#con .op:active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#con .poll:not(.shown) .op[aria-pressed=true],#con .shown .op[aria-pressed=true]{border-color:var(--edge);background-color:var(--ink);color:var(--bg)}
+#con .shown .op{background-image:linear-gradient(90deg,#8a6bbd55 var(--p,0%),transparent var(--p,0%))}#con .shown .op[aria-pressed=true]{background-image:linear-gradient(90deg,#a98bd077 var(--p,0%),transparent var(--p,0%))}
+#con .mine{color:var(--red);font-weight:800}
+#con .see,#info .takequiz{border:2.5px solid var(--edge);border-radius:16px;background:var(--pink);color:var(--plum)!important;box-shadow:0 4px 0 var(--edge);font-weight:800;transition:translate .08s,box-shadow .08s}
+#info .takequiz{background:var(--gold)}#con .see:active,#info .takequiz:active{translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#con .steps .next>.see{box-shadow:0 4px 0 var(--edge),0 0 0 8px var(--bg)}
+
+/* badges: medals on a violet ground, and grey shapes until they're earned. The pictures on them are the map's own */
+#con .bh{font-size:20px}#con .bh small{font-size:14px;font-weight:700;opacity:1;padding:2px 9px;border-radius:10px;background:var(--ink);color:var(--bg)}
+#con .badge>span:not(.disc){font-weight:700}
+#con .badge .disc{width:76px;height:76px;border:2.5px solid var(--edge);transition:translate .12s}
+#con .badge.got .disc{background:#6b1f7c;border-color:var(--edge);box-shadow:inset 0 0 0 4px var(--gold),0 4px 0 var(--edge)}
+#con .badge.got .disc svg{width:48px;height:42px}
+#con .badge.dark .disc{background:var(--t5);border-style:dashed}#con .badge.dark .disc svg{opacity:.45}&.night #con .badge.dark .disc svg{opacity:.8}
+#con .badge.dark>span:last-child{opacity:.8}
+#con .badge.secret .disc{border:2.5px dashed var(--edge);background:var(--t2);color:var(--ink)}
+&.night #con .badge:is(.dark,.secret) .disc{border-color:var(--soft)}
+@media(hover:hover){#con button.badge:hover .disc,#con a.badge:hover .disc{translate:0 -3px}}
+#info .unlocked{border:2.5px solid var(--edge)!important;border-radius:18px;background:#6b1f7c!important;color:#fff6e2;box-shadow:0 4px 0 var(--edge)}
+#info .unlocked .disc{border-color:var(--gold)}
+
+/* the form */
+#prop{border:3px solid var(--edge);background:var(--faint),var(--bg);box-shadow:0 8px 0 var(--edge)}
+#prop::backdrop{background:#1c0b30cc}
+#prop :is(textarea,.pf>input){border:2.5px solid var(--edge);border-radius:14px;background:var(--panel)}
+#prop .pm span{border:2.5px solid var(--edge);border-radius:14px;background:var(--panel);box-shadow:0 3px 0 var(--edge)}#prop .pm :checked+span{background:var(--gold);color:var(--plum);border-color:var(--edge);translate:0 3px;box-shadow:0 0 0 var(--edge)}
+#prop :is(.go1,.go2){border:2.5px solid var(--edge);border-radius:16px;box-shadow:0 4px 0 var(--edge);background:var(--pink);color:var(--plum)}#prop .go2{background:var(--panel);color:var(--ink)}
+#prop :is(.go1,.go2):active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
+#prop .px{background:var(--t2);border:2.5px solid var(--edge)}#prop .pn p{background:var(--panel)}
+
+/* ---- faces ---- */
+.br-coin .flip{position:absolute;inset:0;display:block}
+.br-coin .side{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c);border:3px solid var(--edge);box-sizing:border-box;box-shadow:inset 0 0 0 3px #ffffff8c}
+.br-coin .back{background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--c) 45%,#fff),var(--c))}
+.br-coin .front svg{position:relative}
+.br-coin .front~.back,.br-coin .over .front{visibility:hidden}.br-coin .over .back{visibility:visible}
+.br-coin .pop{position:absolute;inset:0;display:grid;place-items:center;font-size:.54em}
+.br-coin .a{display:block}
+.br-coin .pr{position:absolute;font-size:.24em;bottom:.42em}.br-coin .pr.r{right:.5em}.br-coin .pr.l{left:.5em}
+.br-coin .m-peek .pr{left:0;right:0;bottom:.05em;font-size:.36em;text-align:center}.br-coin .m-peek .pr.hat{transform:rotate(180deg)}.br-coin .m-peek .pop{clip-path:inset(0 0 .5em 0)}
+.br-coin .br-non{font-weight:800;color:var(--plum)}
+/* in the box: the coin, and what the emoji has to do with them, said in a bubble */
+#br-who{position:relative;min-height:106px;margin:2px 0 12px;padding:50px 0 3px 118px;box-sizing:border-box}
+#br-who[hidden],.br-pin[hidden]{display:none}
+#info #br-who button{position:absolute;left:0;top:0;width:100px;height:100px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 4px 0 var(--edge);font-size:100px;line-height:1;cursor:pointer;opacity:1}
+#info #br-who button:active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
+/* it starts under the two buttons in the corner, so that it always has the rest of the width */
+#br-who p{position:relative;margin:0;width:fit-content;padding:9px 13px;border:2.5px solid var(--edge);border-radius:16px;background:var(--panel);font-size:16px;line-height:1.3;font-weight:700;text-wrap:pretty;box-shadow:0 3px 0 var(--edge)}
+#br-who p::before{content:'';position:absolute;left:-10px;top:12px;width:15px;height:15px;border:2.5px solid var(--edge);border-width:0 0 2.5px 2.5px;background:var(--panel);rotate:45deg;border-radius:0 0 0 3px}
+/* on the map: over the name, like a pin */
+#scroll{position:relative}
+.br-pin{position:absolute;z-index:2;width:58px;height:58px;margin:-68px 0 0 -29px;font-size:58px;line-height:1;pointer-events:none;transform-origin:50% 115%}
+.br-pin::before{content:'';position:absolute;left:50%;bottom:-6px;width:16px;height:16px;margin-left:-8px;rotate:45deg;background:var(--gold);border:3px solid var(--edge);border-top-color:transparent;border-left-color:transparent;box-sizing:border-box}
+.br-pin::after{content:'';position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--edge),0 6px 14px #0007}
+.br-pin.low{margin-top:12px;transform-origin:50% -15%}.br-pin.low::before{bottom:auto;top:-6px;rotate:225deg}
+@media(prefers-reduced-motion:no-preference){.br-pin{animation:br-pin .5s cubic-bezier(.3,1.7,.5,1)}#br-who button,#br-who p{animation:br-pin .45s cubic-bezier(.3,1.6,.5,1) backwards}#br-who p{animation-delay:.08s}}
+@media(prefers-reduced-motion:reduce){.br-coin *{animation:none!important}}
+@media print{.br-coin{display:none!important}}
+
+/* ---- a computer ---- */
+@media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
+/* the title stands on the same band of colour as the quiz's sky, and the band rolls up with it */
+header::before{content:'';position:absolute;z-index:0;inset:0 0 -54px;background:var(--sky);border-bottom:3px solid var(--edge);transform:translateY(calc(var(--f,0)*-54px));transition:transform .25s;pointer-events:none}
+header .sub{font-weight:700}
+#axis i{width:10px}
+#tools{border:2.5px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge)}
+#zoom button,#zoom #plain,#zoom #sun{min-height:42px;border-left:2.5px solid var(--edge);border-top:2.5px solid var(--edge)}
+#zoom #in,#zoom #out{width:44px;padding:0;border-radius:50%}
+body #info#info.ppl>#br-who{max-width:44em;margin-inline:auto;zoom:1.2}#br-who{padding-top:40px}
+body #info#info.ppl{border-radius:24px;box-shadow:0 7px 0 var(--edge)}
+/* the strip that folds the moments away */
+header #rm,&.night header #rm{color:var(--plum);background:var(--t5);border-left:3px solid var(--edge)}
+header #rm:is(:hover,:focus-visible){background:var(--t2)}
+header #rm::before{content:'';position:absolute;right:3px;top:50%;width:34px;height:34px;margin-top:-17px;box-sizing:border-box;border:2.5px solid var(--edge);border-radius:50%;background:var(--pink);box-shadow:0 3px 0 var(--edge)}
+header #rm i{position:relative;width:11px;height:11px;border-width:3.5px 3.5px 0 0}
+@media(prefers-reduced-motion:reduce){header::before{transition:none}}
+@media(prefers-reduced-motion:no-preference){body #info#info.ppl{animation:br-in .34s cubic-bezier(.3,1.5,.5,1)}}
+}}
+
+/* ---- a phone ---- */
+@media(max-width:900px),(max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
+header.pad h1{background:var(--sky);box-shadow:0 3px 0 var(--edge)}
+header .sub{padding-top:12px;font-weight:700}
+#pill{border-radius:22px}
+header :is(#rm,#seek),&.night header :is(#rm,#seek){border:2.5px solid var(--edge);background:var(--pink);color:var(--plum);box-shadow:none}
+header #rm,&.night header #rm{background:var(--gold)}
+#tools{border-bottom:3px solid var(--edge);box-shadow:none}
+#zoom{gap:5px}#zoom button{min-height:42px;border-top:2.5px solid var(--edge)}
+#axis i,#axis i.alt{box-shadow:none;background:var(--pink);opacity:calc(1 - .74*var(--p,0))}#axis i.alt{background:#ffc53d;opacity:calc(1 - .84*var(--p,0))}
+#info#info{border-bottom:0;box-shadow:0 -4px 0 #0000,0 -10px 34px 4px #1c0b3080;border-radius:24px 24px 0 0}
+.map #notes::before{background:linear-gradient(to right,transparent,color-mix(in srgb,var(--bg) 90%,transparent) 40px)}
+#scroll{background:none;box-shadow:none}
+}
+}
+
+@keyframes br-pick{0%{scale:.8}55%{scale:1.24}100%{scale:1}}
+@keyframes br-pin{from{opacity:0;scale:.2}}
+@keyframes br-in{from{opacity:0;transform:translateY(-22px)}}
+/* confetti: a few pieces where something is picked, and a shower when a badge is won */
+.br-fx{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden;contain:strict}
+.br-fx i{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px;box-shadow:inset 0 0 0 1.5px #2b1040;will-change:transform,opacity}
+.br-fx i:nth-child(3n){border-radius:50%}.br-fx i:nth-child(3n+1){border-radius:3px}.br-fx i:nth-child(3n+2){width:15px;height:7px;border-radius:4px}
+@media print{.br-fx{display:none}}

@@ -3,7 +3,7 @@
 <iframe id="f"></iframe><div><textarea id="cmd" aria-label="cmd"></textarea><button id="go">Run</button><pre id="out" role="status">ready</pre></div>
 <script>
 const F=document.getElementById('f'),O=document.getElementById('out'),wait=ms=>new Promise(r=>setTimeout(r,ms)),med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];let W,D;const R=[],say=t=>{R.push(typeof t==='string'?t:JSON.stringify(t));O.textContent=R.slice(-60).join('\n')},$=q=>D.querySelector(q),$$=q=>[...D.querySelectorAll(q)];
-const open_=(ref,h='')=>new Promise(r=>{F.onload=async()=>{W=F.contentWindow;D=F.contentDocument;await wait(1500);r()};F.src=new URL('../'+ref+'/index.html?'+Math.random()+h,location.href)});
+const open_=(ref,h='')=>new Promise(r=>{F.onload=async()=>{W=F.contentWindow;D=F.contentDocument;await wait(1500);r()};F.src=new URL('v/'+ref+'/index.html?'+Math.random()+h,location.href)});
 const run=async()=>{O.textContent='running';R.length=0;try{const v=await(0,eval)('(async()=>{'+document.getElementById('cmd').value+'\n})()');if(v!==undefined)say(v);say('DONE')}catch(e){say('ERR '+e.stack)}};
 
 document.getElementById('go').onclick=run;document.getElementById('cmd').addEventListener('input',e=>{if(e.target.value.endsWith('//go'))run()});
@@ -18,5 +18,9 @@ const drag=async(n=40)=>{const I=$('#info'),r=I.getBoundingClientRect(),y0=Math.
 const go=async n=>{const g=$(`#map .p[data-n="${n}"]`);g.scrollIntoView({block:'center',inline:'center'});await wait(400);const r=g.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerType:'touch',view:W};g.dispatchEvent(new W.PointerEvent('pointerdown',o));g.dispatchEvent(new W.PointerEvent('pointerup',o));(g.querySelector('text')||g).dispatchEvent(new W.MouseEvent('click',o))};
 const detail=async(steps=8)=>{for(let i=0;i<steps&&($('#plain').hidden||i<steps&&steps<8);i++){$('#in').click();await wait(400)}if($('#plain').getAttribute('aria-checked')!=='true'){$('#plain').click();await wait(1500)}};
 const css=(t)=>{const e=D.createElement('style');e.textContent=t;D.head.append(e);return e};
+
+const marks=k=>{const M=W.__M.map((m,i,a)=>[m[0]+':'+m[1],m[2]-(i?a[i-1][2]:0),m[2]]);return[...M].sort((a,b)=>b[1]-a[1]).slice(0,k).map(m=>m[0]+' '+m[1].toFixed(0)+' @'+m[2].toFixed(0)).join('\n')};
+const load1=async ref=>{const u=new URL('v/'+ref+'/index.html',location.href).href;F.src='about:blank';await wait(300);const p=new Promise(r=>F.onload=r);F.src=u;await p;W=F.contentWindow;D=F.contentDocument;const n=W.performance.getEntriesByType('navigation')[0];const a=performance.now();for(let i=0;i<12;i++)await frame();const settle=W.performance.now();await wait(600);return{resp:n.responseEnd,dcl0:n.domContentLoadedEventStart,dcl:n.domContentLoadedEventEnd,load:n.loadEventEnd,settle}};
+const loads=async(V,N)=>{const A={};for(let i=0;i<N;i++)for(const v of V)(A[v]||=[]).push(await load1(v));for(const v in A)for(const k in A[v][0])say(v+' '+k+' '+A[v].map(x=>x[k]|0).join(' ')+'  med '+(med(A[v].map(x=>x[k]))|0))};
 const big=k=>{F.style.transformOrigin='0 0';F.style.transform=k===1?'':`scale(${k})`};
 </script>
