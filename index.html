@@ -2843,7 +2843,7 @@ const since=on=>{layers(all,on);if(on){clear();const u=svg.querySelector('.unk')
  draw();new MutationObserver(draw).observe(svg.querySelector('.s:not(.lt)'),{attributeFilter:['d','fill']});new MutationObserver(()=>was===late?dim():draw()).observe(svg,{attributeFilter:['class']})}
 // the bottom edge unrolls like a blind, and rolls back up
 let rolling=false;const roll=(down,end=()=>{})=>{const G=[svg.querySelector('.unk'),svg.querySelector('rect.nt[fill^=url]')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,E=H1-H0;
- if(down){const b=svg.getBoundingClientRect(),foot=innerHeight-cover_(),d=Math.min(b.bottom+$('qm').offsetHeight-foot,b.top+HM*K-70);if(d>0)upDown().scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+ if(down){const b=svg.getBoundingClientRect(),foot=innerHeight-cover_(),d=Math.min(b.bottom+$('qm').offsetHeight-foot,b.top+HM*K-70);if(d>0||PH()&&d<0)upDown().scrollBy({top:d,behavior:calm?'auto':'smooth'})}
  if(calm){end();return}rolling=true;let t0=0;
  const put=k=>{$('tail').style.transform=$('qm').style.transform=k===null?'':`translateY(${E*(k-1)*K}px)`;for(const g of G)g.style.transform=k===null?'':`translateY(${E*k}px)`;svg.style.clipPath=k===null?'':`inset(0 0 ${(1-k)*E/H1*100}% 0)`},step=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/520),k=u*u*(3-2*u);if(u<1){put(down?k:1-k);requestAnimationFrame(step)}else{rolling=false;end();put(null)}};
  put(down?0:1);requestAnimationFrame(step)};
@@ -5781,4 +5781,20 @@ html:not(.poster) footer .more a{font-weight:700;text-decoration-thickness:1px;t
 #prop :is(.pd,.pt) p+p{margin-top:10px}@media(max-width:560px){#prop{width:100vw;height:100dvh;max-height:none;border-radius:0}#prop form{padding:18px 16px 28px}#prop .px{margin-right:-6px}#prop .pb>*{flex:1 1 100%}}
 @media print{#prop{display:none}}
 </style>
-</body></html>
+<script>addEventListener('load',()=>setTimeout(async()=>{const q=new URLSearchParams(location.search),r=(q.get('run')||'').split(','),w=t=>new Promise(k=>setTimeout(k,t));
+for(const e of [document.getElementById('axis'),document.querySelector('footer'),document.getElementById('map'),document.getElementById('notes')])e?.setAttribute('aria-hidden','true');
+for(const x of r){const [a,b]=x.split(':');
+ if(a==='wait')await w(+b);
+ if(a==='all'){localStorage.setItem('philo-badges',JSON.stringify("demon twin notebook zombie ship heap euthyphro room mary black violinist pond experience newcomb barns nonidentity teleport addition bodyswap beauty whereami future quiz20 quizpp dates borders detail today moment survey streams".split(' ')))}
+ if(a==='none')localStorage.removeItem('philo-badges');
+ if(a==='badges')document.getElementById('ach').click();
+ if(a==='scroll')document.getElementById('info').scrollTop=+b;
+ if(a==='foot'){const m=document.querySelector('.map');m.scrollTop=1e6;scrollTo(0,document.getElementById('qm').getBoundingClientRect().top+scrollY-innerHeight*(+b||.6))}
+ if(a==='steps'){document.querySelector('#map .ic[data-t='+b+']').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1}));await w(900);for(let i=0;i<9;i++){const d=document.querySelectorAll('#con .steps .dot');if(i>=d.length-1)break;d[i].click();await w(200);document.querySelector('#con .steps .op').click();await w(200)}}
+ if(a==='dbg'){const st=document.createElement('style');st.textContent='#map *{pointer-events:visiblePainted!important}#qm,#tail,#tail *{pointer-events:none!important}';document.head.append(st);const o=new Set();for(let x=616;x<622;x+=.5)for(const y of[143.6,144,144.3])for(const e of document.elementsFromPoint(x,y))if(!e.matches('html,body,div,main,svg'))o.add(e.tagName+'.'+(e.getAttribute('class')||'')+'|'+(e.dataset.i||'')+'|'+(e.closest('g')?.getAttribute('class')||'')+'|'+(e.closest('g')?.dataset.t||e.closest('g')?.dataset.n||''));parent.document.title=('DBG '+[...o].join(';')).slice(0,190)}
+ if(a==='track'){const o=[],t0=performance.now(),S=window.scrollBy.bind(window),T=window.scrollTo.bind(window);window.scrollBy=(...q)=>{o.push('B'+Math.round(performance.now()-t0)+':'+(q[0]?.top??q[1])|0);o.push('by'+Math.round(q[0]?.top??q[1])+'@'+Math.round(performance.now()-t0));S(...q)};window.scrollTo=(...q)=>{o.push('to'+Math.round(q[0]?.top??q[1])+'@'+Math.round(performance.now()-t0));T(...q)};document.getElementById('qm').click();for(let i=0;i<14;i++){o.push(Math.round(scrollY)+'/'+Math.round(document.getElementById('qm').getBoundingClientRect().top));await w(110)}parent.document.title='T '+o.filter(Boolean).join(' ').slice(0,190)}
+ if(a==='see')document.querySelector(b)?.scrollIntoView({block:'center'});
+ if(a==='click')document.querySelector(b).click();
+ if(a==='tap'){const e=document.querySelector(b),R=e.getBoundingClientRect();e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:R.left+R.width/2,clientY:R.top+R.height/2}))}
+ await w(350)}
+document.title='ready'},600))</script></body></html>
