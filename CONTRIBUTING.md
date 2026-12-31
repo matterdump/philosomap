@@ -21,7 +21,7 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 
 ## Before you send a change
 
-1. Open `index.html` in a browser. Try a phone width, dark mode, and the years since 1990 (“Who comes next?”, the dark strip under the map).
+1. Open `index.html` in a browser. Try a phone width, dark mode, and the years since 1990 (the question mark in the dark at the foot of the map).
 2. Run `checks/scan-sensitive.sh`. It must say `clean`. It looks for private details that shouldn't be public.
 3. If you moved a name or a picture, run `checks/overlap.sh`. It takes a few minutes and needs Node, Playwright and an internet connection, because without the right font everything seems to touch. Some pictures already touch their neighbours, so compare with a run from before your change.
 4. If you moved, swapped or renamed someone in China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, redo that stream (`tools/streams/README.md`), or they'll be missing when it's opened. The same goes for anyone who stands in one of those five as a guest from another stream.
@@ -96,7 +96,7 @@ Search the file for the text in the second column. Some of these lines are very 
 - On a phone, the moments slide out and back as a finished picture too. The connecting lines on the map stay as they are until the slide is over, and the moving pictures hold still. Changing anything in the map on every frame makes it stutter.
 - Nothing on the map uses `clip-path` or `mask` inside a group that's see-through (`opacity`). Whenever anything on the page moves, even a blinking face or the box under a finger, the browser then works through all of them again, and a phone freezes. Cut the shape once, when it's drawn: `round()` in `bright/bright.js` does it for the spots. Lay a tint over a stream as a shape of its own with `fill-opacity`.
 - Nothing on the map is laid out while the page loads (`html.boot #map>*`). So start-up code can't measure a name or a picture with `getBBox` or `isPointInFill`: it gets nothing back. Read places from the drawing's own numbers, or wait for the page's `load` event.
-- The dark strip under the map, which opens the years since 1990, is the same height at any zoom (`--foot`), and it says in words what it opens. When it was drawn to the map's own scale it was a sliver on a phone, and people missed it.
+- The foot of the map, where the streams run on into the dark, is one large button that opens the years since 1990. It has only a question mark on it, on purpose: it shouldn’t be obvious or flashy, only make somebody wonder whether it can be tapped. It’s the same height at any zoom (`--foot`), because when it was drawn to the map’s own scale it was a sliver on a phone. The streams in it (`#tail`) are drawn by the page, straight down from where the map leaves them.
 - On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
 ## Rules for pictures
