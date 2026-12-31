@@ -31,7 +31,7 @@ body{background:var(--dots),var(--bg);color:var(--ink)}
 #map:not(.dim) .p.br-low:not(:hover):not(.on):not(:focus-visible) text{fill:#0b0316}
 /* the soft spots under the pictures. They're solid, and the group is see-through, so two that meet don't get brighter */
 #map .br-spots{pointer-events:none;opacity:var(--br-spot)}#map .br-spots path{fill:#fff}
-#map:not(.all) .br-k0,#map:not(.late) .br-l9{display:none}
+#map:not(.late) .br-l9{display:none}
 #sub:is(.dimmed,.one) .br-spots{opacity:.12}
 #map .bd{stroke:var(--edge);stroke-width:1.6}
 /* the foot of the map, where the streams run on into the dark */
