@@ -8,6 +8,7 @@ A thick dark outline, filled with a few soft, flat colours (the owner asked for 
 - **People** are still Sisyphus: a round gold head, a coloured body over a dark one, dark arms and legs. No faces, unless the story is about a face.
 - **Animals** are whole shapes with one eye. **Buildings** are the Frankfurt schoolhouse: gold front, cream side, red roof, sky windows.
 - **Dark things** that are the point of the story (the black swan, the raven) are filled with the outline colour, with cream or sky for their marks.
+- **A colour the story names** is that colour: the White Deer is white, the blue flower blue. The grue emerald's green and blue are stronger than the ten, because telling them apart is its point.
 - Writing under a picture stays as it is.
 
 ## How it's stored

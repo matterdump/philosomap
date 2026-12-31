@@ -82,9 +82,9 @@ def put(s):
             if isinstance(mo,str):new=mo.rstrip(',')
             else:
                 new=old
-                for x,y in mo:
-                    if y in new and x not in new.replace(y,''):continue
-                    assert x in new,(n,x[:60]);new=new.replace(x,y)
+                for *X,y in mo: # one or more old wordings, then the new one
+                    if y in new and not any(x in new.replace(y,'') for x in X):continue
+                    x=next((x for x in X if x in new),None);assert x,(n,X[0][:60]);new=new.replace(x,y)
             s=s[:m.start(1)]+new+s[z:]
     return s
 if __name__=='__main__':
