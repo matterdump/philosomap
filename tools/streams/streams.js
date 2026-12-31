@@ -18,7 +18,7 @@
  SHADE={other:['#fff 42%','#fff 0%','#000 10%','#fff 60%','#fff 20%'],china:['#fff 42%','#fff 0%','#e8963a 26%','#dba21f 48%','#fff 20%'],greek:['#fff 40%','#fff 0%','#8f7be6 30%','#4b73c8 42%','#fff 20%'],buddhism:['#fff 42%','#fff 0%','#ea7a35 38%','#f7dc62 50%','#fff 20%'],india:['#fff 42%','#fff 0%','#d6486a 24%','#f7b950 46%','#fff 20%'],islam:['#fff 42%','#fff 0%','#4a86d6 34%','#66c088 48%','#fff 20%']},
  mk=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p?.append(e);return e},calm=matchMedia('(prefers-reduced-motion:reduce)');
 for(const k in DATA){const d=DATA[k];d.LE=d.X.slice(0,-1);d.RE=d.X.slice(1)}
-let S=null,id=null,box_=null,spot_=null,veil_=null,people=new Map(),pics_=[],tails_=[],bands=[],before=null,anim=0,T_=0,mode_='';
+let S=null,id=null,box_=null,spot_=null,veil_=null,people=new Map(),pics_=[],tails_=[],bands=[],before=null,anim=0,T_=0,mode_='',ending=null;
 const pill=document.createElement('button');pill.id='whole';pill.type='button';pill.hidden=true;pill.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Whole map';pill.onclick=()=>{$('info').hidden=true;clear()};document.body.append(pill);
 // each band's edges at a moment between shut (its share of the stream as it is) and open
 const draw=t=>{T_=t;const st=S.st,n=S.nl.length;for(const b of bands){let L='',R='';for(let i=b.i0;i<=b.i1;i++){const l=S.LE[b.k][i],r=S.RE[b.k][i],a=S.LE[0][i],z=S.RE[bands.length-1][i],w=z-a||1,nl=S.nl[i],nw=S.nr[i]-nl,x=nl+(l-a)/w*nw,y=nl+(r-a)/w*nw,Y=i*st;L+=(L?'L':'M')+(x+(l-x)*t).toFixed(1)+' '+Y;R='L'+(y+(r-y)*t).toFixed(1)+' '+Y+R}b.p.setAttribute('d',L+R+'Z')}
@@ -80,15 +80,16 @@ const band_=i=>{const b=bands[i],g=GS.find(g=>g[0]===b.sch),l=L[b.sch];held(()=>
 SUB.home=home;
 const who_1=n=>{const p=people.get(n);if(DET(p.i)&&!all){layers(true,late);SUB.det=true}pins(true);held(()=>{last=el(p.i);person(last);el(p.i).classList.add('on');if(p.from){const c=$('con'),h=cat(c,'','At home in');chips(h,[[at_(p.from),()=>leave(()=>visit(el(p.i)))]]);c.prepend(h)}},p.i);look('who');sync();$('info').scrollTop=0;PH()?glide(p.g):centre(p.g)};
 const pic=n=>{const q=svg.querySelector(`:is(.ic,.dv)[data-t="${n}"]`);held(()=>{last=q;thing(q)});look('');const g=pics_.find(p=>p.n===n)?.g;if(g&&!PH())centre(g)};
-SUB.open=(k,top)=>{if(!DATA[k]||SUB.on||late&&!top&&SUB.y>HM)return;if(late)layers(all,false);SUB.on=k;before={fit,zoom,all,x:$('scroll').scrollLeft,y:PH()?scrollY:box.scrollTop};build(k);
+SUB.open=(k,top)=>{if(!DATA[k]||SUB.on||late&&!top&&SUB.y>HM)return;ending?.();if(late)layers(all,false);SUB.on=k;before={fit,zoom,all,x:$('scroll').scrollLeft,y:PH()?scrollY:box.scrollTop};build(k);
  veil_=mk('g',{class:'subveil'});lk.before(veil_);svg.append(box_);spot_.append(lk);svg.classList.add('subbed');svg.querySelectorAll(`.p[data-s="${k}"],.name[data-s="${k}"],.ic[data-s="${k}"],.dv.way[data-s="${k}"],.s[data-i="${k}"]`).forEach(e=>e.classList.add('tucked'));for(const p of people.values())if(p.from)el(p.i).classList.add('tucked');pins(true);draw(0);sync();list();look('');
  const lo=Math.min(...S.items.map(q=>q[2]-q[6]/2)),hi=Math.max(...S.items.map(q=>q[2]+q[6]/2)),sc=$('scroll'),ax=PH()?34:0,V=PH()?null:halves_(),vw=V?(V[1]-V[0])/2:sc.clientWidth-ax,z=Math.max(.3,Math.min(.72,(vw-(PH()?8:40))/(hi-lo+30))),r=svg.getBoundingClientRect(),midY=mid_(),v=(midY-r.top)/r.height;
  SUB.span=[lo,hi];slide(()=>{zoomTo(z);const q=svg.getBoundingClientRect(),s=sc.getBoundingClientRect(),want=hi-lo<=vw/K?(lo+hi)/2:S.focus;sc.scrollLeft+=q.left+want*K-(V?mid2_():s.left+ax+vw/2);if(top)upDown().scrollBy({top:q.top+S.top*K-top_()-(PH()?8:10),behavior:'instant'})},620);
  go(1,760);pill.hidden=false};
 SUB.shut=()=>{if(!SUB.on)return;const k=SUB.on,b=before,X=box_;SUB.on=null;usher();pill.hidden=true;look('');veil_.before(lk);veil_.remove();veil_=null;pins(false);
- const done=()=>{X.remove();svg.classList.remove('subbed');svg.querySelectorAll('.tucked').forEach(e=>e.classList.remove('tucked'));if(SUB.det&&!b.all&&!found){all=true;layers(false,late)}SUB.det=false};
+ // if another stream opens before this one has slid shut, it's put away at once
+ const done=ending=()=>{ending=null;cancelAnimationFrame(anim);X.remove();svg.classList.remove('subbed');svg.querySelectorAll('.tucked').forEach(e=>e.classList.remove('tucked'));if(SUB.det&&!b.all&&!found){all=true;layers(false,late)}SUB.det=false};
  box_=null;
- if(SUB.fast){cancelAnimationFrame(anim);done();return}
+ if(SUB.fast){done();return}
  slide(()=>{zoomTo(b.fit?0:b.zoom);$('scroll').scrollLeft=b.x},420);go(0,420,done)};
 // somebody, or a school, that lives in the open stream is shown where they are. Anything else shuts it first
 SUB.takes=g=>{if(!SUB.on||!g)return false;if(g.matches('.p')&&people.has(g.dataset.n)){who_1(g.dataset.n);return true}
