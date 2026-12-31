@@ -2683,7 +2683,7 @@ whereami:p=>{const Br=p.g(2),Bd=p.g(4,5),[w1,w2]=p.parts(3,0,1),bub=[].concat(p.
   for(const[el,x,y,k]of[[qv,150,80,up(u,.05,.14,.4,.47)],[qb,470,86,up(u,.53,.62,.9,.97)]])p.A(el,{x:0,y:0,transform:`translate(${x} ${f1(y-10*bmp(t*.9))}) scale(${(.6+.4*k).toFixed(3)})`,opacity:k*E})}]}
 });
 // a picture with no movement of its own rocks a little on its foot
-const rock=p=>{const w=p.g(...p.root.children),b=w.getBBox();return[1.1,u=>p.R(w,5*sin(TAU*2*u)*(1-u),b.x+b.width/2,b.y+b.height*.9)]};
+const rock=p=>{const w=p.g(...p.root.children),b=w.getBBox();return[1.1,u=>p.R(w,5*sin(TAU*2*u)*(1-u),b.x+b.width/2,b.y+b.height*.9),true]};
 const all=new Map(),on=new Set();let last=0;
 let held=false;const step=n=>{if(held){last=n;requestAnimationFrame(step);return}const dt=Math.min(.05,(n-last)/1e3||0);last=n;for(const p of on){if(p.hold){p.draw(.82,p.t,1,p);continue}p.t+=dt;const T=p.T;let u=T?fr(p.t/T):0,E=1;if(p.roll&&(p.end===null||p.t<p.end)){if(u<(p.pu??9))p.roll();p.pu=u}if(p.end!==null&&p.t>=p.end){u=0;E=1-(p.t-p.end)/.28}
   if(E<=0){on.delete(p);p.rest();continue}p.E=Math.min(E,p.t/.28);p.draw(u,p.end!==null&&p.t>=p.end&&T?p.end:p.t,p.E,p)}
