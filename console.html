@@ -4,7 +4,7 @@
 <script>
 const F=document.getElementById('f'),O=document.getElementById('out'),wait=ms=>new Promise(r=>setTimeout(r,ms)),med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];let W,D;const R=[],say=t=>{R.push(typeof t==='string'?t:JSON.stringify(t));O.textContent=R.slice(-60).join('\n')},$=q=>D.querySelector(q),$$=q=>[...D.querySelectorAll(q)];
 const open_=(ref,h='')=>new Promise(r=>{F.onload=async()=>{W=F.contentWindow;D=F.contentDocument;await wait(1500);r()};F.src=new URL('../'+ref+'/index.html?'+Math.random()+h,location.href)});
-const run=async()=>{O.textContent='running';R.length=0;try{const v=await(0,eval)('(async()=>{'+document.getElementById('cmd').value+'})()');if(v!==undefined)say(v);say('DONE')}catch(e){say('ERR '+e.stack)}};
+const run=async()=>{O.textContent='running';R.length=0;try{const v=await(0,eval)('(async()=>{'+document.getElementById('cmd').value+'\n})()');if(v!==undefined)say(v);say('DONE')}catch(e){say('ERR '+e.stack)}};
 
 document.getElementById('go').onclick=run;document.getElementById('cmd').addEventListener('input',e=>{if(e.target.value.endsWith('//go'))run()});
 const tch=(t,el,x,y)=>{const T=new W.Touch({identifier:1,target:el,clientX:x,clientY:y});el.dispatchEvent(new W.TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchend'?[]:[T],changedTouches:[T],targetTouches:t==='touchend'?[]:[T]}))};
