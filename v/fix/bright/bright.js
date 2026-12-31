@@ -42,9 +42,9 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
    if(P.length>4){for(let i=0;i<P.length;i+=2)d+=(i?'L':'M')+f(P[i])+' '+f(P[i+1]);d+='z'}}
   return d};
 
- // the spots. Each is as big as its picture, stays inside the picture's stream, and lies under the names. fit() finds the middle of a picture from the clear box it starts with
- const ROOM=1.2,fit=g=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
-  const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);return[q.x,q.y,Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*ROOM]};
+ // the spots. They come in one size on the map, with a smaller one for the small pictures of the Detail view and a tiny one for the tiniest, and a wide picture sticks out past its spot. Each stays inside its picture's stream and lies under the names. fit() finds the middle of a picture, and which size it is, from the clear box it starts with
+ const SIZES=[[22,13],[42,32],[1/0,62]],fit=g=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
+  const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);const big=Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*1.2;return[q.x,q.y,SIZES.find(([upto])=>big<upto)[1]]};
  const spots=[],beds=rims.map(r=>{const g=extra('g','br-spots');r.before(g);return g}),inside=new Map();
  // the ages: the Axial Age and the Enlightenment are paler than the streams they cross, and Dark Times is deeper. [its shape, the colour laid over, how much of it]. bright.css draws them from the same numbers
  const SPOT=.34,AGES=[[map.querySelector('rect.nt'),'#fffdf2',.55],[$('sh-lumieres'),'#fffdf2',.64],[$('sh-dark'),'#1c0b30',.29]];map.style.setProperty('--br-spot',SPOT);
