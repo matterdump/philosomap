@@ -5510,7 +5510,7 @@ const periods=(b,now)=>{if(b===of_&&tint&&!now)return;of_=b;at=-1;tint?.remove()
  // each band is cut to the stream's own shape here, once, so nothing has to be clipped while the map moves
  const near=(E,y)=>{const t=Math.max(0,Math.min(E.length-1.001,y/S.st)),i=Math.floor(t);return E[i]+(E[i+1]-E[i])*(t-i)},cut=(y0,y1)=>{const Y=[y0];for(let y=(Math.floor(y0/S.st)+1)*S.st;y<y1;y+=S.st)Y.push(y);Y.push(y1);return'M'+Y.map(y=>near(A,y).toFixed(1)+' '+y.toFixed(1)).join('L')+'L'+Y.reverse().map(y=>near(Z,y).toFixed(1)+' '+y.toFixed(1)).join('L')+'Z'};
  const whole=extent(b);col.style.setProperty('--c',fill);
- P_.forEach((q,i)=>{const y0=Math.max(q[1],whole.t),y1=Math.min(q[2],whole.u);mk('path',{class:i%2?'pdk':'plt',d:y1>y0?cut(y0,y1):''},tint);
+ P_.forEach((q,i)=>{const y0=Math.max(q[1],whole.t),y1=Math.min(q[2],whole.u);mk('path',{class:i%2?'pdk':'plt',d:y1>y0?cut(!i&&y0-whole.t<160?whole.t:y0,i===P_.length-1&&whole.u-y1<160?whole.u:y1):''},tint);
   const t=document.createElement('button');t.type='button';t.className=i%2?'pdk':'plt';t.y0=y0;t.y1=y1;t.title=q[0]+', '+q[3];t.innerHTML='<span></span>';t.firstChild.textContent=q[0];t.onclick=()=>at===i?b===null?home():band(nth(b)):era(b,i);col.append(t)});
  (box_.querySelector('.br-spots')||box_.querySelector('.bands')).after(tint);rule();mark_()};
 const inEra=(b,q)=>[...people.values()].filter(p=>(b===null||p.b===b)&&p.y0>=q[1]&&p.y0<q[2]);
