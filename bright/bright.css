@@ -22,7 +22,19 @@ body{background:var(--dots),var(--bg);color:var(--ink)}
 #map .s:focus-visible{stroke:#fff;stroke-width:8}
 #map:not(.dim) .p:not(:hover):not(.on):not(:focus-visible) text{fill:light-dark(#2b1040,#150a26)}
 #map:not(.dim) :is(.name,.axl):not(:hover,:focus-visible,.on) text{stroke:light-dark(#2b1040,#fffdf6)}
-#map .an:not(:hover,:focus-visible,.on) .a{stroke-width:5}
+#map .br-rim{pointer-events:none}#map .br-rim path{fill:none;stroke:#fff;stroke-width:19;stroke-opacity:.42;stroke-linejoin:round}#map .br-rim rect{fill-opacity:.15}
+#map .bd{stroke:var(--edge);stroke-width:1.6}
+/* the arrows from one stream to another: yellow, in a dark casing */
+#map .br-case{fill:none;stroke:#2b1040;stroke-width:12;stroke-linecap:round;pointer-events:none}
+#map:not(.dim) .an .a{stroke:#fff06b;stroke-width:5.5}#map:not(.dim) .an:is(:hover,:focus-visible) .a{stroke:#fff}
+#map.dim .an:not(.on,.to) .br-case{stroke-opacity:0}
+#m{overflow:visible}#m path{stroke:#2b1040;stroke-width:3;paint-order:stroke;stroke-linejoin:round}
+/* the lettering of streams and schools stands up off the map. Schools are pale yellow, streams white */
+#map .name .br-sh{fill:#2b1040;stroke:#2b1040;translate:0 .085em;pointer-events:none}
+#map:not(.dim) .name.br-school text:not(.br-sh){fill:#fff3a3}
+#map.dim .name:not(.in) .br-sh{opacity:0}
+/* the lines out to the moments */
+#lm stop,.ln stop{stop-color:light-dark(#8a1f6b,#1c0b30)}.ln stop:not(:first-child){stop-color:light-dark(#d0418f,#ff8fb1)}
 #map.dim .a.lit,#map.dim .an.on .a{stroke-width:8}
 #lk .veil,.subveil .veil{fill:#2f0f4d;fill-opacity:calc(.76 - .12*var(--dk))}
 #map.dim :is(.p.to,.p.on,.p.hot,.name.on,.name.to,.name.hot,.p.in.x) text{stroke:#1c0b30}
@@ -156,6 +168,34 @@ footer .more li::before{width:13px;height:13px;box-shadow:inset 0 0 0 2px var(--
 #prop :is(.go1,.go2):active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
 #prop .px{background:var(--t2);border:2.5px solid var(--edge)}#prop .pn p{background:var(--panel)}
 
+/* ---- faces ---- */
+.br-coin .flip{position:absolute;inset:0;display:block}
+.br-coin .side{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--c);border:3px solid var(--edge);box-sizing:border-box;box-shadow:inset 0 0 0 3px #ffffff8c}
+.br-coin .back{background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--c) 45%,#fff),var(--c))}
+.br-coin .front svg{position:relative}
+.br-coin .front~.back,.br-coin .over .front{visibility:hidden}.br-coin .over .back{visibility:visible}
+.br-coin .pop{position:absolute;inset:0;display:grid;place-items:center;font-size:.54em}
+.br-coin .a{display:block}
+.br-coin .pr{position:absolute;font-size:.24em;bottom:.42em}.br-coin .pr.r{right:.5em}.br-coin .pr.l{left:.5em}
+.br-coin .m-peek .pr{left:0;right:0;bottom:.05em;font-size:.36em;text-align:center}.br-coin .m-peek .pr.hat{transform:rotate(180deg)}.br-coin .m-peek .pop{clip-path:inset(0 0 .5em 0)}
+.br-coin .br-non{font-weight:800;color:var(--plum)}
+/* in the box: the coin, and what the emoji has to do with them, said in a bubble */
+#br-who{display:flex;align-items:center;gap:20px;min-height:104px;margin:2px 0 12px;box-sizing:border-box}
+#br-who[hidden],.br-pin[hidden]{display:none}
+#info #br-who button{position:relative;flex:none;width:100px;height:100px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 4px 0 var(--edge);font-size:100px;line-height:1;cursor:pointer;opacity:1}
+#info #br-who button:active{translate:0 3px;box-shadow:0 1px 0 var(--edge)}
+#br-who p{position:relative;margin:0;padding:9px 13px;border:2.5px solid var(--edge);border-radius:16px;background:var(--panel);font-size:16px;line-height:1.3;font-weight:700;text-wrap:pretty;box-shadow:0 3px 0 var(--edge)}
+#br-who p::before{content:'';position:absolute;left:-10px;top:50%;width:15px;height:15px;margin-top:-8px;border:2.5px solid var(--edge);border-width:0 0 2.5px 2.5px;background:var(--panel);rotate:45deg;border-radius:0 0 0 3px}
+/* on the map: over the name, like a pin */
+#scroll{position:relative}
+.br-pin{position:absolute;z-index:2;width:66px;height:66px;margin:-76px 0 0 -33px;font-size:66px;line-height:1;pointer-events:none;transform-origin:50% 115%}
+.br-pin::before{content:'';position:absolute;left:50%;bottom:-6px;width:16px;height:16px;margin-left:-8px;rotate:45deg;background:var(--gold);border:3px solid var(--edge);border-top-color:transparent;border-left-color:transparent;box-sizing:border-box}
+.br-pin::after{content:'';position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--edge),0 6px 14px #0007}
+.br-pin.low{margin-top:12px;transform-origin:50% -15%}.br-pin.low::before{bottom:auto;top:-6px;rotate:225deg}
+@media(prefers-reduced-motion:no-preference){.br-pin{animation:br-pin .5s cubic-bezier(.3,1.7,.5,1)}#br-who button,#br-who p{animation:br-pin .45s cubic-bezier(.3,1.6,.5,1) backwards}#br-who p{animation-delay:.08s}}
+@media(prefers-reduced-motion:reduce){.br-coin *{animation:none!important}}
+@media print{.br-coin{display:none!important}}
+
 /* ---- a computer ---- */
 @media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
 /* the title stands on the same band of colour as the quiz's sky, and the band rolls up with it */
@@ -165,6 +205,7 @@ header .sub{font-weight:700}
 #tools{border:2.5px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge)}
 #zoom button,#zoom #plain,#zoom #sun{min-height:42px;border-left:2.5px solid var(--edge);border-top:2.5px solid var(--edge)}
 #zoom #in,#zoom #out{width:44px;padding:0;border-radius:50%}
+body #info#info.ppl>#br-who{max-width:44em;margin-inline:auto;zoom:1.2}
 body #info#info.ppl{border-radius:24px;box-shadow:0 7px 0 var(--edge)}
 /* the strip that folds the moments away */
 header #rm,&.night header #rm{color:var(--plum);background:var(--t5);border-left:3px solid var(--edge)}
@@ -192,6 +233,7 @@ header #rm,&.night header #rm{background:var(--gold)}
 }
 
 @keyframes br-pick{0%{scale:.8}55%{scale:1.24}100%{scale:1}}
+@keyframes br-pin{from{opacity:0;scale:.2}}
 @keyframes br-in{from{opacity:0;transform:translateY(-22px)}}
 /* confetti: a few pieces where something is picked, and a shower when a badge is won */
 .br-fx{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden;contain:strict}

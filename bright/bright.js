@@ -2,12 +2,21 @@
 {const map=document.getElementById('map'),$=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)');
 
 // ---- brighter streams. Each colour in index.html has a brighter one here. A colour that isn't listed is left as it is
-const BRIGHT={'#f8d766':'#ffdc4a','#f3b144':'#ffb52e','#ec8548':'#ff8a45','#52b0b8':'#3cc4c4','#82a4e2':'#86b2ff','#c8b6a1':'#e0c3a0','#aba4ec':'#b5a5ff','#cda9ea':'#dda9ff','#e790c9':'#ff96d6','#f07b90':'#ff7a9c','#f4a58f':'#ffab8f','#ea6d59':'#ff6f59','#5596da':'#57a5f7','#8ac9ea':'#86d6ff','#74cb9b':'#62dba0','#a6d57a':'#aee56c','#dc9f6d':'#f0a762','#d6c878':'#ecd96a'};
+const BRIGHT={'#f8d766':'#ffd93b','#f3b144':'#ffab24','#ec8548':'#ff7d3f','#52b0b8':'#2fcfbd','#82a4e2':'#7aaaff','#c8b6a1':'#f3cfa0','#aba4ec':'#b79bff','#cda9ea':'#e3a3ff','#e790c9':'#ff92de','#f07b90':'#ff7099','#f4a58f':'#ffa684','#ea6d59':'#ff6554','#5596da':'#4fa0ff','#8ac9ea':'#80dcff','#74cb9b':'#52de98','#a6d57a':'#b5ee5c','#dc9f6d':'#ffab52','#d6c878':'#ffe469'};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
 // the pictures' cut-outs are filled with the colour behind them (--h), which is paler or darker where an age crosses the stream. The same step is made from the new colour
 const near=(h,base)=>{const a=rgb(h),b=rgb(base),n=rgb(BRIGHT[base]);return hex(a.map((v,i)=>v>=b[i]?n[i]+(255-n[i])*(255-b[i]?(v-b[i])/(255-b[i]):0):n[i]*(b[i]?v/b[i]:1)))};
 const base={};for(const s of map.querySelectorAll('.s')){const c=(s.getAttribute('fill')||'').toLowerCase();if(!BRIGHT[c])continue;base[s.dataset.i]=c;s.setAttribute('fill',BRIGHT[c]);s.style.setProperty('--c',BRIGHT[c])}
 for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))for(const k of['--h','--c']){const h=e.style.getPropertyValue(k).trim().toLowerCase();if(!/^#[0-9a-f]{6}$/.test(h))continue;const b=BRIGHT[h]?h:base[e.dataset.s];if(b)e.style.setProperty(k,near(h,b))}
+
+// ---- the map's own dress: a pale rim along every edge, big soft dots like the quiz's page, arrows with a dark casing, and lettering that stands up off the page.
+// All of it is extra shapes that can't be tapped, drawn from the ones already there. Nothing moves and no picture is touched
+{const NS='http://www.w3.org/2000/svg',mk=(t,a,up)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);up?.append(e);return e};
+ const edges=[...map.querySelectorAll('.bd')],runs=[];for(const e of edges){const last=runs.at(-1);if(last&&last.at(-1).nextElementSibling===e)last.push(e);else runs.push([e])}
+ const tile=mk('pattern',{id:'br-dots',width:460,height:520,patternUnits:'userSpaceOnUse'});for(const[x,y,r]of[[70,80,44],[300,40,16],[210,210,24],[400,250,52],[90,340,14],[250,430,36],[420,470,12]])mk('circle',{cx:x,cy:y,r,fill:'#fff'},tile);
+ runs.forEach((run,n)=>{const g=mk('g',{class:'br-rim'});if(!n){g.append(tile);mk('rect',{x:0,y:0,width:2840,height:4398,fill:'url(#br-dots)'},g)}else mk('rect',{x:0,y:4398,width:2840,height:1324,fill:'url(#br-dots)'},g);for(const e of run)mk('path',{d:e.getAttribute('d')},g);run[0].before(g)});
+ for(const a of map.querySelectorAll('.an .a'))a.before(mk('path',{class:'br-case',d:a.getAttribute('d')}));
+ for(const g of map.querySelectorAll('.name')){if(typeof L!=='undefined'&&!L[g.dataset.l]?.[0])g.classList.add('br-school');for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');g.prepend(c)}}}
 
 // ---- confetti
 const HUES=['#ff7a9c','#ffd36b','#6fe0c3','#8fcaff','#b79bff','#ff9d5c'];let layer=null;
@@ -25,4 +34,42 @@ $('scroll').addEventListener('click',e=>{if(!from||Math.hypot(e.clientX-from[0],
  b.addEventListener('click',()=>setTimeout(()=>{const t=[...document.querySelectorAll('#con .bh small')].map(e=>/(\d+)\D+(\d+)\s*$/.exec(e.textContent)).filter(Boolean).reduce((a,m)=>a+ +m[2],0);if(t)of=t;show()}));
  const check=()=>{const k=have();show();if(k>was){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y,16,90,900);burst(innerWidth/2,innerHeight*.38,46,Math.min(innerWidth,innerHeight)*.42,1500);if(!calm.matches)b.animate([{rotate:'0deg',scale:1},{rotate:'-7deg',scale:1.12},{rotate:'6deg',scale:1.12},{rotate:'-3deg',scale:1.05},{rotate:'0deg',scale:1}],{duration:700,easing:'ease-out'})}was=k};
  document.addEventListener('ach',()=>setTimeout(check));addEventListener('storage',check);addEventListener('focus',show);show()}
+
+// ---- faces. Whoever is picked shows up as a coin in the box, with the quiz's portrait on one side and their emoji on the other, and as a small one over their name on the map.
+// portraits/ holds what this needs, made from the quiz by portraits/refresh.py. It is only fetched once somebody is about to be picked
+{const here=document.currentScript.src,I=$('info'),S=$('scroll'),got={};
+ const load=f=>got[f]||=new Promise((ok,no)=>{const e=document.createElement(f.endsWith('css')?'link':'script');e.onload=ok;e.onerror=()=>{delete got[f];e.remove();no()};if(e.rel!==undefined&&f.endsWith('css')){e.rel='stylesheet';e.href=new URL('portraits/'+f,here)}else e.src=new URL('portraits/'+f,here);document.head.append(e)});
+ const fetch_=()=>Promise.all([load('people.js'),load('moves.css')]).then(()=>{load('faces.js').catch(()=>{})});
+ for(const ev of['pointerdown','keydown'])S.addEventListener(ev,e=>{if(e.target.closest?.('.p,.q'))fetch_().catch(()=>{})},{capture:true,passive:true});
+
+ const box=document.createElement('div'),pin=document.createElement('div');box.id='br-who';box.className='br-coin';box.hidden=true;$('say').before(box);pin.className='br-coin br-pin';pin.setAttribute('aria-hidden','true');pin.hidden=true;S.append(pin);
+ let who=null,flip=null,turnT=0;
+ const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+ // the emoji side, as the quiz builds it: a/b are two emojis that take turns, and there can be a small one beside it
+ const emoji=i=>{const[e,m,extra]=i,[mo,look='']=m.split(' '),[a,b]=e.split('/'),P=extra?[...new Intl.Segmenter().segment(extra)].map(x=>x.segment):[];
+  return`<span class="side back m-${mo}"><span class="pop"><span class="mv em"><span class="a ${look}">${a}</span>${b?`<span class="b">${b}</span>`:''}</span></span>${P.map((x,n)=>`<span class="pr em ${n?'l':'r'}${x==='🎩'?' hat':''}">${x}</span>`).join('')}</span>`};
+ const turn=()=>{const b=flip;if(!b||b.busy||b.children.length<2)return;const swap=()=>b.classList.toggle('over');if(calm.matches){swap();return}
+  b.busy=true;b.animate({transform:['none','scaleX(0)']},{duration:200,easing:'ease-in'}).onfinish=()=>{swap();b.animate({transform:['scaleX(0)','none']},{duration:240,easing:'cubic-bezier(.3,1.6,.5,1)'}).onfinish=()=>b.busy=false}};
+ // by itself every few seconds, while it's in sight. A tap starts the wait again
+ const wait=()=>{clearInterval(turnT);turnT=setInterval(()=>{if(calm.matches||document.hidden||I.hidden||!flip?.isConnected)return;const r=flip.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)turn()},5000)};
+ const spot=n=>[...document.querySelectorAll('#sub .q')].find(g=>g.dataset.who===n)||[...map.querySelectorAll('.p')].find(g=>g.dataset.n===n);
+ const place=()=>{if(pin.hidden||!who)return;const g=spot(who),r=g?.getBoundingClientRect();if(!r?.width){pin.style.visibility='hidden';return}const o=S.getBoundingClientRect(),y=r.top-o.top+S.scrollTop,low=y<pin.offsetHeight+14;
+  pin.style.visibility='';pin.classList.toggle('low',low);pin.style.left=r.left+r.width/2-o.left+S.scrollLeft+'px';pin.style.top=(low?r.bottom-r.top+y:y)+'px'};
+ const settle=()=>{for(const t of[60,450,900,1700])setTimeout(place,t)};
+ const off=()=>{who=null;flip=null;box.hidden=pin.hidden=true;box.textContent=pin.textContent='';clearInterval(turnT)};
+ const meet=async n=>{who=n;const g=spot(n),i=map.querySelector(`.s[data-i="${g?.dataset.s||map.querySelector(`.p[data-n="${CSS.escape(n)}"]`)?.dataset.s}"]`),c=i?.getAttribute('fill')||'#ffd36b';box.style.setProperty('--c',c);pin.style.setProperty('--c',c);
+  try{await fetch_()}catch{if(who===n)off();return}if(who!==n||I.hidden)return;
+  const p=window.brightPeople[n],back=p?.[0]?emoji(p):`<span class="side back"><span class="pop br-non">${esc([...n.replace(/^[^\p{L}]+/u,'')][0]?.toUpperCase()||'?')}</span></span>`,name=p?.[4]||n,face=()=>window.brightFaces?.svg(name);
+  const front=f=>`<span class="side front">${f}</span>`,f=face();
+  box.innerHTML=`<button type="button"><span class="flip">${f?front(f)+back:back}</span></button>${p?.[3]?`<p>${esc(p[3])}</p>`:''}`;const b=box.firstChild;flip=b.firstChild;b.onclick=e=>{e.stopPropagation();if(flip.children.length>1){turn();wait()}else{const h=flip.innerHTML;flip.innerHTML=h}};
+  const label=()=>b.setAttribute('aria-label',flip.children.length>1?'Turn the picture over':'Play the picture again');label();box.hidden=false;
+  pin.innerHTML=`<span class="flip">${f?front(f):back}</span>`;pin.hidden=false;place();settle();wait();
+  // the portraits are the big file. Until they're here the emoji holds the place, and then the coin turns over
+  if(!f)load('faces.js').then(()=>{const f=face();if(who!==n||!f||!flip)return;flip.insertAdjacentHTML('afterbegin',front(f));flip.classList.add('over');label();turn();wait();pin.firstChild.innerHTML=front(f)}).catch(()=>{})};
+ document.addEventListener('view',e=>{const k=e.detail||'';if(k.startsWith('p:')){if(k.slice(2)!==who||box.hidden)meet(k.slice(2));else settle()}else off()});
+ new MutationObserver(()=>{if(I.hidden)off()}).observe(I,{attributeFilter:['hidden']});
+ new ResizeObserver(place).observe(map);new MutationObserver(settle).observe(map,{attributeFilter:['class','viewBox']});
+ // they blink, each in its own time, and now and then light catches somebody's glasses
+ const wink=(e,twice)=>{e.classList.add('shut');setTimeout(()=>{e.classList.remove('shut');if(twice)setTimeout(wink,160,e)},130)};
+ const blink=()=>{if(who&&!calm.matches&&!document.hidden){for(const e of document.querySelectorAll('.br-coin .ey'))wink(e,Math.random()<.15);if(Math.random()<.3)for(const e of document.querySelectorAll('.br-coin .gl')){e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1000)}}setTimeout(blink,1800+Math.random()**2*6000)};blink()}
 }
