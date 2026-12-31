@@ -85,7 +85,7 @@ SUB.open=(k,top)=>{if(!DATA[k]||SUB.on||late&&!top&&SUB.y>HM)return;ending?.();i
  veil_=mk('g',{class:'subveil'});lk.before(veil_);svg.append(box_);spot_.append(lk);svg.classList.add('subbed');svg.querySelectorAll(`.p[data-s="${k}"],.name[data-s="${k}"],.ic[data-s="${k}"],.dv.way[data-s="${k}"],.s[data-i="${k}"]`).forEach(e=>e.classList.add('tucked'));for(const p of people.values())if(p.from)el(p.i).classList.add('tucked');pins(true);draw(0);sync();list();look('');
  const lo=Math.min(...S.items.map(q=>q[2]-q[6]/2)),hi=Math.max(...S.items.map(q=>q[2]+q[6]/2)),sc=$('scroll'),ax=PH()?34:0,V=PH()?null:halves_(),vw=V?(V[1]-V[0])/2:sc.clientWidth-ax,z=Math.max(.3,Math.min(.72,(vw-(PH()?8:40))/(hi-lo+30))),r=svg.getBoundingClientRect(),midY=mid_(),v=(midY-r.top)/r.height;
  SUB.span=[lo,hi];slide(()=>{zoomTo(z);const q=svg.getBoundingClientRect(),s=sc.getBoundingClientRect(),want=hi-lo<=vw/K?(lo+hi)/2:S.focus;sc.scrollLeft+=q.left+want*K-(V?mid2_():s.left+ax+vw/2);if(top)upDown().scrollBy({top:q.top+S.top*K-top_()-(PH()?8:10),behavior:'instant'})},620);
- go(1,760);pill.hidden=false};
+ go(1,760);pill.hidden=false;document.dispatchEvent(new CustomEvent('ach',{detail:'streams'}))};
 SUB.shut=()=>{if(!SUB.on)return;const k=SUB.on,b=before,X=box_;SUB.on=null;usher();pill.hidden=true;look('');veil_.before(lk);veil_.remove();veil_=null;pins(false);
  // if another stream opens before this one has slid shut, it's put away at once
  const done=ending=()=>{ending=null;cancelAnimationFrame(anim);X.remove();svg.classList.remove('subbed');svg.querySelectorAll('.tucked').forEach(e=>e.classList.remove('tucked'));if(SUB.det&&!b.all&&!found){all=true;layers(false,late)}SUB.det=false};

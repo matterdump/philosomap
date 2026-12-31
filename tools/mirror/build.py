@@ -31,8 +31,6 @@ hook("w=p.g(2),x=+c.getAttribute('cx'),y=+c.getAttribute('cy');return[7,u=>p.R(w
 hook("return{hit,open:el=>{open(el);trail(","return{hit,again(){ED.clear();EL.clear();$('bds').textContent='';$('bdhov').setAttribute('d','');build()},open:el=>{open(el);trail(")
 # what's open now, to open it again
 hook("return(key,redo)=>{want={key,redo};byline(key);soon();document.dispatchEvent(new CustomEvent('view',{detail:key}))}})();","const go=(key,redo)=>{want={key,redo};byline(key);soon();document.dispatchEvent(new CustomEvent('view',{detail:key}))};go.redo=()=>now()?.redo||null;return go})();")
-# a badge's picture is drawn from its own frame, wherever it stands
-hook("for(const a of['class','data-t','data-s','data-m','data-was','tabindex'","for(const a of['class','transform','data-t','data-s','data-m','data-was','tabindex'")
 # two pictures that visit each other on the map: somebody who steps out of the Chinese room, and the nut and the squirrel
 hook("if(!f.parentNode)svg.append(f);f.style.color=dim?'#ffd36b':'#17191f';door","if(!f.parentNode){svg.append(f);f.setAttribute('transform',`translate(${MIR.shift(ROOM).join(' ')}) translate(-179.8 -55) scale(1.0377)`)}f.style.color=dim?'#ffd36b':'#17191f';door")
 hook("X0=TX+256*S0,Y0=TY+256*S0,X1=2439.3,Y1=2823.5,","[nx,ny]=MIR.shift(nut),[qx,qy]=MIR.shift(SQ),X0=TX+256*S0+nx,Y0=TY+256*S0+ny,X1=2439.3+qx,Y1=2823.5+qy,")
