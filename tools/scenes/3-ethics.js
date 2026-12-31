@@ -121,34 +121,33 @@
     for (let i = 0; i < 4; i++) k.man(410 + i * 50, G, { s: .7, col: ['s', 'g', 'v', 'o'][i], face: 'calm' }); under(k, 'Who will live', 485); words(k, 'same number, different people', 320, 84, 20);
     if (a >= 0) k.tag(['Harmed', 'Worse, but no one harmed', 'Not wrong'][a], a === 0 ? 485 : 320, a === 0 ? 126 : 40, t) };
 
-  // ---- the Repugnant Conclusion: each world is a box, as wide as the number of people, as tall as how good their lives are
+  // ---- the Repugnant Conclusion: each world is a box or two, as wide as the number of people and as tall as how good their lives are. The ground is a life
+  // barely worth living. The sizes have to come out right (Parfit, Reasons and Persons, chapter 19): in A+ the first group is exactly A, B has as many people
+  // as A+ and stands just below A, and every step holds more happiness, in total and on average when a world is evened out
   const block = (k, x, w, h, col = 'v') => { if (w < 1 || h < .5) return; k.solid(() => k.box(x, G - h, w, h, min(4, h / 2)), col, w < 90 ? 2.2 : OL); if (h > 20) k.shade(() => k.box(x, G - min(12, h * .15), w, min(12, h * .15))) };
-  const NEW = 'y';
-  // A on its own, then A slides aside and the yellow group arrives: A+. Loops until answered
-  S.add1 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t % 6.5 : 99, m = ss(1.4, 2.2, tt), q = ss(2.4, 3.4, tt), ax = mix(220, 70, m);
-    block(k, ax, 200, 160); under(k, 'Ten billion, very good lives', ax + 100, 18); if (q > 0) { block(k, mix(660, 330, q), 200, 92, NEW); k.fade(q, () => under(k, 'Ten billion more, good lives', 434, 18)) }
-    card(k, q < .5 ? 'A' : 'A+', q < .5 ? ax + 100 : 320, 34, 25); if (a >= 0) k.tag(a ? 'Worse' : 'No worse', 470, 92, t) };
-  // A+ slides to the left and closes up into one tall bar with a small bar beside it; then B rises beside it to compare
-  S.add2 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, m = ss(.8, 2.4, tt), b = ss(2.6, 3.8, tt), w = mix(200, 110, m);
-    const ax = mix(70, 40, m), ex = mix(330, ax + w, m); block(k, ax, w, 160); block(k, ex, w, 92, NEW);
-    if (m < .5) { k.soft(1 - m * 2, () => { under(k, 'Very good', ax + w / 2); under(k, 'Good', ex + w / 2) }); card(k, 'A+', 320, 34, 25) }
-    else { card(k, 'A+', ax + w, 34, 25); k.soft(m * 2 - 1, () => under(k, 'A+', ax + w)) }
-    if (b > 0) { k.dash([5, 8], 0, () => k.line(3, [20, G - 160], [620, G - 160])); const bx = 380, h = 120 * b; block(k, bx, 110, h); block(k, bx + 110, 110, h, NEW); card(k, 'B', bx + 110, 34, 25); k.soft(b, () => under(k, 'B: equal, more in all', bx + 110)) }
-    if (a >= 0) k.tag(a ? 'Not better' : 'B is better', 490, 92, t) };
-  // Parfit's chain: A, A+, B, B+, C ... Z. Each new world arrives on the right; the ones before shrink into a row on the left
-  const CHAIN = (() => { const L = [], N = ['A', 'B', 'C', 'D']; let P = 1, h = 160; N.forEach(n => { L.push({ n, g: [[P, h, 0]] }); L.push({ n: n + '+', g: [[P, h, 0], [P, h * .58, 1]] }); P *= 2; h *= .75 }); L.push({ n: '…', g: [] }); L.push({ n: 'Z', g: [[0, 7, 1]] }); return L })();
-  const gw = P => 50 * Math.sqrt(P), cw = w => w.n === 'Z' ? 290 : w.g.reduce((s, [P]) => s + gw(P), 0);
-  const worldAt = (k, w, x, sx, sy = sx) => { if (w.n === '…') { words(k, '…', x + 20 * sy, G - 20 * sy, 40 * sy); return } if (w.n === 'Z') return block(k, x, 290 * min(1, sx), 7 * sy + 2, NEW); let z = x; for (const [P, h, c] of w.g) { block(k, z, gw(P) * sx, h * sy, c ? NEW : undefined); z += gw(P) * sx } };
-  const bigX = w => w.n === 'Z' || w.n === '…' ? 1 : min(2.4, 290 / cw(w));
-  S.add3 = (k, t, a, u) => { floor(k); const D = 1.7, N = CHAIN.length, tt = a < 0 ? t % (N * D + 4) : 99, s = min(N - 1, Math.floor(tt / D)), f = a < 0 ? cl((tt - s * D) / .7) : 1, ss1 = ss(0, 1, f);
-    const SW = 76, X0 = 12, slots = 3, cx = 330, sc0 = w => min(.34, 64 / max(1, cw(w)));
-    // the row of earlier worlds: the last few, with the newest of them sliding in from the big area
-    const first = max(0, s - slots); for (let i = first; i < s; i++) { const j = i - first - (s > slots ? 1 - ss1 : 0), w = CHAIN[i], last = i === s - 1;
-      const x = last ? mix(cx, X0 + (s - 1 - first) * SW, ss1) : X0 + j * SW, sc = last ? mix(1, sc0(w), ss1) : sc0(w), sx = last ? mix(bigX(w), sc0(w), ss1) : sc0(w); if (x < -40) continue; worldAt(k, w, x, sx, sc); if (sc < .5) words(k, w.n, x + min(32, cw(w) * sx / 2), 247, 19) }
-    const cur = CHAIN[s]; k.fade(ss(.3, 1, f), () => worldAt(k, cur, cx, bigX(cur), 1)); card(k, cur.n === '…' ? 'and so on' : cur.n, cx + min(145, cw(cur) * bigX(cur) / 2), 34, 25);
-    if (s > 0 && f > .6) { const lbl = cur.n === 'Z' ? 'better, so Z is better than A?' : cur.n.endsWith('+') ? 'no worse than ' + CHAIN[s - 1].n + '?' : cur.n === '…' ? 'better, better…' : 'better than ' + CHAIN[s - 1].n + '?'; arrow(k, 250, 140, 318, 140, ss(.6, 1, f), 4.4); words(k, lbl, cur.n === 'Z' ? 470 : 150, cur.n === 'Z' ? 88 : 102, 20) }
-    if (cur.n === 'Z') under(k, 'Z: a vast number of lives, barely worth living', 462, 17.5);
-    if (a >= 0) k.tag(a ? 'Worse' : 'Better', 520, 150, t) };
+  const NEW = 'y', TALL = 150, LESS = .6, EVEN = .92; // A's height, the newcomers' share of it, and a new even world's
+  // one world: a pale panel round all of it, with its name on top, so that two groups in it aren't taken for two worlds
+  const panel = (k, x, w, name, o = 1) => { k.fade(o, () => { k.solid(() => k.box(x, 32, w, G + 1 - 32, 12), 'w'); card(k, name, x + w / 2, 32, 26, name === 'A+' ? NEW : name === 'A' ? 'v' : 'g') }) };
+  // one world at a time: A alone, then the newcomers join it, and it's A+; then back to A. After an answer it stays at A+
+  S.add1 = (k, t, a, u) => { floor(k); const p = t % 7.4, q = a < 0 ? ss(2.4, 3.2, p) * (1 - ss(6.6, 7.4, p)) : 1, w = mix(236, 500, q), x = 320 - w / 2;
+    panel(k, x, w, q < .5 ? 'A' : 'A+'); block(k, x + 18, 200, TALL); if (q > .02) k.fade(ss(.45, 1, q), () => block(k, x + 282, 200, TALL * LESS, NEW));
+    under(k, 'Ten billion, very good lives', x + 118, 18.5); k.soft(ss(.7, 1, q), () => under(k, 'Ten billion more, good lives', x + 382, 18.5)); if (a >= 0) k.tag(a ? 'Worse' : 'No worse', 508, 92, t) };
+  // A+ moves over to the left, and B rises beside it: as many people, all equal, just below the dotted line at A's height
+  S.add2 = (k, t, a, u) => { floor(k); const tt = a < 0 ? t : 99, m = ss(.9, 2.1, tt), b = ss(2.3, 3.5, tt), x = mix(174, 14, m);
+    panel(k, x, 292, 'A+'); block(k, x + 14, 126, TALL); block(k, x + 152, 126, TALL * LESS, NEW); under(k, 'Very good', x + 77); under(k, 'Good', x + 215);
+    if (b > 0) { panel(k, 334, 292, 'B', b); block(k, 354, 252, TALL * EVEN * b, 'g'); k.soft(b, () => { k.dash([4, 8], 0, () => k.line(3, [x + 142, G - TALL - 1], [616, G - TALL - 1])); under(k, 'Equal, just below A', 480) }) }
+    if (a >= 0) k.tag(a ? 'Not better' : 'B is better', 480, 118, t) };
+  // Parfit's chain: A, A+, B, B+, C ... Z. Each new world arrives on the right; the ones before shrink into a row on the left. A group is [people, height, new?]
+  const CHAIN = (() => { const L = [], N = ['A', 'B', 'C', 'D']; let P = 1, h = TALL; N.forEach(n => { L.push({ n, g: [[P, h, 0]] }); L.push({ n: n + '+', g: [[P, h, 0], [1, h * LESS, 1]] }); P++; h *= EVEN }); L.push({ n: '…', g: [] }); L.push({ n: 'Z', g: [[9, 6, 1]] }); return L })();
+  const CW = 58, cw = w => w.g.reduce((s, [P]) => s + P * CW, 0); // how wide a group is for each lot of people
+  const worldAt = (k, w, x, s) => { if (w.n === '…') return words(k, '…', x + 20 * s, G - 20 * s, 40 * s); let z = x; for (const [P, h, c] of w.g) { block(k, z, P * CW * s, h * s, c ? NEW : undefined); z += P * CW * s } };
+  S.add3 = (k, t, a, u) => { floor(k); const D = 1.7, N = CHAIN.length, tt = a < 0 ? t % (N * D + 4) : 99, s = min(N - 1, Math.floor(tt / D)), f = a < 0 ? cl((tt - s * D) / .7) : 1, ss1 = ss(0, 1, f), cur = CHAIN[s], SW = 76, X0 = 14, slots = 3, cx = 330, S0 = .22;
+    // the end of the chain: Z beside the A it began with. Z goes on past the edge of the picture
+    if (cur.n === 'Z') { k.fade(ss1, () => { worldAt(k, CHAIN[0], 26, 1); worldAt(k, cur, 126, 1); arrow(k, 556, 190, 624, 190, 1, 4.4) }); card(k, 'A', 55, 34, 26, 'v'); card(k, 'Z', 380, 34, 26, NEW); words(k, 'better, so Z is better than A?', 380, 78, 21); words(k, 'and on, and on', 482, 191, 19); under(k, 'Z: a vast number of lives, barely worth living', 385, 19); if (a >= 0) k.tag(a ? 'Worse' : 'Better', 380, 130, t); return }
+    // the row of earlier worlds: the last few, all to one scale, with the newest of them sliding in from the big area
+    const first = max(0, s - slots); for (let i = first; i < s; i++) { const j = i - first - (s > slots ? 1 - ss1 : 0), w = CHAIN[i], last = i === s - 1, x = last ? mix(cx, X0 + (s - 1 - first) * SW, ss1) : X0 + j * SW, sc = last ? mix(1, S0, ss1) : S0; if (x < -40) continue; worldAt(k, w, x, sc); if (sc < .5) words(k, w.n, x + max(8, cw(w) * sc / 2), 247, 20) }
+    k.fade(ss(.3, 1, f), () => worldAt(k, cur, cx, 1)); card(k, cur.n === '…' ? 'and so on' : cur.n, cx + max(30, cw(cur) / 2), 34, 26, cur.n.endsWith('+') ? NEW : 'v');
+    if (s > 0 && f > .6) { const lbl = cur.n.endsWith('+') ? 'no worse than ' + CHAIN[s - 1].n + '?' : cur.n === '…' ? 'better, better…' : 'better than ' + CHAIN[s - 1].n + '?'; arrow(k, 250, 140, 318, 140, ss(.6, 1, f), 4.4); words(k, lbl, 150, 102, 21) } };
   S.add4 = (k, t, a, u) => { const X = [50, 176, 302, 428, 580], N = ['A', 'A+', 'B', '…', 'Z'], Y = 130;
     for (let i = 0; i < 4; i++) { arrow(k, X[i] + 32, Y, X[i + 1] - 32, Y, 1, 4.4); words(k, i ? 'better' : 'no worse', (X[i] + X[i + 1]) / 2, Y - 34, 19) }
     k.curve(4, [X[0], Y + 26], [315, Y + 142], [X[4], Y + 26]); X.forEach((x, i) => card(k, N[i], x, Y, 26, i % 4 ? 'w' : 'v')); words(k, 'so Z is better than A?', 315, Y + 58, 21);
