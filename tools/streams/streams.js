@@ -28,7 +28,8 @@ const go=(to,ms,then)=>{cancelAnimationFrame(anim);if(calm.matches){draw(to);the
 // a jump in zoom or place is drawn as one smooth move
 const slide=(f,ms)=>{const a=svg.getBoundingClientRect();for(const m of svg.getAnimations())m.cancel();f();const b=svg.getBoundingClientRect();if(calm.matches||!a.width)return;const m=svg.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:ms,easing:'cubic-bezier(.5,0,.2,1)'});m.onfinish=()=>{cutAt='';size();gone()}};
 const at_=i=>Object.keys(L).find(n=>L[n][0]===i)||D[i].slice(0,D[i].indexOf('. '));
-const build=k=>{id=k;S=DATA[k];const org=svg.querySelector(`.s[data-i="${k}"]`),c=org.dataset.i;box_=mk('g',{id:'sub','data-of':k});const G=mk('g',{class:'bands'},box_);
+// on the mirrored map the same schools run from right to left (tools/mirror)
+const build=k=>{id=k;S=SUB.turn?SUB.turn(DATA[k]):DATA[k];const org=svg.querySelector(`.s[data-i="${k}"]`),c=org.dataset.i;box_=mk('g',{id:'sub','data-of':k});const G=mk('g',{class:'bands'},box_);
  bands=S.bands.map(([lab,sch],i)=>{const n=S.LE[i].length;let i0=0,i1=n-1;while(i0<n&&S.RE[i][i0]-S.LE[i][i0]<.4)i0++;while(i1>i0&&S.RE[i][i1]-S.LE[i][i1]<.4)i1--;const p=mk('path',{class:'band'},G);p.style.setProperty('--f',`color-mix(in oklab,${org.getAttribute('fill')},${(SHADE[k]||SHADE.other)[S.shade[i]]})`);p.dataset.b=i;return{k:i,lab:null,name:lab,sch,gi:sch?NM.indexOf('@'+sch):-1,p,i0:Math.max(0,i0-1),i1:Math.min(n-1,i1+1),M:[]}});
  spot_=mk('g',{class:'lines'},box_);const N=mk('g',{class:'who'},box_);people=new Map();pics_=[];tails_=[];
  for(const[t,n,x,y,z,b,w,h,px,py]of S.items){
@@ -75,7 +76,7 @@ const leave=f=>{SUB.fast=true;try{SUB.shut()}finally{SUB.fast=false}f()};
 const homes=(c,b)=>{const G=new Map();for(const n of b.M){const p=people.get(n);if(p.from)G.set(p.from,[...G.get(p.from)||[],p])}
  for(const[k,A]of G)if(A.length===b.M.length&&A.length>3)chips(cat(c,'','At home in'),[[at_(k),()=>leave(()=>again_(k))]]);else chips(cat(c,'','At home in '+at_(k)),A.map(p=>[p.n,()=>who_1(p.n)]))};
 const home=()=>{held(()=>{const g=[...svg.querySelectorAll('.name')].find(g=>L[g.dataset.l][0]===id);last=g;label(g);list()});look('');if(!all)svg.classList.remove('x')};
-const band=i=>{const k=id;band_(i);trail('k:'+k+':'+i,()=>{if(SUB.on!==k)again_(k);if(SUB.on===k)band(i)})};
+const nth=i=>SUB.nth?SUB.nth(i,bands.length):i,band=i=>{const k=id,j=nth(i);band_(i);trail('k:'+k+':'+j,()=>{if(SUB.on!==k)again_(k);if(SUB.on===k)band(nth(j))})};
 const band_=i=>{const b=bands[i],g=GS.find(g=>g[0]===b.sch),l=L[b.sch];held(()=>{last=b.lab;if(TXT[b.name])say(b.name,TXT[b.name]);else if(l)say(b.sch,l[1],l.slice(2));else say(b.sch,g[2]);const here=b.M.map(n=>NM.indexOf(n)),M=[...new Set([...b.sch&&(l?GR[b.sch]:g&&!TXT[b.name]&&g[3])||[],...here])],c=$('con');back_(c);homes(c,b);folk(M,c);c.querySelector('details').open=true;veil()});look('band',i);PH()?glide(b.lab):centre(b.lab)};
 SUB.home=home;
 const who_1=n=>{const p=people.get(n);if(DET(p.i)&&!all){layers(true,late);SUB.det=true}pins(true);held(()=>{last=el(p.i);person(last);el(p.i).classList.add('on');if(p.from){const c=$('con'),h=cat(c,'','At home in');chips(h,[[at_(p.from),()=>leave(()=>visit(el(p.i)))]]);c.prepend(h)}},p.i);look('who');sync();$('info').scrollTop=0;PH()?glide(p.g):centre(p.g)};

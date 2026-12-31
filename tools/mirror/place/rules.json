@@ -1,0 +1,145 @@
+{
+ "moments": {
+  "0": "name:Confucius",
+  "1": "name:Laozi",
+  "2": "name:Buddha",
+  "3": "name:Socrates",
+  "4": "name:Plato",
+  "5": "name:Aristotle",
+  "6": "name:Epicurus",
+  "7": "name:Nāgārjuna",
+  "8": "name:Augustine",
+  "9": "name:Asaṅga",
+  "10": "name:Śaṅkara",
+  "11": [
+   851,
+   942
+  ],
+  "12": "name:Avicenna",
+  "13": [
+   1214.1,
+   1165.8
+  ],
+  "14": "name:Zhu Xi",
+  "15": "name:Aquinas",
+  "16": "name:Ficino",
+  "17": "name:Machiavelli",
+  "18": "name:Descartes",
+  "19": "name:Hobbes",
+  "20": "name:Locke",
+  "21": "name:Hume",
+  "22": "name:Rousseau",
+  "23": "name:Kant",
+  "24": "name:Bentham",
+  "25": "name:Wollstonecraft",
+  "26": "name:Hegel",
+  "27": "name:Marx",
+  "28": "name:Darwin",
+  "29": "name:Peirce",
+  "30": "name:Frege",
+  "31": "name:Nietzsche",
+  "32": "name:Husserl",
+  "33": "name:Heidegger",
+  "34": "circle:vienna",
+  "35": "name:de Beauvoir",
+  "36": "name:Later Wittgenstein",
+  "37": "name:Fanon",
+  "38": "name:Kuhn",
+  "39": "name:Foucault",
+  "40": "name:Kripke",
+  "41": "name:Rawls"
+ },
+ "pictureOf": {
+  "arc": "M. L. King",
+  "arendttable": "Arendt",
+  "atoms": "Democritus",
+  "barber": "Russell",
+  "bat": "Thomas Nagel",
+  "beetle": "Later Wittgenstein",
+  "butterfly": "Zhuangzi",
+  "cave": "Plato",
+  "chariot": "Upanishads",
+  "city": "Augustine",
+  "clock": "Kant",
+  "couch": "Freud",
+  "demon": "Descartes",
+  "dice": "Pascal",
+  "duckrabbit": "Kuhn",
+  "dynasties": "Ibn Khaldūn",
+  "eagle": "Nietzsche",
+  "finch": "Darwin",
+  "floating": "Avicenna",
+  "garden": "Epicurus",
+  "gavagai": "Quine",
+  "ghost": "Ryle",
+  "hemlock": "Socrates",
+  "hill": "Gaṅgeśa",
+  "invisible": "Adam Smith",
+  "jupiter": "Galileo",
+  "ladder": "Early Wittgenstein",
+  "leap": "Kierkegaard",
+  "leviathan": "Hobbes",
+  "lightbeam": "Einstein",
+  "mask": "Fanon",
+  "meditations": "Marcus Aurelius",
+  "owl": "Hegel",
+  "panopticon": "Foucault",
+  "river": "Heraclitus",
+  "room": "Searle",
+  "ropesnake": "Śaṅkara",
+  "sheet": "Locke",
+  "ship": "Plutarch",
+  "sign": "Saussure",
+  "sisyphus": "Camus",
+  "squirrel": "William James",
+  "swan": "Popper",
+  "temple": "Nezahualcóyotl",
+  "thales": "Thales",
+  "tool": "Heidegger",
+  "tortoise": "Zeno of Elea",
+  "trolley": "Foot",
+  "turing": "Turing",
+  "utopia": "Thomas More",
+  "vat": "Putnam",
+  "veil": "Rawls",
+  "venus": "Frege",
+  "worlds": "David Lewis"
+ },
+ "keepTogether": [
+  [
+   "circle:vienna",
+   "name:Schlick",
+   "name:Carnap",
+   "name:Gödel",
+   "name:Neurath"
+  ],
+  [
+   "name:Socrates",
+   "picture:hemlock"
+  ],
+  [
+   "name:Kant",
+   "picture:clock"
+  ],
+  [
+   "label:Daoism",
+   "picture:yinyang"
+  ],
+  [
+   "label:Buddhism",
+   "picture:wheel"
+  ],
+  [
+   "label:Latin Christendom",
+   "picture:cross"
+  ],
+  [
+   "name:Upanishads",
+   "picture:chariot"
+  ],
+  [
+   "picture:trolley",
+   "name:Foot"
+  ]
+ ]
+}

@@ -25,7 +25,8 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 2. Run `checks/scan-sensitive.sh`. It must say `clean`. It looks for private details that shouldn't be public.
 3. If you moved a name or a picture, run `checks/overlap.sh`. It takes a few minutes and needs Node, Playwright and an internet connection, because without the right font everything seems to touch. Some pictures already touch their neighbours, so compare with a run from before your change.
 4. If you moved, swapped or renamed someone in China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, redo that stream (`tools/streams/README.md`), or they'll be missing when it's opened. The same goes for anyone who stands in one of those five as a guest from another stream.
-5. If an AI tool wrote the change, search `index.html` for `REDACTED`. Some tools take long runs of numbers in a drawing for a card number and blank them out.
+5. Press Mirror and look there too. If you added, moved or renamed someone from before 1990, `tools/mirror/README.md` says how to give them a place on the mirrored map.
+6. If an AI tool wrote the change, search `index.html` for `REDACTED`. Some tools take long runs of numbers in a drawing for a card number and blank them out.
 
 ## Putting a proposal on the map
 
@@ -91,6 +92,7 @@ Search the file for the text in the second column. Some of these lines are very 
 - The poster shows only the simple map. To remake it after a change, run `python3 tools/poster/build.py`. It makes a letter-size PDF, an 18 × 24 inch PDF and a PNG. Always look at the PDFs too, because printing can shift things that look fine on screen.
 - On a computer, the zoom bar runs along the bottom with Detail in it. Search and Badges are at the top right, and the moments fold away behind the thin strip down the right-hand edge. The header shrinks as you scroll, as it does on a phone, and comes back with a click on the title. Scrolling up stops at the top of the map, as if at a wall, and scrolling up again from there brings the header back.
 - Folding or opening the header must never resize the map or set a style on the whole page. Either one makes scrolling and zooming stutter. The map is slid up or down as a finished picture instead.
+- On a phone, the moments slide out and back as a finished picture too. The connecting lines on the map stay as they are until the slide is over, and the moving pictures hold still. Changing anything in the map on every frame makes it stutter.
 - On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
 ## Rules for pictures
