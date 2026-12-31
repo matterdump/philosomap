@@ -9,7 +9,7 @@ stream spreading over its neighbours no more than it has to. The settings are ab
 """
 import json,re,subprocess,sys,os
 import numpy as np
-from schools import STREAMS
+from schools import STREAMS,guests
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 STM=sys.argv[1]
 # China and Greece were laid out first. Everything after them uses later, stricter settings. They're kept apart so the first two don't move
@@ -24,20 +24,21 @@ i=s.index('const RI={');line=s[i:s.index('\n',i)]
 for m in re.finditer(r'"?(\w+)"?:\[([^\]]*)\]\.map\(n=>NM\.indexOf\(n\)\)|"?(\w+)"?:\[([\d,]+)\]',line):
     if m[1]: RI[m[1]]=json.loads('['+m[2]+']')
     else: RI[m[3]]=[NM[int(x)] for x in m[4].split(',')]
-def pbox(p):
-    f=p['f'];g=19 if 'k0' in p['k'] else round(28+(f-29)*.62,1);z=g/f
-    return max(t['w'] for t in p['t'])*z,(len(p['t'])-1)*(p['t'][1]['y']-p['t'][0]['y'] if len(p['t'])>1 else 0)*z+.96*g,g,z
+def pbox(p,guest=False):
+    # a guest is a little smaller than the people who live here, and has a patch of colour behind the name, so it needs a margin
+    f=p['f'];g=19 if 'k0' in p['k'] else round(24+(f-29)*.3,1) if guest else round(28+(f-29)*.62,1);z=g/f
+    return max(t['w'] for t in p['t'])*z+(PATCH[0] if guest else 0),(PATCH[1] if guest else 0)+(len(p['t'])-1)*(p['t'][1]['y']-p['t'][0]['y'] if len(p['t'])>1 else 0)*z+.96*g,g,z
 # each school on its own: names at their dates, pictures beside their person, a label near the top
 def run(stm,BS):
     who=[n for b in BS for n in b[2]];allp=[p['n'] for p in M['p'] if p['s']==stm]
     assert sorted(who)==sorted(allp),f'schools.py and the map disagree about {stm}: {sorted(set(allp)^set(who))} {[w for w in who if who.count(w)>1]}'
-    items=[];per=[]
+    items=[];per=[];GG=guests(stm)
     for bi,(lab,sch,N,end) in enumerate(BS):
         L=[];ix={}
         ys=[]
-        for n in N:
-            p=P[n];w,h,g,z=pbox(p);y=p['t'][0]['y'] if len(p['t'])==1 else (p['t'][0]['y']+p['t'][-1]['y'])/2
-            yc=max(y-.26*g,h/2+7) if LATER else y-.26*g; ix[n]=len(L);ys.append(yc);L.append(dict(k=0 if 'k0' not in p['k'] else 1,n=n,w=w,h=h,yt=yc,f=g,z=z))
+        for n in N+GG[bi]:
+            away=n in GG[bi];p=P[n];w,h,g,z=pbox(p,away);y=p['t'][0]['y'] if len(p['t'])==1 else (p['t'][0]['y']+p['t'][-1]['y'])/2
+            yc=max(y-.26*g,h/2+7) if LATER or away else y-.26*g; ix[n]=len(L);ys.append(yc);L.append(dict(k=0 if 'k0' not in p['k'] else 1,n=n,w=w,h=h,yt=yc,f=g,z=z,**({'away':1} if away else {})))
         for ic in M['ic']:
             if ic['s']!=stm: continue
             cx,cy=ic['b'][0]+ic['b'][2]/2,ic['b'][1]+ic['b'][3]/2
@@ -51,7 +52,8 @@ def run(stm,BS):
             L.append(dict(k=2,n=ic['t'],w=ic['bb'][2]*z,h=ic['bb'][3]*z,yt=L[ix[o[0]]]['yt'],own=ix[o[0]],z=z))
         lf=(31 if len(N)>=5 else 28) if sch else 21
         if lab in('Neo-Confucianism','New Confucianism','Aristotelianism','Socrates’ circle','Tiantai and Nichiren','Buddhist logic','Yogācāra','Andalusian falsafa','Ismaili philosophy','Kashmir Shaivism','Theistic Vedānta','Advaita Vedānta','Sāṃkhya and Yoga','Modern Jewish thought','Reform and freedom','Bhakti and Sikhism','Illuminationism','School of Isfahan'): lf=26
-        t0=min(ys)
+        # the school's name goes where its own people are, if it has any
+        ys=ys[:len(N)] or ys;t0=min(ys)
         L.append(dict(k=3,n=lab,w=M['lab'][lab]*lf+8,h=lf*1.02,yt=t0,f=lf))
         lo,hi=min(ys),max(ys)
         a=[f"1 {len(L)} 1"]
@@ -78,7 +80,9 @@ def solve(stm,BS,per):
     ST=8;Y=np.arange(0,4398+ST,ST);G=len(Y);nat=[e for e in M['out'][stm] if e[1] is not None]
     ny=np.array([e[0] for e in nat]);nl=np.interp(Y,ny,[e[1] for e in nat]);nr=np.interp(Y,ny,[e[2] for e in nat]);foot=ny.max()>4380
     y0=0 if ny.min()<30 else ny.min();yend=4398 if foot else ny.max()+8
-    B=len(BS);spans=[]
+    B=len(BS);spans=[];yn=y0
+    # a guest can be older than everyone at home, like Philo in Jewish philosophy. Then the stream starts with them
+    if y0: y0=min(y0,max(8,min(q['y']-q['h']/2 for L in per for q in L)-EASE+START))
     for (lab,sch,N,end),L in zip(BS,per):
         a=min(q['y']-q['h']/2 for q in L);b=max(q['y']+q['h']/2 for q in L);sa,sb=end if isinstance(end,tuple) else(None,end)
         # a band opens well before its first name and closes well after its last, so that it swells rather than bursts
@@ -115,7 +119,7 @@ def solve(stm,BS,per):
             for q in S[i+1:]:
                 gx=max(0,(p['w']+q['w'])/2-abs(p['u']-q['u']));gy=max(0,(p['h']+q['h'])/2-abs(p['y']-q['y']))
                 if (p['h']+q['h'])/2+2.5>abs(p['y']-q['y']): C.append(x[pos[id(q)]]-x[pos[id(p)]]>=min((p['w']+q['w'])/2+8,max(q['u']-p['u'],(p['w']+q['w'])/2+1.5)))
-    natural=np.where((ys>=y0)&(ys<=ny.max()))[0]
+    natural=np.where((ys>=yn)&(ys<=ny.max()))[0]
     if stm=='china': C.append(X[0]==0)
     else: C+= [X[0]>=0]
     C+=[X[B]<=2840]
@@ -147,6 +151,8 @@ def solve(stm,BS,per):
 # how far a band runs before its first name and after its last; how thin a living school with no names may get; how stiff the outside and inside lines are;
 # how hard the stream is held to a narrow width, and to its shape on the map
 EASE,TAIL,START,OUT,INN,WIDE,BACK=140,26,70,8,5,.08,.00012
+# room around a guest's name, sideways and up and down
+PATCH=(16,5)
 if __name__=='__main__':
     res={}
     for stm,BS in((STM,STREAMS[STM]),):
@@ -169,5 +175,5 @@ if __name__=='__main__':
                 i=rng.integers(nB);c[i]=min(range(5),key=lambda z:sum(adj[i,j]*D[z,c[j]] for j in range(nB) if j!=i)+.5*sum(c==z))
             v=sum(adj[i,j]*D[c[i],c[j]] for i in range(nB) for j in range(i))
             if bestc is None or v<bestc[0]: bestc=(v,c.copy())
-        res[stm]=dict(shade=[int(v) for v in bestc[1]],st=st,LE=[[round(float(v),1) for v in e] for e in LE],RE=[[round(float(v),1) for v in e] for e in RE],nl=[round(float(v),1) for v in nl],nr=[round(float(v),1) for v in nr],yend=float(yend),bands=[[b[0],b[1]] for b in BS],items=[{k:(round(v,2) if isinstance(v,float) else v) for k,v in q.items() if k in('k','n','w','h','x','y','f','z','b')} for L in per for q in L])
+        res[stm]=dict(shade=[int(v) for v in bestc[1]],st=st,LE=[[round(float(v),1) for v in e] for e in LE],RE=[[round(float(v),1) for v in e] for e in RE],nl=[round(float(v),1) for v in nl],nr=[round(float(v),1) for v in nr],yend=float(yend),bands=[[b[0],b[1]] for b in BS],items=[{k:(round(v,2) if isinstance(v,float) else v) for k,v in q.items() if k in('k','n','w','h','x','y','f','z','b','away')} for L in per for q in L])
     json.dump(res[STM],open(f'layouts/{STM}.json','w'),ensure_ascii=False)
