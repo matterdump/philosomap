@@ -14,7 +14,7 @@ It is a layer over the map, not a copy of it. One line in `index.html`, just bef
 
 - **To take it off:** delete the line that starts `<!-- bright version` in `index.html`.
 - **To change a stream's colour:** the list `BRIGHT` in `bright.js`. The colour in `index.html` is on the left. A new stream needs a line there, or it keeps its plain colour.
-- **The soft spot under each picture** takes its size from the clear box that the picture starts with, stays inside the picture's stream, and follows it into an opened stream and onto the mirrored map. `ROOM` in `bright.js` makes them all bigger or smaller.
+- **The soft spot under each picture** is one size for every picture on the map, with a smaller size for the small pictures of the Detail view. It stays inside the picture's stream, and follows it into an opened stream and onto the mirrored map. `SIZES` in `bright.js` has the sizes.
 - **The Axial Age, the Enlightenment and Dark Times** are laid over the streams, the first two paler and the last deeper. The list `AGES` in `bright.js` says which colour and how much of it. A picture that stands in one takes the mixed colour for its cut-outs by itself.
 - **The Mirror button** turns the map's own shapes round. Whatever `bright.js` adds is copied from those shapes again each time, so nothing here has places of its own to keep up to date.
 
