@@ -29,7 +29,38 @@ def entry(s,i):
         n+=1
 def size(b):
     m=re.search(r'<rect[^>]*/><g[^>]*transform="translate\([^)]*\) scale\(([\d.]+)\)',b);return float(m.group(1))
+CSS="""/* the pictures: an outline in one dark colour, filled from ten soft, flat ones. tools/icons/README.md */
+:root{--ik:#2b1040;--iw:#fdf6e6;--iy:#f4d484;--io:#eba877;--ir:#df8080;--ip:#f2bccb;--iv:#b8a6e3;--is:#a9d2ec;--ig:#9bd0a8;--ib:#c29c7a;--ia:#d5cfda}
+.ib{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ib text{stroke:none}
+/* with the lights down, the one that's picked keeps its colours and gets a rim of light */
+#map.dim :is(.ic,.way):is(.on,.to):not(.in)>.ib,#sub:is(.one,.dimmed) .qi .ib{color:var(--ik)}#map.dim :is(.ic,.way):is(.on,.to):not(.in)>.ib{filter:drop-shadow(0 0 5px #fff6)drop-shadow(0 0 2px var(--rim,#fff))}#map.dim :is(.ic,.way).on{--rim:#ffd36b}#map.dim .way:is(.on,.to):not(.in)>.ib text{fill:var(--ik)!important}
+"""
+def prep(s):
+    "the page's own part, done once: the colours, and what a movement needs to draw in them"
+    if '.ib{' in s:return s
+    for a,b in[('#map .ic{color:var(--mi,#17191f);',CSS+'#map .ic{color:var(--ik);'),('#map .ic>g path{paint-order','#map .ic>g:not(.ib) path{paint-order'),('#sub .qi{color:var(--mi,#17191f)}','#sub .qi{color:var(--ik)}'),
+     ("E.forEach(x=>{x.style.display='none';ex.push(x)})","E.forEach(x=>{x.style.display='none';if(!x.hasAttribute('stroke'))x.setAttribute('stroke','none');ex.push(x)})"),
+     # the man who gets lost on his way to Mars, drawn as in the teletransporter, with a pale rim to stand out against the house
+     ('<circle cx="110" cy="176" r="34" fill="currentColor"/><path stroke-width="50" d="M110 254V330"/><path class="ar"','<circle cx="110" cy="176" r="34" fill="var(--iy)" stroke-width="14"/><path stroke-width="54" d="M110 254V330"/><path stroke="var(--ir)" stroke-width="27" d="M110 254V330"/><path class="ar"'),
+     ('<path fill="currentColor" d="M86 484V372L50 356V500Z"/>','<path fill="var(--ib)" stroke="currentColor" stroke-width="14" stroke-linejoin="round" d="M86 484V372L50 356V500Z"/>'),
+     ("halo.querySelector('circle').setAttribute('r',47)","halo.querySelector('circle').setAttribute('r',47);halo.querySelector('circle').setAttribute('fill','currentColor')"),
+     ("f.style.color=dim?'#ffd36b':'#17191f';door.style.color=dim?'#fff':'#17191f';halo.style.color=q.style.stroke=dim?'#1b1f27':'#5596da';","f.style.color='var(--ik)';halo.style.color=q.style.stroke='#fdf6e6';"),
+     # badges: ink on a pale disc, as on the map; in grey until they're earned
+     ('#con .disc path[data-mary],#info .unlocked .disc path[data-mary]{fill:#232936}\n',''),
+     ("if(k==='mary')c.querySelectorAll('path[fill=\"#fff\"]').forEach(p=>p.setAttribute('data-mary',''));",''),
+     ('#con .badge.secret .disc{','#con .badge .disc:has(.ib) svg,#info .unlocked .disc:has(.ib) svg{color:var(--ik)}#con .badge.dark .disc:has(.ib) svg{filter:grayscale(1)}#con .badge.got .disc:has(.ib),#info .unlocked .disc:has(.ib){background:#fdf0dc}\n#con .badge.secret .disc{'),
+     ('p.fresh?.();p.show();on.add(p)','p.fresh?.();p.show();p.draw(0,0,0,p);on.add(p)')]:
+        assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+    # the Middle Way's signpost isn't one of the pictures, but it stands among them
+    i=s.index('data-t="way"');j=s.index('/>',i)+2;e=s.index('</g>',j);w=s[j:e]
+    L=re.findall(r'<path[^>]*/>|<text.*?</text>',w,re.S);assert len(L)==9
+    d=lambda k:re.search(r' d="([^"]*)"',L[k]).group(1);t=[re.search(r'transform="[^"]*"',L[k]).group(0) for k in(7,8)]
+    n=f'<path fill="var(--ib)" d="{d(0)}"/><path fill="var(--ib)" d="{d(1)}"/><path fill="var(--iy)" d="{d(2)}"/><g></g>{L[4]}<path stroke-width="14" d="{d(5)}"/><g></g><path fill="var(--ig)" stroke-width="13" {t[0]} d="{d(7)}"/><path fill="var(--ig)" stroke-width="17" {t[1]} d="{d(8)}"/>'
+    s=s[:j]+f'<g class="ib" stroke-width="19">{n}</g>'+s[e:]
+    a="way:p=>{const w=p.g('3-5')";assert a in s;s=s.replace(a,"way:p=>{const w=p.g('1.2-4')").replace('p.w1=p.g(8,9)',"p.w1=p.g('1.7','1.8')")
+    return s
 def put(s):
+    s=prep(s)
     for n,(d,sw,mo,at) in kit.A.items():
         i=re.search(r'<g class="(?:ic|dv)[^"]*"[^>]* data-t="%s"[^>]*>'%n,s)
         e=group(s,i.start());b=s[i.start():e];j=b.index('/>',b.index('<rect'))+2

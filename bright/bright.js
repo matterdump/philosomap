@@ -20,21 +20,41 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
  const edges=[...map.querySelectorAll('.bd')],runs=[];for(const e of edges){const last=runs.at(-1);if(last&&last.at(-1).nextElementSibling===e)last.push(e);else runs.push([e])}
  const rims=runs.map((run,n)=>{const g=extra('g','br-rim');if(n){/* the years since 1990: their edges start a little above the old foot of the map, and a rim there would show twice */mk('rect',{x:-50,y:4398,width:2940,height:4000},mk('clipPath',{id:'br-late'},g));g.setAttribute('clip-path','url(#br-late)')}for(const e of run)copy(mk('path',{},g),e,'d');run[0].before(g);return g});
 
+ // a shape's outline as lists of corners, [x,y,x,y…], for working out what's inside it without asking the browser, which would have to lay the page out again each time
+ const outline=e=>{const d=e.getAttribute('d')||'';if(e.br_?.d===d)return e.br_.L;const L=[];let P,x=0,y=0,sx=0,sy=0;
+  if(/[^MLHVCZmlhvcz\d\s,.e+-]/.test(d)){const n=e.getTotalLength();P=[];for(let i=0;i<600;i++){const q=e.getPointAtLength(n*i/600);P.push(q.x,q.y)}L.push(P)}
+  else for(const[,c,a]of d.matchAll(/([a-df-z])([^a-df-z]*)/gi)){const C=c.toUpperCase(),v=(a.match(/[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/gi)||[]).map(Number),n={M:2,L:2,H:1,V:1,C:6}[C];if(C==='Z'){x=sx;y=sy;continue}
+   for(let i=0;i<v.length;i+=n){const X=c===C?0:x,Y=c===C?0:y;if(C==='M'&&!i)L.push(P=[]);
+    if(C==='C'){const[a,b,q,w,h,k]=v.slice(i,i+6).map((n,j)=>n+(j%2?Y:X));for(let t=1;t<13;t++){const u=t/12,s=1-u;P.push(s*s*s*x+3*s*s*u*a+3*s*u*u*q+u*u*u*h,s*s*s*y+3*s*s*u*b+3*s*u*u*w+u*u*u*k)}x=h;y=k;continue}
+    if(C==='H')x=X+v[i];else if(C==='V')y=Y+v[i];else{x=X+v[i];y=Y+v[i+1]}P.push(x,y);if(C==='M'&&!i){sx=x;sy=y}}}
+  // all the same way round, so that two that overlap don't cancel out
+  let A=0;for(const P of L)for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)A+=P[j]*P[i+1]-P[i]*P[j+1];if(A<0)L.forEach((P,k)=>{const Q=[];for(let i=P.length-2;i>=0;i-=2)Q.push(P[i],P[i+1]);L[k]=Q});
+  // and the box each one fits in, [left, top, right, bottom], to pass over the ones that are far away
+  for(const P of L){const b=P.b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<P.length;i+=2){b[0]=Math.min(b[0],P[i]);b[1]=Math.min(b[1],P[i+1]);b[2]=Math.max(b[2],P[i]);b[3]=Math.max(b[3],P[i+1])}}
+  e.br_={d,L};return L},
+ within=(L,x,y)=>L.some(P=>{if(x<P.b[0]||y<P.b[1]||x>P.b[2]||y>P.b[3])return false;let n=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if(P[i+1]>y!==P[j+1]>y&&x<(P[j]-P[i])*(y-P[i+1])/(P[j+1]-P[i+1])+P[i])n=!n;return n}),
+ // a round spot, cut off where it would reach over the edge of its stream. The cut is made here, once, and the spot is a shape of its own.
+ // Never do this with a clip-path: under a see-through group the browser then redraws all of them whenever anything on the page moves, and the box couldn't keep up with a finger
+ SIDES=48,round=(x,y,r,L)=>{L=L.filter(P=>x+r>P.b[0]&&y+r>P.b[1]&&x-r<P.b[2]&&y-r<P.b[3]);let near=false;for(const P of L){for(let i=0,j=P.length-2;i<P.length&&!near;j=i,i+=2){const ax=P[j]-x,ay=P[j+1]-y,bx=P[i]-x,by=P[i+1]-y;if(ax>r&&bx>r||ax<-r&&bx<-r||ay>r&&by>r||ay<-r&&by<-r)continue;const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));near=Math.hypot(ax+t*dx,ay+t*dy)<r}if(near)break}
+  const f=n=>n.toFixed(1);if(!near)return within(L,x,y)?`M${f(x-r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2*r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2*r)} 0z`:'';
+  let d='';for(let P of L){const cut=(nx,ny,m)=>{const Q=[];for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const a=P[j]*nx+P[j+1]*ny-m,b=P[i]*nx+P[i+1]*ny-m;if(a<=0!==b<=0){const t=a/(a-b);Q.push(P[j]+(P[i]-P[j])*t,P[j+1]+(P[i+1]-P[j+1])*t)}if(b<=0)Q.push(P[i],P[i+1])}P=Q};
+   for(let k=0;k<4+SIDES&&P.length;k++){const a=k<4?k*Math.PI/2:(k-3.5)/SIDES*2*Math.PI,nx=Math.cos(a),ny=Math.sin(a);cut(nx,ny,nx*x+ny*y+(k<4?r:r*Math.cos(Math.PI/SIDES)))}
+   if(P.length>4){for(let i=0;i<P.length;i+=2)d+=(i?'L':'M')+f(P[i])+' '+f(P[i+1]);d+='z'}}
+  return d};
+
  // the spots. They come in one size on the map, with a smaller one for the small pictures of the Detail view and a tiny one for the tiniest, and a wide picture sticks out past its spot. Each stays inside its picture's stream and lies under the names. fit() finds the middle of a picture, and which size it is, from the clear box it starts with
- const SIZES=[[22,13],[42,32],[1/0,62]],fit=(g,c)=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
-  const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);c.setAttribute('cx',q.x.toFixed(1));c.setAttribute('cy',q.y.toFixed(1));const big=Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*1.2;c.setAttribute('r',SIZES.find(([upto])=>big<upto)[1])};
+ const SIZES=[[22,13],[42,32],[1/0,62]],fit=g=>{const b=g.firstElementChild,[x,y,w,h]=['x','y','width','height'].map(k=>+b.getAttribute(k)),L=g.transform.baseVal;let m=map.createSVGMatrix();for(let i=0;i<L.numberOfItems;i++)m=m.multiply(L.getItem(i).matrix);
+  const p=map.createSVGPoint();p.x=x+w/2;p.y=y+h/2;const q=p.matrixTransform(m);const big=Math.sqrt(w*h/Math.PI)*Math.hypot(m.a,m.b)*1.2;return[q.x,q.y,SIZES.find(([upto])=>big<upto)[1]]};
  const spots=[],beds=rims.map(r=>{const g=extra('g','br-spots');r.before(g);return g}),inside=new Map();
  // the ages: the Axial Age and the Enlightenment are paler than the streams they cross, and Dark Times is deeper. [its shape, the colour laid over, how much of it]. bright.css draws them from the same numbers
  const SPOT=.34,AGES=[[map.querySelector('rect.nt'),'#fffdf2',.55],[$('sh-lumieres'),'#fffdf2',.64],[$('sh-dark'),'#1c0b30',.29]];map.style.setProperty('--br-spot',SPOT);
  AGES.forEach(([e,c,t],i)=>{e.classList.add('br-age',i<2?'br-pale':'br-deep');e.style.setProperty('--age',c);e.style.setProperty('--much',t)});beds[0].before(AGES[0][0]);
- const ageAt=(x,y)=>{if(y<402)return AGES[0];if(y<1700||y>3500)return;const q=map.createSVGPoint();q.x=x;q.y=y;return AGES.slice(1).find(([e])=>e.isPointInFill(q))},mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return hex(p.map((v,i)=>v+(q[i]-v)*t))};
+ const ageAt=(x,y)=>{if(y<402)return AGES[0];if(y<1700||y>3500)return;return AGES.slice(1).find(([e])=>within(outline(e),x,y))},mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return hex(p.map((v,i)=>v+(q[i]-v)*t))};
  // a picture's cut-outs show what's behind it: its stream, the age it stands in, and its spot
- const behind=(g,c)=>{const f=inside.get(g).getAttribute('fill');if(!/^#[0-9a-f]{6}$/i.test(f))return;const a=ageAt(+c.getAttribute('cx'),+c.getAttribute('cy'));g.style.setProperty('--h',mix(a?mix(f,a[1],a[2]):f,'#ffffff',SPOT))};
- for(const s of map.querySelectorAll('.s'))s.id||='br-s'+[...map.querySelectorAll('.s')].indexOf(s);
- for(const g of map.querySelectorAll('.ic,.way')){const late=g.classList.contains('l9')||g.classList.contains('lt'),k=g.dataset.s,key=k+late;
-  if(!inside.has(key)){const bed=beds[late?beds.length-1:0],clip=mk('clipPath',{id:'br-in-'+inside.size},bed);for(const s of map.querySelectorAll(`.s[data-i="${k}"]`))mk('use',{href:'#'+s.id},clip);inside.set(key,mk('g',{'clip-path':`url(#${clip.id})`},bed))}
-  inside.set(g,map.querySelector(`.s[data-i="${k}"]`));spots.push([g,mk('circle',{class:(g.classList.contains('k0')?'br-k0 ':'')+(late?'br-l9':'')},inside.get(key))])}
- const lay=()=>{for(const[g,c]of spots){fit(g,c);behind(g,c)}for(const g of map.querySelectorAll('.p')){const t=g.querySelector('text');g.classList.toggle('br-low',ageAt(+t.getAttribute('x'),+t.getAttribute('y')-5)===AGES[2])}};lay();
+ const behind=(g,x,y)=>{const f=inside.get(g).getAttribute('fill');if(!/^#[0-9a-f]{6}$/i.test(f))return;const a=ageAt(x,y);g.style.setProperty('--h',mix(a?mix(f,a[1],a[2]):f,'#ffffff',SPOT))};
+ for(const g of map.querySelectorAll('.ic,.way')){const late=g.classList.contains('l9')||g.classList.contains('lt'),k=g.dataset.s;if(!inside.has(k))inside.set(k,[...map.querySelectorAll(`.s[data-i="${k}"]`)]);
+  inside.set(g,inside.get(k)[0]);spots.push([g,mk('path',{class:(g.classList.contains('k0')?'br-k0 ':'')+(late?'br-l9':'')},beds[late?beds.length-1:0]),inside.get(k)])}
+ const lay=()=>{for(const[g,c,E]of spots){const[x,y,r]=fit(g);c.setAttribute('d',round(x,y,r,E.flatMap(outline)));behind(g,x,y)}for(const g of map.querySelectorAll('.p')){const t=g.querySelector('text');g.classList.toggle('br-low',ageAt(+t.getAttribute('x'),+t.getAttribute('y')-5)===AGES[2])}};lay();
 
  for(const a of map.querySelectorAll('.an .a')){const c=extra('path','br-case');a.before(c);copy(c,a,'d')}
  for(const g of map.querySelectorAll('.name')){if(!STREAMS.includes(g.dataset.l))g.classList.add('br-school');if(parseFloat(g.style.fontSize)>=32)for(const t of[...g.querySelectorAll('text')].reverse()){const c=t.cloneNode(true);c.setAttribute('class','br-sh');c.setAttribute('aria-hidden','true');c.setAttribute('display','none');g.prepend(c);copy(c,t,'x','y')}}
@@ -42,8 +62,8 @@ for(const e of map.querySelectorAll('[style*="--h:"],[style*="--c:"]:not(.s)'))f
 
  // an opened stream has copies of its pictures, which slide to their new places. Their spots go along
  const open=()=>{const sub=map.querySelector('#sub'),bands=sub?.querySelector('.bands');if(!bands||sub.querySelector('.br-spots'))return;const bed=extra('g','br-spots');bands.after(bed);
-  const S=[...sub.querySelectorAll('.qi')].map(q=>{const band=bands.querySelector(`[data-b="${q.dataset.b}"]`),id='br-b'+q.dataset.b;band.id=id;if(!bed.querySelector('#in-'+id))mk('use',{href:'#'+id},mk('clipPath',{id:'in-'+id},bed));const c=mk('circle',{},mk('g',{},mk('g',{'clip-path':`url(#in-${id})`},bed)));fit(q.firstElementChild,c);/* there are no ages in there, so the cut-outs take the school's own colour */q.firstElementChild.style.setProperty('--h',`color-mix(in srgb,${band.style.getPropertyValue('--f')},#fff ${SPOT*100}%)`);return[q,c.parentNode]});
-  const go=()=>{for(const[q,g]of S){g.setAttribute('transform',q.getAttribute('transform')||'');g.style.opacity=q.style.opacity}};go();for(const[q]of S)new MutationObserver(go).observe(q,{attributeFilter:['transform','style']})};
+  const S=[...sub.querySelectorAll('.qi')].map(q=>{const band=bands.querySelector(`[data-b="${q.dataset.b}"]`);/* there are no ages in there, so the cut-outs take the school's own colour */q.firstElementChild.style.setProperty('--h',`color-mix(in srgb,${band.style.getPropertyValue('--f')},#fff ${SPOT*100}%)`);return[q,mk('path',{},bed),band,fit(q.firstElementChild)]});
+  const go=()=>{for(const[q,c,band,[x,y,r]]of S){const m=q.transform.baseVal.consolidate()?.matrix,k=m?.a??1;c.setAttribute('d',round(x*k+(m?.e||0),y*k+(m?.f||0),r*k,outline(band)));c.style.opacity=q.style.opacity}};go();const M=new MutationObserver(go);for(const[q]of S)M.observe(q,{attributeFilter:['transform','style']})};
  let turned=document.documentElement.classList.contains('mirrored');
  new MutationObserver(()=>{const on=document.documentElement.classList.contains('mirrored');if(on!==turned){turned=on;again();lay()}}).observe(document.documentElement,{attributeFilter:['class']});
  new MutationObserver(open).observe(map,{attributeFilter:['class']})}
