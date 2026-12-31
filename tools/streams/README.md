@@ -2,12 +2,15 @@
 
 Tap China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, and the stream opens into its schools. Names slide sideways into their school and stay at their dates. The opened stream is a layer of its own over the dimmed map, so nothing on the real map moves.
 
+The other streams open too. They don't split into schools, so they open as one band, a little wider, with everybody and every picture that the plain map leaves out. `solo()` in `streams.js` works that out from the map as it is, so there's nothing to lay out: whoever is added, moved or renamed on the map is right in there as well. Small names and small pictures grow where there's room.
+
 Some of the names in an opened stream are guests: people whose home is another stream, but who belong to this one second, like Ambedkar in Buddhism. They stand on a patch of their own stream’s colour. See [Guests](#guests).
 
 | File | What it is |
 |---|---|
 | `schools.py` | **Start here.** Who lives in which school, from left to right, and who is there as a guest |
 | `measure.py` → `measured.json` | Sizes and places of names, pictures and outlines, read from `index.html` |
+| `periods.py` | The periods of each stream, and of some schools, with their dates, texts and sources |
 | `layout.py`, `solve.cpp` → `layouts/*.json` | Packs the names, then draws the lines between schools as smooth curves around them, so that nothing bulges out suddenly. The same input always gives the same layout |
 | `streams.js`, `streams.css` | How a stream opens, closes and answers taps. School texts of our own are in `TXT`, shades in `SHADE` |
 | `build.py` | Puts all of it into the map. Safe to run again: it replaces what it put in before |
@@ -28,7 +31,27 @@ You need Python 3 with `numpy`, `cvxpy` and `playwright`, and `g++`. `page.py` s
 
 **A guest:** add or take out the name in `GUESTS` in `schools.py`. If their home isn't one of the five streams, run `python3 measure.py` too. Then lay out the stream they're a guest in, build and check.
 
+**A period:** edit `periods.py`, then build. See [Periods](#periods).
+
+**Which pictures stay off the plain map:** `OPEN_ONLY` in `schools.py` is the list. They show once their stream is open, or with Detail on. Add or take out a name, then build.
+
 Don't edit this part of `index.html` by hand. The next build would undo it.
+
+## Periods
+
+An open stream has lighter and darker bands across it, one for each period, and a column of tabs for them beside the dates. A tap on a tab, or in a stream without schools on an empty part of its band, lights up the period's people. A few schools have periods of their own, which take over the tabs while that school is picked.
+
+Each line in `periods.py` has a name, the years it's drawn between, the dates as they're written, a text and its sources. The years and the written dates can differ a little, because people stand on the map by when they worked and not by when they were born. `build.py` turns years into heights with the map's own scale. A band is cut to the stream's shape once, when it's drawn (`cut()` in `streams.js`), so nothing is clipped while the map moves.
+
+**Which get periods.** All 18 streams, and 13 schools: Daoism, New Confucianism, Korea and Japan; Chan and Zen, and Madhyamaka; Sunni kalām and Jewish philosophy; Stoicism, Platonism, Scepticism, Aristotelianism and the Church Fathers. The rest are too short, have too few people, or have no division that their historians use. A school whose periods are the same as its stream's, like Chinese Buddhism, uses the stream's.
+
+**Contested, and our choice.** Every division like this is a simplification, and the texts say so where historians argue about it:
+
+- Indian philosophy's “ages” follow the *Oxford Handbook of Indian Philosophy*. An older habit speaks of ancient, medieval and modern India.
+- “Neo-Daoism” is called Dark Learning, and where Neo-Confucianism ends and Qing learning begins is argued over.
+- McRae's four phases of Chan are a historian's, not the tradition's own.
+- Whether there was a “middle Stoa” is disputed.
+- The periods of the modern streams go by movements, and movements overlap. A band holds whoever stands in those years, whether or not they joined in.
 
 ## Guests
 

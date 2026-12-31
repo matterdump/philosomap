@@ -105,6 +105,9 @@ ISLAM=[
 ]
 
 # the stream's id in index.html (data-s on its people), and its schools
+# Pictures that stay off the plain map and show only once their stream is open (or with Detail on). Add or take out a name here, then run build.py
+OPEN_ONLY='thales atoms meditations dynasties arc turing lightbeam jupiter arendttable'.split()
+
 STREAMS={'china':CHINA,'buddhism':BUDDHISM,'india':INDIA,'islam':ISLAM,'greek':GREEK}
 # the stream's own name on the map (data-l)
 LABELS={'china':'China','buddhism':'Buddhism','india':'India','islam':'Islamic and Jewish thought','greek':'Greece and Rome'}
