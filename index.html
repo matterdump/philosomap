@@ -200,21 +200,19 @@ html.night footer a,html.night .sub a{text-decoration-color:#ece9e166}
 .corner{display:contents}.corner #ach{display:none}
 @media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
 :root{--ax:88px;--eb:28px;--half:calc((100vw - var(--ax) - var(--eb) - var(--sb,0px))/2)}
-html:not(.poster) body header.pad.pad{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;padding:14px 270px 4px;transition:padding .25s}
-html:not(.poster) header h1{font-size:min(52px,4.6vw);min-height:0;cursor:pointer;transition:font-size .25s}html:not(.poster) header h1 :is(s,span){display:none}
-html:not(.poster) header .sub{display:block;margin:0;padding:2px 0 8px;font-size:18px;line-height:1.3;max-height:40px;overflow:hidden;white-space:nowrap;color:var(--soft);transition:max-height .25s,opacity .2s,padding .25s}
-html:not(.poster) .corner{position:absolute;z-index:4;top:14px;right:calc(var(--sb,0px) + var(--eb) + 14px);display:flex;gap:8px;transition:top .25s}
+/* the header is always as low as it is when folded. The rest of it lies over an empty strip at the top of the map (--up), which scrolls away with the map, so folding it never changes the size of anything. --f says how far it's folded, 0 to 1 */
+html:not(.poster) body{--up:54px}html:not(.poster) body>.map{padding-top:var(--up)}
+html:not(.poster) body header.pad.pad{position:relative;box-sizing:border-box;height:52px;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:0;padding:14px 270px 0}
+html:not(.poster) header h1{position:relative;z-index:1;flex:none;font-size:min(52px,4.6vw);min-height:0;cursor:pointer;transform:translateY(calc(var(--f,0)*var(--hy,-20px))) scale(calc(1 - var(--f,0)*var(--hs,.46)))}html:not(.poster) header h1 :is(s,span){display:none}
+html:not(.poster) header .sub{display:block;position:relative;z-index:1;flex:none;margin:0;padding:2px 0 8px;font-size:18px;line-height:1.3;white-space:nowrap;color:var(--soft);pointer-events:none;opacity:calc(1 - 3*var(--f,0));transform:translateY(calc(var(--f,0)*-1*var(--up)))}
+html:not(.poster) .corner{position:absolute;z-index:4;top:6px;right:calc(var(--sb,0px) + var(--eb) + 14px);display:flex;gap:8px}
 html:not(.poster) .corner :is(#pill,#ach){display:flex;align-items:center;gap:7px;height:40px;min-height:0;margin:0;padding:0 16px 0 13px;border:0;border-radius:20px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 html:not(.poster) #pill{background:var(--ink);color:var(--bg)}html.night:not(.poster) #pill{background:var(--accent);color:#17191f}
 html:not(.poster) header .corner #ach{background:#f4e7c1;color:#17191f}.corner #ach svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.corner #ach b{font-weight:700}
 @media(hover:hover){html:not(.poster) .corner button:hover{filter:brightness(1.1)}}
 html:not(.poster) #seek{display:none}
-html:not(.poster) #tools{display:none;position:absolute;z-index:7;top:62px;right:calc(var(--sb,0px) + var(--eb) + 14px);width:330px;box-sizing:border-box;padding:14px 16px 16px;border-radius:16px;background:var(--bg);box-shadow:0 0 0 1px #8885,0 10px 30px #0006}html.night:not(.poster) #tools{background:var(--surface)}
+html:not(.poster) #tools{display:none;position:absolute;z-index:7;top:54px;right:calc(var(--sb,0px) + var(--eb) + 14px);width:330px;box-sizing:border-box;padding:14px 16px 16px;border-radius:16px;background:var(--bg);box-shadow:0 0 0 1px #8885,0 10px 30px #0006}html.night:not(.poster) #tools{background:var(--surface)}
 html:not(.poster) .seeking #tools{display:flex;animation:drop .16s ease-out}html:not(.poster) #tools .tools{flex-direction:column;align-items:stretch;width:100%}html:not(.poster) #tools .tools :is(label,input){width:100%;box-sizing:border-box}html:not(.poster) #tools .zoom{display:none}html:not(.poster) #fb{flex-direction:column;align-items:stretch;gap:4px;width:100%;margin-top:10px}html:not(.poster) #fb :is(select,label){max-width:none;text-align:left}html:not(.poster) #hint:empty{display:none}
-html.compact:not(.poster) body header.pad.pad{padding-top:6px;padding-bottom:6px}
-html.compact:not(.poster) header h1{font-size:28px;line-height:40px}
-html.compact:not(.poster) header .sub{max-height:0;padding:0;opacity:0}
-html.compact:not(.poster) .corner{top:6px}html.compact:not(.poster) #tools{top:54px}
 /* the moments fold away behind a thin strip down the right-hand side */
 html:not(.poster) .map:not(.bare){padding-right:20px}html:not(.poster) .map.map.still.still,html:not(.poster) .map.map.low.low{grid-template-columns:var(--ax) minmax(0,1fr) 0 var(--eb)}
 html:not(.poster) header #rm{position:fixed;z-index:3;inset:0 var(--sb,0px) 0 auto;display:grid;place-items:center end;box-sizing:border-box;width:28px;height:auto;min-height:0;margin:0;padding:0 5px 0 0;border:0;border-radius:0;color:var(--bg);background:linear-gradient(to left,color-mix(in srgb,var(--ink) 72%,transparent),color-mix(in srgb,var(--ink) 50%,transparent) 45%,transparent);box-shadow:none;cursor:pointer}
@@ -230,8 +228,13 @@ body #info#info.ppl.note{bottom:auto;width:372px;max-height:calc(100vh - var(--m
 body:is(.boxl,.boxr) #scroll{display:flex}body:is(.boxl,.boxr) #scroll>svg{flex:none}body:is(.boxl,.boxr) #scroll::before,body:is(.boxl,.boxr) #scroll::after{content:'';flex:none;width:75vw}
 body.boxr #zoom#zoom{right:calc(var(--sb,0px) + var(--eb) + var(--half) + 14px)}body.boxl #zoom#zoom{right:calc(var(--sb,0px) + var(--eb) + 14px)}
 body.boxl #whole#whole{left:calc(var(--ax) + var(--half) + 14px)}body:is(.boxl,.boxr) #whole#whole{bottom:74px}
-@media(prefers-reduced-motion:reduce){html header.pad,html header :is(h1,.sub,.corner,#rm){transition:none!important}}
 }}
+
+/* a link to what's open, beside Close */
+#info #lnk{display:none}#info.ppl #lnk:not([hidden]){display:flex;float:right;align-items:center;gap:6px;height:40px;min-height:0;margin:1px 0 6px 12px;padding:0 10px;border:0;border-radius:20px;background:none;box-shadow:none;color:inherit;font:inherit;font-size:15px;font-weight:700;cursor:pointer;opacity:.8}
+#info #lnk:is(:hover,:focus-visible){opacity:1}#info #lnk svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){#info.ppl #lnk:not([hidden]){margin:0 0 6px 6px}#info #lnk:not(.did) b{display:none}}
+#info#info:has(.steps) #lnk:not([hidden]){position:sticky;top:0;z-index:1;margin-top:0;background:var(--pn);color:var(--tx);border:2.5px solid var(--eg);border-radius:14px;box-shadow:0 3px 0 var(--eg);opacity:1}#info#info:has(.steps) #lnk:not(.did) b{display:none}
 
 /* on a computer the foot of the page runs right across: the quiz button on one side, everything else beside it */
 @media screen{@media not all and (max-width:900px){@media not all and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
@@ -2213,7 +2216,7 @@ html:not(.poster) .map footer>*{grid-column:2;min-width:0}html:not(.poster) .map
 </style>
 <div class="end"></div>
 <div id="zoom" role="group" aria-label="Zoom"><button id="plain" role="switch" aria-checked="false" hidden><i></i>Detail</button><button id="sun"></button><button id="in" aria-label="Zoom in">+</button><button id="full" aria-label="Full size">100%</button><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-pressed="false">Fit</button></div>
-<div id="info" hidden><div id="grab" aria-hidden="true"></div><button id="close">Close</button><p id="say" aria-live="polite"></p><div id="con"></div></div>
+<div id="info" hidden><div id="grab" aria-hidden="true"></div><button id="close">Close</button><button id="lnk" type="button" aria-label="Copy a link to this" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/></svg><b>Copy link</b></button><p id="say" aria-live="polite"></p><div id="con"></div></div>
 <script>/* phone layout: narrow screens, and phones held sideways */var PH=()=>innerWidth<=900||matchMedia('(max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse)').matches;
 {
 // the pictures move when they're pointed at or tapped. Each one is set up the first time it moves, and goes back to exactly how it was drawn when it stops
@@ -2857,6 +2860,8 @@ const midY_=()=>(mid_()-$('scroll').getBoundingClientRect().top)/K;
 const reach=(id,k)=>{const S=[...svg.querySelectorAll(`.s[data-i="${id}"]`)].filter(seen);if(!S.length)return null;const Y=S.map(e=>e.getBBox()),top=Math.min(...Y.map(b=>b.y)),end=Math.max(...Y.map(b=>b.y+b.height)),half=(innerHeight-top_())/2/k;let y=midY_();const away=y<top||y>end;if(away){const n=[...svg.querySelectorAll('.name')].find(g=>L[g.dataset.l][0]===id),b=n?.getBBox();y=b?.width?b.y+b.height/2:(top+end)/2}
  let x0=1e9,x1=-1;const p=svg.createSVGPoint();for(let i=-4;i<=4;i++){p.y=y+i*half/4;for(p.x=8;p.x<W;p.x+=16)if((p.x<x0||p.x>x1)&&S.some(s=>s.isPointInFill(p))){x0=Math.min(x0,p.x-8);x1=Math.max(x1,p.x+8)}}
  return x1<0?null:{x0,x1,y0:y,y1:y,wide:true}};
+// on a computer: how much of the header folds away as the map is scrolled (--up in the styles)
+const UP=54;
 // what was picked, and where it is
 const goal_=k=>{if(DK.goal){const g=DK.goal,r=g.getBoundingClientRect();if(!r.width)return null;const u=unit(r);return g.matches('.unk')?{y0:u.y0,y1:u.y0}:u}
  if(cur>=0&&!last)return{x0:C[cur][3],x1:C[cur][3],y0:C[cur][4],y1:C[cur][4]};
@@ -2880,8 +2885,8 @@ const settle_=()=>{DK.q=0;if(PH()){if(DK.on)unroom();return}if($('info').hidden|
  let g=goal_(K);if(!g){DK.goal=null;return}const[l,r]=view_(),z=$('scroll'),least=mapW()/W;
  if(g.wide){let k=K;for(let i=0;i<3;i++){k=Math.max(last?.22:least,Math.min(K,(r-l-36)/(g.x1-g.x0)));if(last)g=goal_(k)||g}
   if(k<K*.97){const a=svg.getBoundingClientRect(),b=DK.back||{fit,zoom};cancelAnimationFrame(gliding);gliding=0;DK.next=k<least;zoomTo(k);DK.back={...b,at:K};z.scrollLeft+=offX((g.x0+g.x1)/2);box.scrollTop+=offY(g.y0);flip_(a,480);DK.goal=null;return}}
- DK.goal=null;const x=g.x0===undefined?null:(g.x0+g.x1)/2,y=(g.y0+g.y1)/2,rx=x===null?0:offX(x),ry=offY(y),id=++DK.run;
- const put=e=>{if(DK.run!==id)return;if(x!==null)z.scrollLeft+=offX(x)-rx*(1-e);let t=box.scrollTop+offY(y)-ry*(1-e);if(t<1&&document.documentElement.classList.contains('compact'))t=1;box.scrollTop=t};
+ DK.goal=null;const x=g.x0===undefined?null:(g.x0+g.x1)/2,y=(g.y0+g.y1)/2,rx=x===null?0:offX(x),ry=offY(y),id=++DK.run,folded=Math.min(box.scrollTop,UP);
+ const put=e=>{if(DK.run!==id)return;if(x!==null)z.scrollLeft+=offX(x)-rx*(1-e);box.scrollTop=Math.max(folded,box.scrollTop+offY(y)-ry*(1-e))};
  run_(460,put);if(!gliding)setTimeout(()=>put(1),60)};
 const soon_=()=>{DK.q||=requestAnimationFrame(settle_)};
 // closed: the map goes back to its edges, and the moments come back if they were out
@@ -2894,7 +2899,7 @@ new MutationObserver(()=>{if(DK.on)soon_()}).observe($('info'),{attributeFilter:
 $('scroll').addEventListener('click',e=>{if(DK.on&&e.target===$('scroll'))leave()});
 for(const n of['wheel','pointerdown'])box.addEventListener(n,()=>{if(PH())return;DK.run++;cancelAnimationFrame(gliding);gliding=0},{passive:true,capture:true});
 addEventListener('resize',()=>{if(DK.on||document.body.classList.contains('side'))soon_()});
-{const R=document.documentElement,f=()=>{R.style.setProperty('--mt',Math.round(box.getBoundingClientRect().top)+'px');R.style.setProperty('--sb',box.offsetWidth-box.clientWidth+'px')},o=new ResizeObserver(f);o.observe(document.querySelector('header'));o.observe(box);f()}
+{const R=document.documentElement;let was='';const f=()=>{const v=box.offsetWidth-box.clientWidth+'px';if(v!==was)R.style.setProperty('--sb',was=v)};new ResizeObserver(f).observe(box);f()}
 // the badges button sits at the top on a computer, and with the zoom buttons on a phone
 {const put=()=>{const b=$('ach'),ph=PH();if(ph!==!!b.closest('#zoom'))ph?$('plain').after(b):document.querySelector('.corner').append(b)};put();addEventListener('resize',put)}
 // connections: earlier person, kind (t taught, f followed or drawn on, r argued against, e engaged with each other), later person, sentence
@@ -5124,7 +5129,7 @@ const trail=(()=>{const I=$('info'),log=new Map(),BASE={key:null,d:0},run=Date.n
  new MutationObserver(soon).observe(I,{attributeFilter:['hidden']});new MutationObserver(soon).observe(svg,{attributeFilter:['class']});
  // after a reload the box is shut, so its old steps are skipped
  if(history.state?.d)jump(history.state.d);
- return(key,redo)=>{want={key,redo};soon()}})();
+ return(key,redo)=>{want={key,redo};soon();document.dispatchEvent(new CustomEvent('view',{detail:key}))}})();
 // a stream, opened again
 const again_=id=>{const s=[...svg.querySelectorAll(`.s[data-i="${id}"]`)].find(seen);clear();if(s){last=s;pick(id)}};
 // a country, an institution or a movement: its people light up, and the map moves to the middle of them
@@ -5425,18 +5430,42 @@ document.addEventListener('ach',e=>{const{id=e.detail,box}=typeof e.detail==='ob
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('ach').animate([{boxShadow:'inset 0 0 0 999px #ffffff00'},{boxShadow:'inset 0 0 0 999px #ffffffcc',offset:.3},{boxShadow:'inset 0 0 0 999px #ffffff00'}],{duration:900,iterations:2})})}
 // keep that row's right end just inside the map's right edge, wherever the moments or the sidebar leave it
 {const g=$('gut'),set=()=>{const r=g.getBoundingClientRect();$('zoom').style.setProperty('--zr',(r.height?Math.max(14,document.documentElement.clientWidth-r.left+8):42+box.offsetWidth-box.clientWidth)+'px')},ro=new ResizeObserver(()=>requestAnimationFrame(set));for(const e of[g,$('scroll'),document.body])ro.observe(e);addEventListener('resize',set);document.addEventListener('transitionend',set);set()}
-// on a computer: the top rolls up once you go down the map or zoom in past the fitted view, and comes back at the top of the fitted map
-{const R=document.documentElement,m=document.querySelector('.map'),f=$('fit'),h=document.querySelector('header h1');let force='',y0=0;
- // force: the top was pulled open, or pushed shut, by hand. It's let go again as soon as you go further down the map
- const set=()=>{const zoomed=f.getAttribute('aria-pressed')==='false',y=m.scrollTop,was=R.classList.contains('compact'),auto=zoomed||y>(was?0:24)&&(was||m.scrollHeight-m.clientHeight>130);if(force&&y>y0+8)force='';y0=Math.min(y0,y);if(force==='open'&&!auto)force='';const v=!PH()&&(force?force==='shut':auto);if(v!==was)R.classList.toggle('compact',v)},
- pull=open=>{if(PH()||open!==R.classList.contains('compact'))return;force=open?'open':'shut';y0=m.scrollTop;set()};
- m.addEventListener('scroll',set,{passive:true});new MutationObserver(set).observe(f,{attributeFilter:['aria-pressed']});addEventListener('resize',set);set();
- // as on a phone: a click on the title, or going on up once you're at the top of the map, brings the whole of it back
- h.addEventListener('click',()=>pull(R.classList.contains('compact')));
- addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||!e.target.closest)return;const top=e.target.closest('header')&&!e.target.closest('#tools,#rm');if(e.deltaY<0&&(top||m.contains(e.target)&&m.scrollTop<=0))pull(true);else if(e.deltaY>0&&top)pull(false)},{passive:true});
- let t0=null;m.addEventListener('pointerdown',e=>{t0=e.clientY},{passive:true});m.addEventListener('pointermove',e=>{if(t0===null||e.pointerType==='mouse'&&!(e.buttons&1))return;if(m.scrollTop>0){t0=e.clientY;return}if(e.clientY-t0>28){t0=null;pull(true)}},{passive:true});m.addEventListener('touchmove',e=>{if(t0!==null&&e.touches.length===1&&m.scrollTop<=0&&e.touches[0].clientY-t0>28){t0=null;pull(true)}},{passive:true})}
-// links from the quiz: #who=Name opens one person's profile, #matches=Name|Name lights those people up, #seq=key opens a thought experiment
+// on a computer: the header folds away with the first bit of scrolling, exactly as far as the map has moved, and comes back the same way.
+// Only the header itself and the card's top edge are touched here: anything that resizes the map, or sets a style on the whole page, makes scrolling stutter
+{const H=document.querySelector('header'),h=H.querySelector('h1'),I=$('info');let f=-1,q=0;
+ const fold=()=>{q=0;if(PH())return;const v=Math.max(0,Math.min(1,box.scrollTop/UP));if(v===f)return;f=v;H.style.setProperty('--f',v.toFixed(3));I.style.setProperty('--mt',Math.round(52+UP*(1-v))+'px')},
+ // the small title is 28px high, in the middle of the 52px that stay
+ fitted=()=>{if(PH()){f=-1;return}H.style.setProperty('--hs',Math.max(0,1-28/parseFloat(getComputedStyle(h).fontSize)).toFixed(3));H.style.setProperty('--hy',(26-h.offsetTop-h.offsetHeight/2).toFixed(1)+'px');fold()};
+ box.addEventListener('scroll',()=>{q||=requestAnimationFrame(fold)},{passive:true});addEventListener('resize',fitted);new ResizeObserver(fitted).observe(h);fitted();
+ // a click on the title goes to the top of the map, or folds the header if it's there already
+ h.addEventListener('click',()=>{if(!PH())box.scrollTo({top:box.scrollTop>2?0:UP,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
+ // a wheel over the header moves the map too
+ H.addEventListener('wheel',e=>{if(!PH()&&!e.ctrlKey&&!e.metaKey&&!e.target.closest('#tools'))box.scrollBy(0,e.deltaY*(e.deltaMode?30:1))},{passive:true})}
+// a link for everything that opens in the box, by its name: #show=university-of-oxford. People have #who= and pictures #seq=, as in the quiz.
+// Changing a name here breaks the links people have already shared
+const LINKS=(()=>{let open=null,slug=null;const make=()=>{open=new Map();slug=new Map();
+ const tidy=t=>flat(t).replace(/^(the|a|an) /,'').replace(/ /g,'-'),put=(k,n,f)=>{if(open.has(n))return;open.set(n,f);slug.set(k,n)};
+ for(const g of GS)put('g:'+g[0],tidy(g[0]),()=>gather(g));
+ // a stream or a school that shares its name with a group: china is the place, china-stream the stream
+ for(const n of new Set([...svg.querySelectorAll('.name')].map(g=>g.dataset.l))){const t=tidy(n),u=open.has(t)?t+'-stream':t;put('l:'+n,u,()=>{const E=[...svg.querySelectorAll('.name')].filter(g=>g.dataset.l===n);visit(E.find(seen)||E[0])});if(L[n][0]&&!slug.has('s:'+L[n][0]))slug.set('s:'+L[n][0],u)}
+ for(const k in D)if(!slug.has('s:'+k))put('s:'+k,k+'-stream',()=>again_(k));
+ CATS.forEach(([k,n])=>put('c:'+k,tidy(n),()=>browse(k)));put('c:','categories',()=>browse(''));
+ C.forEach((c,i)=>put('m:'+i,tidy(c[1]),()=>turn(i)));
+ for(const e of svg.querySelectorAll('[data-t]:not(.ic,.ic *)'))put(e.matches('.unk')?'u':'t:'+e.dataset.t,e.matches('.unk')?'who-comes-next':e.dataset.t+(open.has(e.dataset.t)?'-arrow':''),()=>visit(e));
+ for(const e of svg.querySelectorAll('.bdh'))put('b:'+e.dataset.b,'between-'+e.dataset.b.replace('|','-and-'),()=>{const E=[...svg.querySelectorAll('.bdh')].filter(x=>x.dataset.b===e.dataset.b);clear();last=E.find(seen)||e;BD.open(last)})};
+ return{
+ // the end of the address for a view, from the name it gives trail(). Nothing for the parts of an opened stream, which have none
+ to:k=>{if(!open)make();const v=k.slice(2);if(k==='a')return'#badges';if(k[0]==='p')return'#who='+encodeURIComponent(v);if(k[0]==='w')return'#show='+(v<0?-v+'-bce':+v||1);
+  if(k[0]==='t'){const t=v.split('#')[0];if(svg.querySelector(`.ic[data-t="${t}"]`))return'#seq='+t}
+  return slug.has(k)?'#show='+slug.get(k):''},
+ open:n=>{if(!open)make();const y=/^(\d{1,4})(-bce)?$/.exec(n);if(y){const t=y[2]?-y[1]:+y[1]===1?0:+y[1];return t>=-600&&t<=new Date().getFullYear()?()=>when(t):null}return open.get(n)}}})();
+{const b=$('lnk'),t=b.querySelector('b');let at='',wait=0;const calm=()=>{clearTimeout(wait);b.classList.remove('did');t.textContent='Copy link'};
+ document.addEventListener('view',e=>{const h=LINKS.to(e.detail);if(h!==at)calm();at=h;b.hidden=!h});
+ b.onclick=async()=>{const u=location.href.split(/[?#]/)[0]+at;let ok=true;try{await navigator.clipboard.writeText(u)}catch{const x=document.createElement('textarea');x.value=u;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{ok=false}x.remove();b.focus({preventScroll:true})}
+  calm();if(!ok){prompt('Copy this link:',u);return}b.classList.add('did');t.textContent='Copied';wait=setTimeout(calm,1800)}}
+// links into the map: #who=Name opens one person's profile, #matches=Name|Name lights those people up, #seq=key opens a picture or a thought experiment, #show=name anything else
 {const go=()=>{if(location.hash==='#badges'){$('ach').click();return}const s=/^#seq=([a-z]+)$/.exec(location.hash);if(s){const q=svg.querySelector(`.ic[data-t="${s[1]}"]`);if(q){document.dispatchEvent(new Event('found'));if(PH()&&!low)mode(false);visit(q);snap()}return}
+  const w=/^#show=(.+)$/.exec(location.hash);if(w){let f;try{f=LINKS.open(decodeURIComponent(w[1]).toLowerCase())}catch{}if(f){document.dispatchEvent(new Event('found'));f();snap()}return}
   const m=/^#(who|matches)=(.+)$/.exec(location.hash);if(!m)return;let v;try{v=m[2].split('|').map(x=>plain(decodeURIComponent(x)))}catch{return}
   const E=v.map(n=>G.find(g=>plain(g.dataset.n)===n)||G.find(g=>plain(P[g.dataset.n][0])===n)).filter(Boolean);if(!E.length)return;
   document.dispatchEvent(new Event('found'));

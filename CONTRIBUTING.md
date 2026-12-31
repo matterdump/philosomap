@@ -74,7 +74,8 @@ Search the file for the text in the second column. Some of these lines are very 
 - Everything opens in one box. On a computer it's a rounded card over one half of the map, on the opposite side from what was picked, and the map moves until that's in the middle of the other half. On a phone it's a sheet. No pop-ups at the bottom.
 - Opening the card never changes the zoom for a name or a picture. The map zooms out only for a stream that's too wide for its half. The moments step aside while the card is open, and come back if they were out.
 - The poster shows only the simple map. To remake it after a change, run `python3 tools/poster/build.py`. It makes a letter-size PDF, an 18 × 24 inch PDF and a PNG. Always look at the PDFs too, because printing can shift things that look fine on screen.
-- On a computer, the zoom bar runs along the bottom with Detail in it. Search and Badges are at the top right, and the moments fold away behind the thin strip down the right-hand edge. The header shrinks as you scroll, as it does on a phone, and comes back with a click on the title or by scrolling up at the top of the map.
+- On a computer, the zoom bar runs along the bottom with Detail in it. Search and Badges are at the top right, and the moments fold away behind the thin strip down the right-hand edge. The header folds away with the first bit of scrolling, as it does on a phone, and comes back at the top of the map. A click on the title goes there.
+- Folding the header must never resize the map or set a style on the whole page. Either one makes scrolling and zooming stutter.
 - On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
 ## Rules for pictures
@@ -94,9 +95,16 @@ Search the file for the text in the second column. Some of these lines are very 
 
 ## Links into the map
 
-The [quiz](https://github.com/matterdump/philquiz) uses these, so keep them working:
+To get a link, open something on the map and press **Copy link**, beside Close. On a phone it's the chain symbol. Put these after `https://matterdump.github.io/philosomap/`:
 
 - `#who=Hume` opens a profile.
+- `#seq=trolley` opens a picture or a thought experiment.
+- `#show=university-of-oxford` opens anything else by its name: a place, an institution, a movement, a school, a field, a moment or a category. Use small letters, with hyphens for spaces, and leave out "the" at the start.
+- `#show=china-stream` opens a stream that shares its name with a place or a movement. `#show=china` is the place.
+- `#show=1650` or `#show=500-bce` shows who was alive then.
 - `#matches=Hume|Kant` lights people up.
-- `#seq=trolley` opens a thought experiment.
 - `#badges` opens the badges.
+
+The parts of an opened stream don't have links yet.
+
+The [quiz](https://github.com/matterdump/philquiz) uses `#who`, `#matches`, `#seq` and `#badges`, so keep them working. Renaming something breaks the links people have already shared to it.
