@@ -4,5 +4,19 @@
 <script>
 const F=document.getElementById('f'),O=document.getElementById('out'),wait=ms=>new Promise(r=>setTimeout(r,ms)),med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];let W,D;const R=[],say=t=>{R.push(typeof t==='string'?t:JSON.stringify(t));O.textContent=R.slice(-60).join('\n')},$=q=>D.querySelector(q),$$=q=>[...D.querySelectorAll(q)];
 const open_=(ref,h='')=>new Promise(r=>{F.onload=async()=>{W=F.contentWindow;D=F.contentDocument;await wait(1500);r()};F.src=new URL('../'+ref+'/index.html?'+Math.random()+h,location.href)});
-document.getElementById('go').onclick=async()=>{O.textContent='running';R.length=0;try{const v=await(0,eval)('(async()=>{'+document.getElementById('cmd').value+'})()');if(v!==undefined)say(v);say('DONE')}catch(e){say('ERR '+e.stack)}};
+const run=async()=>{O.textContent='running';R.length=0;try{const v=await(0,eval)('(async()=>{'+document.getElementById('cmd').value+'})()');if(v!==undefined)say(v);say('DONE')}catch(e){say('ERR '+e.stack)}};
+
+document.getElementById('go').onclick=run;document.getElementById('cmd').addEventListener('input',e=>{if(e.target.value.endsWith('//go'))run()});
+const tch=(t,el,x,y)=>{const T=new W.Touch({identifier:1,target:el,clientX:x,clientY:y});el.dispatchEvent(new W.TouchEvent(t,{bubbles:true,cancelable:true,touches:t==='touchend'?[]:[T],changedTouches:[T],targetTouches:t==='touchend'?[]:[T]}))};
+const raf=()=>new Promise(r=>W.requestAnimationFrame(r));
+// one frame: what it costs the page's main thread (style, layout, paint, commit), and the gap since the last frame
+const frame=f=>new Promise(r=>W.requestAnimationFrame(t=>{const a=performance.now();f&&f();const c=new MessageChannel();c.port1.onmessage=()=>r([performance.now()-a,t]);c.port2.postMessage(0)}));
+const q=(a,p)=>[...a].sort((x,y)=>x-y)[Math.min(a.length-1,a.length*p|0)].toFixed(1);
+const stat=F_=>{const w=F_.map(x=>x[0]),g=F_.slice(1).map((x,i)=>x[1]-F_[i][1]);return`work med ${q(w,.5)} p90 ${q(w,.9)} max ${q(w,1)} | gap mean ${(g.reduce((a,b)=>a+b,0)/g.length).toFixed(1)} p90 ${q(g,.9)} max ${q(g,1)}`};
+const idle=async(n=60)=>{const L=[];for(let i=0;i<n;i++)L.push(await frame());return'idle '+stat(L)};
+const drag=async(n=40)=>{const I=$('#info'),r=I.getBoundingClientRect(),y0=Math.max(r.top,0)+20,el=$('#say')||I,L=[];tch('touchstart',el,200,y0);for(let i=1;i<=n;i++)L.push(await frame(()=>tch('touchmove',el,200,y0+(i<n/2?-i*4:-(n-i)*4))));tch('touchend',el,200,y0);await wait(500);return'drag '+stat(L)};
+const go=async n=>{const g=$(`#map .p[data-n="${n}"]`);g.scrollIntoView({block:'center',inline:'center'});await wait(400);const r=g.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerType:'touch',view:W};g.dispatchEvent(new W.PointerEvent('pointerdown',o));g.dispatchEvent(new W.PointerEvent('pointerup',o));(g.querySelector('text')||g).dispatchEvent(new W.MouseEvent('click',o))};
+const detail=async(steps=8)=>{for(let i=0;i<steps&&($('#plain').hidden||i<steps&&steps<8);i++){$('#in').click();await wait(400)}if($('#plain').getAttribute('aria-checked')!=='true'){$('#plain').click();await wait(1500)}};
+const css=(t)=>{const e=D.createElement('style');e.textContent=t;D.head.append(e);return e};
+const big=k=>{F.style.transformOrigin='0 0';F.style.transform=k===1?'':`scale(${k})`};
 </script>
