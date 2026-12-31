@@ -24,7 +24,7 @@ This repository is the only up-to-date copy of the map. Copies anywhere else are
 | `tools/newer/` | The newer philosophers (since about 1990): one line per person in `entries_*.txt`, and `patch.py` to put them on a copy of the map. See its README. |
 | `tools/fields/` | The 14 fields and 5 religious traditions, and `patch.js` that adds them to the map. |
 | `tools/own-words/` | Lecture and talk videos for each person ("in their own words"): `spec.txt` → `build.py` → `videos.json` → `patch.js`. |
-| `tools/steps/`, `tools/four-sequences/`, `tools/chineseroom/` | Step-by-step thought experiments. |
+| `tools/steps/`, `tools/four-sequences/`, `tools/cow-sequence/`, `tools/chineseroom/` | Step-by-step thought experiments. |
 | `tools/four-animations/` | Movement for four of the pictures. |
 | `tools/achievements/` | The badges. |
 | `tools/poster/` | `build.py` makes the poster from the live map: letter, 18 × 24 inches and PNG. Meant to be run again. |

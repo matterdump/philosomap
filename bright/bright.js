@@ -79,7 +79,7 @@ let from=null;addEventListener('pointerdown',e=>{from=[e.clientX,e.clientY]},tru
 $('scroll').addEventListener('click',e=>{if(!from||Math.hypot(e.clientX-from[0],e.clientY-from[1])>8)return;if(e.target.closest?.('.p,.name,.ic,.dv,.vc,.unk,.q,.qi,.blab'))burst(e.clientX,e.clientY,12,58,620)},true);
 
 // ---- the Badges button counts what's been earned, and fills up. The total is read off the badges themselves once they've been opened
-{const b=$('ach'),n=document.createElement('span');let of=31;n.className='br-n';b.append(n);
+{const b=$('ach'),n=document.createElement('span');let of=32;n.className='br-n';b.append(n);
  const have=()=>{try{const a=JSON.parse(localStorage.getItem('philo-badges'));return Array.isArray(a)?new Set(a).size:0}catch{return 0}};let was=have();
  const show=()=>{const k=Math.min(have(),of);n.textContent=k+'/'+of;b.style.setProperty('--won',100*k/of+'%');b.setAttribute('aria-label',`Achievements, ${k} of ${of} badges`)};
  b.addEventListener('click',()=>setTimeout(()=>{const t=[...document.querySelectorAll('#con .bh small')].map(e=>/(\d+)\D+(\d+)\s*$/.exec(e.textContent)).filter(Boolean).reduce((a,m)=>a+ +m[2],0);if(t)of=t;show()}));
