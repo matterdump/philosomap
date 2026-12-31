@@ -21,7 +21,7 @@ body{background:var(--dots),var(--bg);color:var(--ink)}
 #map .bd{fill:var(--edge)}
 #map .s:focus-visible{stroke:#fff;stroke-width:8}
 #map:not(.dim) .p:not(:hover):not(.on):not(:focus-visible) text{fill:light-dark(#2b1040,#150a26)}
-#map:not(.dim) :is(.name,.axl):not(:hover,:focus-visible,.on) text{stroke:light-dark(#2b1040,#fffdf6)}
+#map:not(.dim) :is(.name,.axl):not(:hover,:focus-visible,.on) text{fill:#fff;stroke:#2b1040}
 #map .br-rim{pointer-events:none}#map .br-rim path{fill:none;stroke:#fff;stroke-width:19;stroke-opacity:.42;stroke-linejoin:round}#map .br-rim rect{fill-opacity:.15}
 #map .bd{stroke:var(--edge);stroke-width:1.6}
 /* the arrows from one stream to another: yellow, in a dark casing */
@@ -31,7 +31,8 @@ body{background:var(--dots),var(--bg);color:var(--ink)}
 #m{overflow:visible}#m path{stroke:#2b1040;stroke-width:3;paint-order:stroke;stroke-linejoin:round}
 /* the lettering of streams and schools stands up off the map. Schools are pale yellow, streams white */
 #map .name .br-sh{fill:#2b1040;stroke:#2b1040;translate:0 .085em;pointer-events:none}
-#map:not(.dim) .name.br-school text:not(.br-sh){fill:#fff3a3}
+#map:not(.dim) .name.br-school:not(:hover,:focus-visible,.on) text:not(.br-sh){fill:#fff3a3}
+#map .name.name .br-sh.br-sh{fill:#2b1040;stroke:#2b1040}#map.dim #m path{stroke-opacity:0}
 #map.dim .name:not(.in) .br-sh{opacity:0}
 /* the lines out to the moments */
 #lm stop,.ln stop{stop-color:light-dark(#8a1f6b,#1c0b30)}.ln stop:not(:first-child){stop-color:light-dark(#d0418f,#ff8fb1)}
@@ -188,7 +189,7 @@ footer .more li::before{width:13px;height:13px;box-shadow:inset 0 0 0 2px var(--
 #br-who p::before{content:'';position:absolute;left:-10px;top:50%;width:15px;height:15px;margin-top:-8px;border:2.5px solid var(--edge);border-width:0 0 2.5px 2.5px;background:var(--panel);rotate:45deg;border-radius:0 0 0 3px}
 /* on the map: over the name, like a pin */
 #scroll{position:relative}
-.br-pin{position:absolute;z-index:2;width:66px;height:66px;margin:-76px 0 0 -33px;font-size:66px;line-height:1;pointer-events:none;transform-origin:50% 115%}
+.br-pin{position:absolute;z-index:2;width:58px;height:58px;margin:-68px 0 0 -29px;font-size:58px;line-height:1;pointer-events:none;transform-origin:50% 115%}
 .br-pin::before{content:'';position:absolute;left:50%;bottom:-6px;width:16px;height:16px;margin-left:-8px;rotate:45deg;background:var(--gold);border:3px solid var(--edge);border-top-color:transparent;border-left-color:transparent;box-sizing:border-box}
 .br-pin::after{content:'';position:absolute;z-index:-1;inset:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--edge),0 6px 14px #0007}
 .br-pin.low{margin-top:12px;transform-origin:50% -15%}.br-pin.low::before{bottom:auto;top:-6px;rotate:225deg}
