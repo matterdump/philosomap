@@ -65,6 +65,7 @@ Search the file for the text in the second column. Some of these lines are very 
 | The form for proposing a change | `<dialog id="prop"`, and `/* who wrote it` for how it works |
 | The schools and the periods inside an opened stream | Not here. Change `tools/streams/` and build it again (see its README) |
 | Which pictures wait for their stream to be opened | `OPEN_ONLY` in `tools/streams/schools.py`, then build again |
+| The pictures drawn for one school | `PICS` in `tools/streams/schools.py`, and `tools/icons/art7.py`. `tools/streams/README.md` says how to add one |
 
 **Connections** look like this: `[24, "r", 1139, "Hobbes thought that…"]`. That's the earlier person, the kind of link, the later person, and a sentence. The kinds are `t` (taught), `f` (followed or drew on), `r` (argued against) and `e` (engaged with each other). A `1` at the end means two Stanford Encyclopedia articles link the pair.
 

@@ -5,7 +5,7 @@ It can be run again and again: whatever an earlier run put in is replaced. It st
 """
 import json,os,sys,re
 H=os.path.dirname(os.path.abspath(__file__));src,dst=sys.argv[1:3]
-sys.path.insert(0,H);from schools import STREAMS,LABELS,OPEN_ONLY,guests;from periods import S as ERAS,IN as WITHIN
+sys.path.insert(0,H);from schools import STREAMS,LABELS,OPEN_ONLY,PICS,guests;from periods import S as ERAS,IN as WITHIN
 s=open(src,encoding='utf8',newline='').read();BB={q['t']:q['bb'] for q in json.load(open(H+'/measured.json'))['ic']}
 D={}
 for k,BS in STREAMS.items():
@@ -46,6 +46,9 @@ def eras(L):
     assert all(a[2]<=b[1] for a,b in zip(L,L[1:])) and all(q[1]<q[2] and len(q[5])>=1 for q in L),L[0]
     return [[q[0],round(yat(q[1]),1),round(yat(q[2]),1),q[3],q[4],next((u for u in q[5] if u[1]==':'),'')] for q in L]
 assert set(ERAS)<=set(re.findall(r'class="s" data-i="(\w+)"',s)) and all(n in [b[0] for b in STREAMS[k]] for k in WITHIN for n in WITHIN[k])
+# the pictures drawn for a school are all in the page, and marked, and each of them is in its stream
+for k,L in PICS.items():
+    for n,*_ in L: assert re.search(rf'<g class="ic(?: so sch" data-s="{k}|[^"]*" data-s="\w+)" data-t="{n}"',s) and any(q[0]==2 and q[1]==n for q in D[k]['items']),n
 P={k:{'s':eras(L),**({'in':{n:eras(q) for n,q in WITHIN[k].items()}} if k in WITHIN else {})} for k,L in ERAS.items()}
 js=open(H+'/streams.js',encoding='utf8').read().replace('/*DATA*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*PERIODS*/',json.dumps(P,ensure_ascii=False,separators=(',',':')))
 css=open(H+'/streams.css',encoding='utf8').read()
@@ -65,13 +68,15 @@ def hook(old,new):
 block(css,'#con .badges{display:grid','css');block(js,'/* achievements: kept in this browser only */','js')
 # the pictures that wait for their stream to be opened
 def waits(m):
+    if ' sch' in m[1]: return m[0]
     c=[x for x in m[1].split() if x!='so'];n=re.search(r'data-t="([^"]+)"',m[0])[1]
     if n in OPEN_ONLY: c.append('so');left.discard(n)
     return m[0].replace(f'class="{m[1]}"','class="'+' '.join(c)+'"',1)
 left=set(OPEN_ONLY);s=re.sub(r'<g class="(ic(?: [^"]*)?)"[^>]*>',waits,s);assert not left,left
-hook("svg.querySelectorAll('.ic.k0').length","svg.querySelectorAll('.ic:is(.k0,.so)').length")
+hook("svg.querySelectorAll('.ic.k0').length","svg.querySelectorAll('.ic:is(.k0,.so):not(.sch)').length")
 hook("const visit=g=>{clear();","const SUB={on:null,hold:false,takes(){return false},open(){},shut(){}};\nconst visit=g=>{if(SUB.takes(g))return;clear();")
 hook("const clear=()=>{lit=null;","const clear=()=>{if(SUB.on&&!SUB.hold)SUB.shut();lit=null;")
+hook("filter(i=>vis(i)||SINCE(i));if(M.length)chips(cat($('con'),'','Goes with')","filter(i=>vis(i)||SINCE(i)||SUB.has?.(i));if(M.length)chips(cat($('con'),'','Goes with')")
 hook("away=()=>{if(lit&&PH())","away=()=>{if((lit||SUB.on)&&PH())")
 hook("const deep=()=>{if(K>=.395","const deep=()=>{if(!SUB.on&&K>=.395")
 hook("folk([...svg.querySelectorAll(`.p[data-s=\"${id}\"]`)].map(g=>NM.indexOf(g.dataset.n)),$('con'))};\nconst person=","folk([...svg.querySelectorAll(`.p[data-s=\"${id}\"]`)].map(g=>NM.indexOf(g.dataset.n)),$('con'));if(!SUB.hold)SUB.open(id,!!t)};\nconst person=")

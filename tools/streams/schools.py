@@ -104,10 +104,10 @@ ISLAM=[
  ('On their own','',['Nasr','Shariati','al-Attas','al-Jabri','Mernissi'],None),
 ]
 
-# the stream's id in index.html (data-s on its people), and its schools
 # Pictures that stay off the plain map and show only once their stream is open (or with Detail on). Add or take out a name here, then run build.py
 OPEN_ONLY='thales atoms meditations dynasties arc turing lightbeam jupiter arendttable'.split()
 
+# the stream's id in index.html (data-s on its people), and its schools
 STREAMS={'china':CHINA,'buddhism':BUDDHISM,'india':INDIA,'islam':ISLAM,'greek':GREEK}
 # the stream's own name on the map (data-l)
 LABELS={'china':'China','buddhism':'Buddhism','india':'India','islam':'Islamic and Jewish thought','greek':'Greece and Rome'}
@@ -152,3 +152,37 @@ def guests(stream):
     every=[n for g in out for n in g];home={n for b in BS for n in b[2]}
     assert len(set(every))==len(every) and not home&set(every),f'{stream}: a guest is there twice, or is at home there: {[n for n in every if every.count(n)>1 or n in home]}'
     return out
+
+# Every school has a picture. Where the map's own pictures leave one without, it gets one here: (picture, school, who it stands beside).
+# Most were drawn for this (tools/icons/art7.py). They have the class "sch" in index.html, and show nowhere but in their opened stream.
+# The others are at home in another stream, and stand here as well while this one is open.
+PICS={
+ 'china':[
+  ('taiji','Neo-Confucianism','Zhou Dunyi'),('dawn','Qing philosophy','Huang Zongxi'),('oceanwave','New Confucianism','Xiong Shili'),
+  ('mrscience','Reform','Hu Shi'),('cloudladder','Mohism','Mozi'),('stump','Legalism','Han Fei'),
+  ('horserider','Korea','T’oegye'),('bodhi','Chinese Buddhism','Bodhidharma'),('dewmoon','Japan','Dōgen'),
+  ('canal','Japan','Nishida'),
+ ],
+ 'buddhism':[
+  ('vajra','Shingon','Kūkai'),('goldlion','Huayan','Fazang'),('lotus','Tiantai and Nichiren','Zhiyi'),
+  ('whitepath','Pure Land','Hōnen'),('debate','Tibetan Buddhism','Tsongkhapa'),('palmleaf','Theravāda','Buddhaghosa'),
+  ('storehouse','Yogācāra','Vasubandhu'),('ninereasons','Buddhist logic','Dignāga'),('sutrablock','Modern Chinese Buddhism','Taixu'),
+  ('stupadome','Dalit Buddhism','Ambedkar'),
+ ],
+ 'india':[
+  ('wolfprints','Cārvāka','Bṛhaspati'),('mirrorcity','Kashmir Shaivism','Abhinavagupta'),('motes','Vaiśeṣika','Kaṇāda'),
+  ('postorman','Nyāya','Akṣapāda Gautama'),('damaru','Grammarians','Pāṇini'),('loom','Bhakti and Sikhism','Kabir'),
+  ('lameblind','Sāṃkhya and Yoga','Īśvarakṛṣṇa'),('catkitten','Theistic Vedānta','Rāmānuja'),('frogwell','Neo-Vedānta','Vivekananda'),
+  ('firealtar','Mīmāṃsā','Jaimini'),('threadball','Ājīvikas','Makkhali Gosāla'),('blindelephant','Jainism','Siddhasena'),
+  ('twooceans','Islam in India','Dara Shikoh'),('wheel','Indian Buddhism','Buddha'),
+ ],
+ 'islam':[
+  ('citadel','Hanbalism','Ibn Taymiyya'),('anotherpillar','Muʿtazila','Wāṣil ibn ʿAṭāʾ'),('cottonfire','Sunni kalām','al-Ghazālī'),
+  ('lights','Illuminationism','Suhrawardī'),('bluedome','School of Isfahan','Mullā Ṣadrā'),('animalscase','Ismaili philosophy','Brethren of Purity'),
+  ('hayy','Andalusian falsafa','Ibn Ṭufayl'),('firmestbond','Islamic modernism','al-Afghānī'),
+ ],
+ 'greek':[
+  ('measure','Sophists','Protagoras'),('stormpig','Scepticism','Pyrrho'),('hagiasophia','Byzantium','Psellos'),
+  ('city','Church Fathers','Augustine'),
+ ],
+}

@@ -13,7 +13,7 @@ A thick dark outline, filled with a few soft, flat colours (the owner asked for 
 
 ## How it's stored
 
-`art*.py` hold the drawings in short notation: `{y}` is a gold fill, `{sy}` a gold line, `{K}` filled with the outline colour, `{-}` no outline, `{w12}` a line 12 wide. The third part, where there is one, is how the picture moves: its line in `MO` in `index.html`, which finds the parts by their place in the drawing, so the two are written together.
+`art*.py` hold the drawings in short notation (`art7.py` has the ones that show only in an opened stream): `{y}` is a gold fill, `{sy}` a gold line, `{K}` filled with the outline colour, `{-}` no outline, `{w12}` a line 12 wide. The third part, where there is one, is how the picture moves: its line in `MO` in `index.html`, which finds the parts by their place in the drawing, so the two are written together.
 
 Some pictures were good as they were and only needed the new colours. For those, `paint` takes the drawing from before (kept in `before.json`) and says what each part becomes. The parts keep their places, so such a picture goes on moving as it did.
 

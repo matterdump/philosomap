@@ -35,6 +35,13 @@ You need Python 3 with `numpy`, `cvxpy` and `playwright`, and `g++`. `page.py` s
 
 **Which pictures stay off the plain map:** `OPEN_ONLY` in `schools.py` is the list. They show once their stream is open, or with Detail on. Add or take out a name, then build.
 
+**Every school has a picture**, except the ones called "On their own". Most have one from the map. The rest get theirs from `PICS` in `schools.py`, which says which school it's in and who it stands beside:
+
+- 41 were drawn for this. Their drawings are in `tools/icons/art7.py`, and they have the class `so sch` in `index.html`, where they stand on top of their person. They show nowhere but in their opened stream, so not in Detail either. Finding one by search or by its link opens the stream.
+- Five are at home in another stream (the wall, the dewdrop, the canal, the wheel and the City of God), and are shown here a second time while this one is open.
+
+To add one: draw it in `tools/icons/art7.py`, put its group into `index.html` like the others with its `Q`, `SRC`, `RI` and, if there's an article, `STE` lines, add it to `PICS`, then measure, lay out and build.
+
 Don't edit this part of `index.html` by hand. The next build would undo it.
 
 ## Periods

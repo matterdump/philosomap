@@ -9,7 +9,7 @@ stream spreading over its neighbours no more than it has to. The settings are ab
 """
 import json,re,subprocess,sys,os
 import numpy as np
-from schools import STREAMS,guests
+from schools import STREAMS,PICS,guests
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 STM=sys.argv[1]
 # China and Greece were laid out first. Everything after them uses later, stricter settings. They're kept apart so the first two don't move
@@ -40,7 +40,7 @@ def run(stm,BS):
             away=n in GG[bi];p=P[n];w,h,g,z=pbox(p,away);y=p['t'][0]['y'] if len(p['t'])==1 else (p['t'][0]['y']+p['t'][-1]['y'])/2
             yc=max(y-.26*g,h/2+7) if LATER or away else y-.26*g; ix[n]=len(L);ys.append(yc);L.append(dict(k=0 if 'k0' not in p['k'] else 1,n=n,w=w,h=h,yt=yc,f=g,z=z,**({'away':1} if away else {})))
         for ic in M['ic']:
-            if ic['s']!=stm: continue
+            if ic['s']!=stm or ic['t'] in [q[0] for q in PICS.get(stm,[])]: continue
             cx,cy=ic['b'][0]+ic['b'][2]/2,ic['b'][1]+ic['b'][3]/2
             own=[n for n in RI.get(ic['t'],[]) if n in P and P[n]['s']==stm] or {'way':['Nāgārjuna'],'wheel':['Buddha'],'crescent':['al-Kindī']}.get(ic['t'],[])
             if not own and ic['t']!='yinyang': continue
@@ -50,6 +50,10 @@ def run(stm,BS):
             if not o: continue
             z=1.05 if 'k0' in ic['k'] else ({'river':.55,'cave':.6,'ship':.72,'garden':.8,'butterfly':.8}.get(ic['t'],.85))
             L.append(dict(k=2,n=ic['t'],w=ic['bb'][2]*z,h=ic['bb'][3]*z,yt=L[ix[o[0]]]['yt'],own=ix[o[0]],z=z))
+        for n,school,who in PICS.get(stm,[]):
+            if school!=lab: continue
+            ic=next(q for q in M['ic'] if q['t']==n);z=1 if ic['k']=='sch' else 1.05 if 'k0' in ic['k'] else .7
+            L.append(dict(k=2,n=n,w=ic['bb'][2]*z,h=ic['bb'][3]*z+(14 if n=='city' else 0),yt=L[ix[who]]['yt'],own=ix[who],z=z)) # the city has its name under it
         lf=(31 if len(N)>=5 else 28) if sch else 21
         if lab in('Neo-Confucianism','New Confucianism','Aristotelianism','Socrates’ circle','Tiantai and Nichiren','Buddhist logic','Yogācāra','Andalusian falsafa','Ismaili philosophy','Kashmir Shaivism','Theistic Vedānta','Advaita Vedānta','Sāṃkhya and Yoga','Modern Jewish thought','Reform and freedom','Bhakti and Sikhism','Illuminationism','School of Isfahan'): lf=26
         # the school's name goes where its own people are, if it has any

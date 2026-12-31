@@ -22,6 +22,6 @@
 #sub .blab.own_ text{stroke-width:inherit}#sub .qv{cursor:pointer}#sub .qv path{fill:none}#sub.dimmed .qv:not(.to){opacity:.32}#sub.dimmed .qv{color:#e8eaf0}
 html.poster #pers{display:none}
 /* pictures that wait for their stream to be opened: schools.py has the list */
-#map:not(.all) .so{display:none}
+#map:not(.all) .so,#map .sch{display:none}
 /* the invisible hand is see-through already, and would shine through the dark */
 #map.dim .ic:not(.in):not(.on):not(.to) .ib [fill-opacity]{fill-opacity:inherit}
