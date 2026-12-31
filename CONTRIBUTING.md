@@ -25,7 +25,8 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 2. Run `checks/scan-sensitive.sh`. It must say `clean`. It looks for private details that shouldn't be public.
 3. If you moved a name or a picture, run `checks/overlap.sh`. It takes a few minutes and needs Node, Playwright and an internet connection, because without the right font everything seems to touch. Some pictures already touch their neighbours, so compare with a run from before your change.
 4. If you moved, swapped or renamed someone in China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, redo that stream (`tools/streams/README.md`), or they'll be missing when it's opened. The same goes for anyone who stands in one of those five as a guest from another stream.
-5. If an AI tool wrote the change, search `index.html` for `REDACTED`. Some tools take long runs of numbers in a drawing for a card number and blank them out.
+5. Press Mirror and look there too. If you added, moved or renamed someone from before 1990, `tools/mirror/README.md` says how to give them a place on the mirrored map.
+6. If an AI tool wrote the change, search `index.html` for `REDACTED`. Some tools take long runs of numbers in a drawing for a card number and blank them out.
 
 ## Putting a proposal on the map
 

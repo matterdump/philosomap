@@ -41,4 +41,7 @@ hook("root.setAttribute('transform',`translate(${X0} ${1387.6})","root.setAttrib
 hook("v=on?[...a.split(' '),b]:g._big","v=on&&!document.documentElement.classList.contains('mirrored')?[...a.split(' '),b]:g._big")
 # a copied link opens the same map
 hook("const u=location.href.split(/[?#]/)[0]+at;","const u=location.href.split(/[?#]/)[0]+(MIR.on?'?mirrored':'')+at;")
+# whoever has no place of their own yet stands at the plain mirror image of their usual one, where they may touch something
+AT=json.load(open(H+'/layout.json',encoding='utf8'));lone=[n for c,n in re.findall(r'<g class="(p [^"]*)"[^>]*? data-n="([^"]*)"',s) if n not in AT['names'] and not re.search(r'\bl[t9]\b',c)]
+if lone: print('no place of their own on the mirrored map yet:',', '.join(lone),'(see place/ in the README)')
 open(dst,'w',encoding='utf8',newline='').write(s);print('built',dst,f'({len(js)//1000} KB of it is the mirrored map)')

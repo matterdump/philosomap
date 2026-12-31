@@ -17,7 +17,8 @@ Before anything else, run `checks/proposed.sh`. It lists the changes that visito
 
 - This repository is the only up-to-date copy of the map. Don't update, or copy from, a version anywhere else, including any hosted by an AI tool.
 - Pull before you start and again before you push. Several people and tools edit `index.html`.
-- Edit `index.html` in place. Most scripts in `tools/` have already been run. Two are meant to be run again: `tools/poster/` and `tools/streams/`.
+- Edit `index.html` in place. Most scripts in `tools/` have already been run. Three are meant to be run again: `tools/poster/`, `tools/streams/` and `tools/mirror/`.
+- The Mirror button turns the same map round. Whatever you add works there too, as long as the page reads places from the drawing and doesn't keep numbers of its own. Read `tools/mirror/README.md` before you move anyone.
 - The streams that open into schools are built by `tools/streams/`. Change them there, not in `index.html`, and read its README first.
 - Everything pushed to `main` is public straight away. Run `checks/scan-sensitive.sh` before every commit. It must say `clean`.
 - Say plainly what you didn't check. Never present a guess about a philosopher as fact.
