@@ -1,0 +1,46 @@
+# The form on the map fills this in through the address, so the ids below and in index.html (search for "proposed-change.yml") have to match
+name: Propose a change to the map
+description: Edit an entry, rewrite it under your own name, or report a mistake.
+title: "Proposed change: "
+labels: ["proposed changes"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you came from the form on the map, this is already filled in. Check it, then press **Create** below.
+        Proposals here are public, and each one is read before anything changes. You keep the rights to your work. [Contributor terms](https://github.com/matterdump/philosomap/blob/main/CONTRIBUTING.md#your-rights-and-ours).
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Who or what it's about, as on the map.
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: Kind of change
+      description: Edit the entry, rewrite it, or something else.
+  - type: textarea
+    id: text
+    attributes:
+      label: Proposed words
+      description: The whole entry as you'd like it to read, or what should change.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, and where to check it
+  - type: input
+    id: credit
+    attributes:
+      label: Name to credit
+      description: As it should appear on the entry. Leave it empty to stay uncredited.
+  - type: input
+    id: terms
+    attributes:
+      label: Terms
+      value: This is my own work or mine to share, and I agree to the contributor terms in CONTRIBUTING.md.
+    validations:
+      required: true

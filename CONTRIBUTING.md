@@ -2,8 +2,9 @@
 
 This repository is the only up-to-date copy of the map. Make every change here. You don't need any particular account or AI tool, only GitHub.
 
-## Three ways to help
+## Ways to help
 
+- **Fill out the form.** Press "Help us update the map" at the foot of the map, or "fill out this form" on any entry. It becomes an issue here with the label [proposed changes](https://github.com/matterdump/philosomap/labels/proposed%20changes), or an email if you don't have a GitHub account.
 - **Report a mistake.** Open an [issue](https://github.com/matterdump/philosomap/issues) and say who or what it's about, what's wrong, and where the right answer comes from.
 - **Suggest a change.** Fork the repository, edit `index.html`, and open a pull request. Say what changed and why, and add a picture if it changes how the map looks.
 - **Work on it directly.** If you've been added as a collaborator, pull first, then push to a branch and open a pull request. Anything on `main` is public within a minute or two.
@@ -25,6 +26,15 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 3. If you moved a name or a picture, run `checks/overlap.sh`. It takes a few minutes and needs Node, Playwright and an internet connection, because without the right font everything seems to touch. Some pictures already touch their neighbours, so compare with a run from before your change.
 4. If you moved, swapped or renamed someone in China, Buddhism, India, Islamic and Jewish thought, or Greece and Rome, redo that stream (`tools/streams/README.md`), or they'll be missing when it's opened.
 5. If an AI tool wrote the change, search `index.html` for `REDACTED`. Some tools take long runs of numbers in a drawing for a card number and blank them out.
+
+## Putting a proposal on the map
+
+`checks/proposed.sh` lists the proposals that are waiting. The map's owner decides on each one.
+
+1. Check the facts, and that it follows the [rules for writing](#rules-for-writing). If you change the words, ask the person who sent it first, in a comment.
+2. Change the entry. The part of the proposal in square brackets says which one: `p:` is a person, `s:` a stream, `l:` a school or an age, `g:` a group, field or place, `t:` a picture, `m:` a moment, `w:` a year, `b:` a line between two streams, `k:` a part of an opened stream (in `tools/streams/`).
+3. Give credit, if they asked for it. Search for `const BY={` and add a line with the same letters: `'p:Hume':['wrote','Jane Doe']` for a rewrite, or `'p:Hume':['edited','Jane Doe']` for an edit. A link can go third. The line on the entry changes by itself.
+4. Put `Closes #12` in the pull request, with the proposal's number, so it leaves the list. If the answer is no, say why in a comment and close it.
 
 ## Where things are in `index.html`
 
@@ -49,6 +59,8 @@ Search the file for the text in the second column. Some of these lines are very 
 | Where a picture comes from | `const SRC={` |
 | "Learn more" links under a picture | `const STE={` |
 | Survey questions | `const[SV,ASK]=` |
+| Who wrote an entry | `const BY={` |
+| The form for proposing a change | `<dialog id="prop"`, and `/* who wrote it` for how it works |
 | The schools inside an opened stream | Not here. Change `tools/streams/` and build it again (see its README) |
 
 **Connections** look like this: `[24, "r", 1139, "Hobbes thought that…"]`. That's the earlier person, the kind of link, the later person, and a sentence. The kinds are `t` (taught), `f` (followed or drew on), `r` (argued against) and `e` (engaged with each other). A `1` at the end means two Stanford Encyclopedia articles link the pair.
@@ -78,6 +90,7 @@ Search the file for the text in the second column. Some of these lines are very 
 - The moments step aside while the card is open, and come back if they were out. When the map is fitted to its space, it grows into the room they leave. When it's zoomed in, the zoom stays as it is for a name or a picture, and goes out only for a stream that's too wide for its half.
 - The poster shows only the simple map. To remake it after a change, run `python3 tools/poster/build.py`. It makes a letter-size PDF, an 18 × 24 inch PDF and a PNG. Always look at the PDFs too, because printing can shift things that look fine on screen.
 - On a computer, the zoom bar runs along the bottom with Detail in it. Search and Badges are at the top right, and the moments fold away behind the thin strip down the right-hand edge. The header shrinks as you scroll, as it does on a phone, and comes back with a click on the title. Scrolling up stops at the top of the map, as if at a wall, and scrolling up again from there brings the header back.
+- Folding or opening the header must never resize the map or set a style on the whole page. Either one makes scrolling and zooming stutter. The map is slid up or down as a finished picture instead.
 - On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
 ## Rules for pictures
@@ -97,9 +110,16 @@ Search the file for the text in the second column. Some of these lines are very 
 
 ## Links into the map
 
-The [quiz](https://github.com/matterdump/philquiz) uses these, so keep them working:
+To get a link, open something on the map and press **Copy link**, beside Close. On a phone it's the chain symbol. Put these after `https://matterdump.github.io/philosomap/`:
 
 - `#who=Hume` opens a profile.
+- `#seq=trolley` opens a picture or a thought experiment.
+- `#show=university-of-oxford` opens anything else by its name: a place, an institution, a movement, a school, a field, a moment or a category. Use small letters, with hyphens for spaces, and leave out "the" at the start.
+- `#show=china-stream` opens a stream that shares its name with a place or a movement. `#show=china` is the place.
+- `#show=1650` or `#show=500-bce` shows who was alive then.
 - `#matches=Hume|Kant` lights people up.
-- `#seq=trolley` opens a thought experiment.
 - `#badges` opens the badges.
+
+The parts of an opened stream don't have links yet.
+
+The [quiz](https://github.com/matterdump/philquiz) uses `#who`, `#matches`, `#seq` and `#badges`, so keep them working. Renaming something breaks the links people have already shared to it.
