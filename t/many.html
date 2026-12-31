@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><title>many</title><style>body{margin:0;display:flex;flex-wrap:wrap;overflow:hidden}iframe{border:0;border-right:3px solid red}</style><script>
+const P=new URLSearchParams(location.search),w=P.get('cw'),h=P.get('ch'),C=P.get('c').split('|'),F=C.map(c=>{const f=document.createElement('iframe');f.style.width=w+'px';f.style.height=h+'px';f.src='sub.html?keep~'.replace('~','&')+c.replaceAll('~','&');return f});
+F.forEach(f=>document.documentElement.append(f));document.documentElement.style.cssText='display:flex;flex-wrap:wrap;margin:0';
+setInterval(()=>{document.title=F.filter(f=>f.contentDocument?.title==='FINISHED').length+' of '+F.length},500)
+</script>

@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf8><title>t</title><style>body{margin:0;font:13px monospace}iframe{display:block;border:0}</style><div aria-hidden=true><iframe id=f></iframe></div><pre id=o>running</pre><script>
+const P=new URLSearchParams(location.search),w=+P.get('w')||1280,h=+P.get('h')||800,f=document.getElementById('f'),o=document.getElementById('o');f.style.width=w+'px';f.style.height=h+'px';
+const fin=t=>{if(!P.has('keep'))f.remove();o.textContent=t;document.title='FINISHED'};addEventListener('unhandledrejection',e=>fin('REJ '+e.reason.stack+log.join('\n')));
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),log=[];if(P.has('z')){f.style.transform=`scale(${P.get('z')})`;f.style.transformOrigin='0 0'}setTimeout(()=>{f.src='../t-map.html'+(P.has('m')?'?mirrored':'')+(P.has('hash')?'#'+P.get('hash'):'')},2500);
+(async()=>{let c;for(let i=0;i<120;i++){await wait(250);c=f.contentWindow;if(c.T&&c.document.readyState==='complete')break}const d=c.document;c.addEventListener('error',e=>log.push('ERR '+e.message+' '+e.lineno));c.addEventListener('unhandledrejection',e=>log.push('REJ '+e.reason));await wait(2500);if(c.ERR?.length||!c.T){fin('done ERR '+c.ERR+' '+d.readyState+' '+c.location.href+' '+d.documentElement.className+' '+typeof c.PH);return}const R=x=>c.T(x);
+ if(P.has('dark')){const b=[...d.querySelectorAll('button')].find(b=>b.textContent.trim()==='Dark');b?b.click():log.push('no dark')}
+ if(P.has('do')){for(const s of P.get('do').split(';;')){try{const r=R(s);if(r!==undefined)log.push(String(r))}catch(e){log.push('EX '+e.message)}await wait(+P.get('gap')||1500)}fin('done '+log.join('\n'));return}
+ const ks=P.get('k')?P.get('k').split(','):[...new Set([...d.querySelectorAll('.s:not(.lt)')].map(s=>s.dataset.i))];
+ for(const k of ks){document.title=k;try{R(`clear();again_('${k}')`)}catch(e){log.push(k+' EX '+e.message+e.stack.slice(0,90));continue}await wait(1300);
+  const sub=d.getElementById('sub');if(!sub){log.push(k+' did not open');continue}
+  const S=R('K'),bb=e=>{const r=e.getBoundingClientRect();return{l:r.left/S,r:r.right/S,t:r.top/S+1.5,b:r.bottom/S-1.5}},
+   Q=[...sub.querySelectorAll('.q,.qi,.blab')].map(e=>[e.dataset.n||e.dataset.pic||e.dataset.lab||'#'+e.textContent,bb(e.matches('.qi')?e.querySelector('rect')||e:e),e.className.baseVal]),bad=[];
+  for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const a=Q[i][1],b=Q[j][1],x=Math.min(a.r,b.r)-Math.max(a.l,b.l),y=Math.min(a.b,b.b)-Math.max(a.t,b.t);if(x>3&&y>3)bad.push(`${Q[i][0]}/${Q[j][0]} ${x|0}x${y|0}`)}
+  for(let i=bad.length-1;i>=0;i--){const m=/ (\d+)x(\d+)$/.exec(bad[i]);if(+m[2]<11)bad.splice(i,1)}const tx=[...d.querySelectorAll('#pers button span')].filter(t=>t.scrollHeight>t.parentNode.clientHeight+2).map(t=>t.textContent+' '+t.style.fontSize);if(tx.length)log.push('CUT '+tx);const tabs=[...d.querySelectorAll('#pers button')];log.push(`${k}: ${sub.querySelectorAll('.q').length} people ${sub.querySelectorAll('.qi').length} pics tabs ${tabs.length} tint ${sub.querySelectorAll('.tint path').length} K ${S.toFixed(2)} | overlaps ${bad.length}: ${bad.slice(0,14).join('; ')}`);
+  for(let i=0;i<tabs.length;i++){try{tabs[i].click()}catch(e){log.push('EX tab '+e.message)}await wait(60);const l=sub.querySelectorAll('.q.lit').length;if(P.has('v'))log.push('   '+tabs[i].textContent+' lit '+l+' '+d.getElementById('say').textContent.slice(0,60))}}
+ fin('done\n'+log.join('\n'))})()
+</script>
