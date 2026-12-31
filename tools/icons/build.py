@@ -48,7 +48,7 @@ def prep(s):
      # badges: ink on a pale disc, as on the map; in grey until they're earned
      ('#con .disc path[data-mary],#info .unlocked .disc path[data-mary]{fill:#232936}\n',''),
      ("if(k==='mary')c.querySelectorAll('path[fill=\"#fff\"]').forEach(p=>p.setAttribute('data-mary',''));",''),
-     ('#con .badge.secret .disc{','#con .badge .disc:has(.ib) svg,#info .unlocked .disc:has(.ib) svg{color:var(--ik)}#con .badge.dark .disc:has(.ib) svg{filter:grayscale(1)}#con .badge.got .disc:has(.ib),#info .unlocked .disc:has(.ib){background:#fdf0dc}\n#con .badge.secret .disc{'),
+     ('#con .badge.secret .disc{','#con .badge .disc:has(.ib) svg,#info .unlocked .disc:has(.ib) svg{color:var(--ik)!important}#con .badge.dark .disc:has(.ib) svg{filter:grayscale(1)}#con .badge.got .disc:has(.ib),#info .unlocked .disc:has(.ib){background:#fdf0dc!important}\n#con .badge.secret .disc{'),
      ('p.fresh?.();p.show();on.add(p)','p.fresh?.();p.show();p.draw(0,0,0,p);on.add(p)')]:
         assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
     # the Middle Way's signpost isn't one of the pictures, but it stands among them
