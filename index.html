@@ -2843,7 +2843,7 @@ const since=on=>{layers(all,on);if(on){clear();const u=svg.querySelector('.unk')
  draw();new MutationObserver(draw).observe(svg.querySelector('.s:not(.lt)'),{attributeFilter:['d','fill']});new MutationObserver(()=>was===late?dim():draw()).observe(svg,{attributeFilter:['class']})}
 // the bottom edge unrolls like a blind, and rolls back up
 let rolling=false;const roll=(down,end=()=>{})=>{const G=[svg.querySelector('.unk'),svg.querySelector('rect.nt[fill^=url]')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,E=H1-H0;
- if(down){const b=svg.getBoundingClientRect(),foot=innerHeight-cover_(),d=Math.min(b.bottom+$('qm').offsetHeight-foot,b.top+HM*K-70);if(d>0)upDown().scrollBy({top:d,behavior:calm?'auto':'smooth'})}
+ if(down){const b=svg.getBoundingClientRect(),foot=innerHeight-cover_(),d=Math.min(b.bottom+$('qm').offsetHeight-foot,b.top+HM*K-70);if(d>0||PH()&&d<0)upDown().scrollBy({top:d,behavior:calm?'auto':'smooth'})}
  if(calm){end();return}rolling=true;let t0=0;
  const put=k=>{$('tail').style.transform=$('qm').style.transform=k===null?'':`translateY(${E*(k-1)*K}px)`;for(const g of G)g.style.transform=k===null?'':`translateY(${E*k}px)`;svg.style.clipPath=k===null?'':`inset(0 0 ${(1-k)*E/H1*100}% 0)`},step=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/520),k=u*u*(3-2*u);if(u<1){put(down?k:1-k);requestAnimationFrame(step)}else{rolling=false;end();put(null)}};
  put(down?0:1);requestAnimationFrame(step)};
