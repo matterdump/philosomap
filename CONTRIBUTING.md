@@ -60,6 +60,7 @@ Search the file for the text in the second column. Some of these lines are very 
 | A picture's title and story | `const Q={` |
 | Where a picture comes from | `const SRC={` |
 | "Learn more" links under a picture | `const STE={` |
+| Which pictures are related, and the question they share | ``const RELATED=` `` |
 | Survey questions | `const[SV,ASK]=` |
 | Who wrote an entry | `const BY={` |
 | The form for proposing a change | `<dialog id="prop"`, and `/* who wrote it` for how it works |
@@ -109,6 +110,7 @@ Search the file for the text in the second column. Some of these lines are very 
 - They move when they're pointed at or tapped. The trolley moves only when tapped, and runs over the five unless the side track or the lever is tapped.
 - A step-by-step ends with plain text and a simple link. No gold box, and nothing that says "free".
 - Don't give away how to earn the mystery badges.
+- **Related pictures** share a problem, an argument or a reply to each other. Being by the same person, or in the same stream, isn't enough. Each pair is one line in `RELATED`: the two pictures' letters, then the question that they share, in a few plain words that read well from either side. The box shows it on both. Two to four strong ones are plenty, six at most, and none is fine. A new picture needs its lines there too.
 - The badges for the thought experiments are copies of the map's pictures. If one is redrawn, `tools/achievements/frames.py` works out how it sits in its circle.
 - Keep the credits for game-icons.net and Material Design Icons, the copyright line and the link to matterdump.substack.com.
 
