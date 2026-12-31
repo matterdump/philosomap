@@ -71,10 +71,10 @@ Search the file for the text in the second column. Some of these lines are very 
 - When a stream or an age is lit, everything inside it stays dark, pictures included. Related pictures outside it don't light up.
 - In dark mode the streams keep their full colours with dark lettering. Never put white text on a dark colour there.
 - Red is what you're pointing at. Gold is what you've picked.
-- Everything opens in one box. On a computer it's a rounded card over one half of the map, on the opposite side from what was picked, and the map moves until that's in the middle of the other half. On a phone it's a sheet. No pop-ups at the bottom.
-- Opening the card never changes the zoom for a name or a picture. The map zooms out only for a stream that's too wide for its half. The moments step aside while the card is open, and come back if they were out.
+- Everything opens in one box. On a computer it's a rounded card over one half of the map, on the opposite side from what was picked. The map takes the whole width and moves what was picked towards the middle of the other half, but never so far that there's empty space at its edges. The box gets narrower where it would cover what was picked. On a phone it's a sheet. No pop-ups at the bottom.
+- The moments step aside while the card is open, and come back if they were out. When the map is fitted to its space, it grows into the room they leave. When it's zoomed in, the zoom stays as it is for a name or a picture, and goes out only for a stream that's too wide for its half.
 - The poster shows only the simple map. To remake it after a change, run `python3 tools/poster/build.py`. It makes a letter-size PDF, an 18 × 24 inch PDF and a PNG. Always look at the PDFs too, because printing can shift things that look fine on screen.
-- On a computer, the zoom bar runs along the bottom with Detail in it. Search and Badges are at the top right, and the moments fold away behind the thin strip down the right-hand edge. The header shrinks as you scroll, as it does on a phone, and comes back with a click on the title or by scrolling up at the top of the map.
+- On a computer, the zoom bar runs along the bottom with Detail in it. Search and Badges are at the top right, and the moments fold away behind the thin strip down the right-hand edge. The header shrinks as you scroll, as it does on a phone, and comes back with a click on the title. Scrolling up stops at the top of the map, as if at a wall, and scrolling up again from there brings the header back.
 - On a phone, the connecting lines hide while the map is dragged sideways, to stop it stuttering. This hasn't been tried on a real iPhone, so a report from one would help.
 
 ## Rules for pictures
