@@ -1,0 +1,2 @@
+#info#info #con .steps .tscene{--stage:light-dark(#ffc9da,#f0b3c7);box-sizing:border-box;margin-block:2px 14px;background:radial-gradient(30% 73% at 50% 62%,#ffffff52 0 99%,transparent),var(--stage);border:3px solid var(--eg);border-radius:20px;box-shadow:0 5px 0 var(--eg)}
+#info#info #con .steps:has(.now:nth-child(4n+2)) .tscene{--stage:light-dark(#bfe6ff,#a3d2ef)}#info#info #con .steps:has(.now:nth-child(4n+3)) .tscene{--stage:light-dark(#dccdff,#c6b5ee)}#info#info #con .steps:has(.now:nth-child(4n)) .tscene{--stage:light-dark(#c2f0d0,#a6dcb8)}
