@@ -81,8 +81,8 @@ def paint(n,ops,sw=None,mo=None,at=None,W=16):
     def tidy(e,fill,stroke):
         for c in list(e):
             a=c.attrib
+            if c.tag=='text':c.tail=None;continue
             if c.tag in('clipPath','mask'):continue
-            if a.get('style')=='display:none' and c.tag=='g' and False:pass
             for k in('stroke-linecap','stroke-linejoin'):
                 if a.get(k)=='round':del a[k]
             if a.get('fill')==fill:del a['fill']
