@@ -232,7 +232,7 @@ header :is(#rm,#seek),&.night header :is(#rm,#seek){border:2.5px solid var(--edg
 header #rm,&.night header #rm{background:var(--gold)}
 #tools{border-bottom:3px solid var(--edge);box-shadow:none}
 #zoom{gap:5px}#zoom button{min-height:42px;border-top:2.5px solid var(--edge)}
-#axis i,#axis i.alt{box-shadow:none;background:var(--pink);opacity:calc(1 - .5*var(--p,0))}#axis i.alt{background:#ffc53d}
+#axis i,#axis i.alt{box-shadow:none;background:var(--pink);opacity:calc(1 - .74*var(--p,0))}#axis i.alt{background:#ffc53d;opacity:calc(1 - .84*var(--p,0))}
 #info#info{border-bottom:0;box-shadow:0 -4px 0 #0000,0 -10px 34px 4px #1c0b3080;border-radius:24px 24px 0 0}
 .map #notes::before{background:linear-gradient(to right,transparent,color-mix(in srgb,var(--bg) 90%,transparent) 40px)}
 #scroll{background:none;box-shadow:none}
