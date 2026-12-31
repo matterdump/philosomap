@@ -5,7 +5,7 @@ It can be run again and again: whatever an earlier run put in is replaced. It st
 """
 import json,os,sys,re
 H=os.path.dirname(os.path.abspath(__file__));src,dst=sys.argv[1:3]
-sys.path.insert(0,H);from schools import STREAMS,LABELS,guests
+sys.path.insert(0,H);from schools import STREAMS,LABELS,OPEN_ONLY,guests;from periods import S as ERAS,IN as WITHIN
 s=open(src,encoding='utf8',newline='').read();BB={q['t']:q['bb'] for q in json.load(open(H+'/measured.json'))['ic']}
 D={}
 for k,BS in STREAMS.items():
@@ -40,7 +40,14 @@ for k,BS in STREAMS.items():
     big=max((q for q in v['items'] if q['k']==0 and not q.get('away')),key=lambda q:(q['f'],-abs(q['x']-sum(X[z][int(q['y']//16)] for z in(0,-1))/2)))
     top=min(q['y']-q['h']/2 for q in v['items'] if not q.get('away'))-40
     D[k]=dict(label=LABELS[k],st=16,focus=round(big['x']),top=round(top) if top>200 else 0,shade=v['shade'],bands=v['bands'],nl=f(v['nl']),nr=f(v['nr']),X=X,items=items,tails=tails)
-js=open(H+'/streams.js',encoding='utf8').read().replace('/*DATA*/',json.dumps(D,ensure_ascii=False,separators=(',',':')))
+# periods.py has years, the page has heights
+AX=json.loads(re.search(r'AX0=(\[\[.*?\]\]),',s)[1]);yat=lambda t:next(u+(v-u)*(t-a)/(b-a) for (a,u),(b,v) in zip(AX,AX[1:]) if t<=b) if t<AX[-1][0] else 4398
+def eras(L):
+    assert all(a[2]<=b[1] for a,b in zip(L,L[1:])) and all(q[1]<q[2] and len(q[5])>=1 for q in L),L[0]
+    return [[q[0],round(yat(q[1]),1),round(yat(q[2]),1),q[3],q[4],next((u for u in q[5] if u[1]==':'),'')] for q in L]
+assert set(ERAS)<=set(re.findall(r'class="s" data-i="(\w+)"',s)) and all(n in [b[0] for b in STREAMS[k]] for k in WITHIN for n in WITHIN[k])
+P={k:{'s':eras(L),**({'in':{n:eras(q) for n,q in WITHIN[k].items()}} if k in WITHIN else {})} for k,L in ERAS.items()}
+js=open(H+'/streams.js',encoding='utf8').read().replace('/*DATA*/',json.dumps(D,ensure_ascii=False,separators=(',',':'))).replace('/*PERIODS*/',json.dumps(P,ensure_ascii=False,separators=(',',':')))
 css=open(H+'/streams.css',encoding='utf8').read()
 A,Z='/* streams within streams: made by tools/streams/build.py, so change it there */','/* streams within streams: end */'
 def block(text,before,what):
@@ -56,10 +63,18 @@ def hook(old,new):
     if s.count(new)==1: return
     assert s.count(old)==1 and new not in s,(s.count(old),old[:90]);s=s.replace(old,new)
 block(css,'#con .badges{display:grid','css');block(js,'/* achievements: kept in this browser only */','js')
+# the pictures that wait for their stream to be opened
+def waits(m):
+    c=[x for x in m[1].split() if x!='so'];n=re.search(r'data-t="([^"]+)"',m[0])[1]
+    if n in OPEN_ONLY: c.append('so');left.discard(n)
+    return m[0].replace(f'class="{m[1]}"','class="'+' '.join(c)+'"',1)
+left=set(OPEN_ONLY);s=re.sub(r'<g class="(ic(?: [^"]*)?)"[^>]*>',waits,s);assert not left,left
+hook("svg.querySelectorAll('.ic.k0').length","svg.querySelectorAll('.ic:is(.k0,.so)').length")
 hook("const visit=g=>{clear();","const SUB={on:null,hold:false,takes(){return false},open(){},shut(){}};\nconst visit=g=>{if(SUB.takes(g))return;clear();")
 hook("const clear=()=>{lit=null;","const clear=()=>{if(SUB.on&&!SUB.hold)SUB.shut();lit=null;")
 hook("away=()=>{if(lit&&PH())","away=()=>{if((lit||SUB.on)&&PH())")
 hook("const deep=()=>{if(K>=.395","const deep=()=>{if(!SUB.on&&K>=.395")
 hook("folk([...svg.querySelectorAll(`.p[data-s=\"${id}\"]`)].map(g=>NM.indexOf(g.dataset.n)),$('con'))};\nconst person=","folk([...svg.querySelectorAll(`.p[data-s=\"${id}\"]`)].map(g=>NM.indexOf(g.dataset.n)),$('con'));if(!SUB.hold)SUB.open(id,!!t)};\nconst person=")
 hook("glide=(where,spotOnly)=>{if(!PH())return;","glide=(where,spotOnly)=>{if(!PH()||SUB.on&&where.classList?.contains('tucked'))return;")
+hook("most=Math.max(0,w-(MVB.key()==='seq'?500:open?300:360))","most=Math.max(0,w-(MVB.key()==='seq'?500:open?300:360)-(document.body.matches('.pers')?36:0))")
 open(dst,'w',encoding='utf8',newline='').write(s);print('built',dst,f'({len(js)//1000} KB of it is the opened streams)')

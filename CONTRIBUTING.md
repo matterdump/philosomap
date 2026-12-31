@@ -63,7 +63,8 @@ Search the file for the text in the second column. Some of these lines are very 
 | Survey questions | `const[SV,ASK]=` |
 | Who wrote an entry | `const BY={` |
 | The form for proposing a change | `<dialog id="prop"`, and `/* who wrote it` for how it works |
-| The schools inside an opened stream | Not here. Change `tools/streams/` and build it again (see its README) |
+| The schools and the periods inside an opened stream | Not here. Change `tools/streams/` and build it again (see its README) |
+| Which pictures wait for their stream to be opened | `OPEN_ONLY` in `tools/streams/schools.py`, then build again |
 
 **Connections** look like this: `[24, "r", 1139, "Hobbes thought that…"]`. That's the earlier person, the kind of link, the later person, and a sentence. The kinds are `t` (taught), `f` (followed or drew on), `r` (argued against) and `e` (engaged with each other). A `1` at the end means two Stanford Encyclopedia articles link the pair.
 

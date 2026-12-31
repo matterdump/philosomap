@@ -32,7 +32,7 @@ hook("return{hit,open:el=>{open(el);trail(","return{hit,again(){ED.clear();EL.cl
 # what's open now, to open it again
 hook("return(key,redo)=>{want={key,redo};byline(key);soon();document.dispatchEvent(new CustomEvent('view',{detail:key}))}})();","const go=(key,redo)=>{want={key,redo};byline(key);soon();document.dispatchEvent(new CustomEvent('view',{detail:key}))};go.redo=()=>now()?.redo||null;return go})();")
 # two pictures that visit each other on the map: somebody who steps out of the Chinese room, and the nut and the squirrel
-hook("if(!f.parentNode)svg.append(f);f.style.color=dim?'#ffd36b':'#17191f';door","if(!f.parentNode){svg.append(f);f.setAttribute('transform',`translate(${MIR.shift(ROOM).join(' ')}) translate(-179.8 -55) scale(1.0377)`)}f.style.color=dim?'#ffd36b':'#17191f';door")
+hook("if(!f.parentNode)svg.append(f);f.style.color=","if(!f.parentNode){svg.append(f);f.setAttribute('transform',`translate(${MIR.shift(ROOM).join(' ')}) translate(-179.8 -55) scale(1.0377)`)}f.style.color=")
 hook("X0=TX+256*S0,Y0=TY+256*S0,X1=2439.3,Y1=2823.5,","[nx,ny]=MIR.shift(nut),[qx,qy]=MIR.shift(SQ),X0=TX+256*S0+nx,Y0=TY+256*S0+ny,X1=2439.3+qx,Y1=2823.5+qy,")
 hook("root.setAttribute('transform',`translate(${X0} ${1387.6})","root.setAttribute('transform',`translate(${X0-nx} ${1387.6})")
 # printed from the mirrored map, pictures that have grown keep their size, since only the usual map has kept room for the old ones
